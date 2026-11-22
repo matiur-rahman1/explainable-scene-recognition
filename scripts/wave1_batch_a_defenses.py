@@ -367,7 +367,7 @@ def create_intel_loaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     val_loader = DataLoader(
         val_ds,
@@ -375,7 +375,7 @@ def create_intel_loaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     test_loader = DataLoader(
         test_ds,
@@ -383,7 +383,7 @@ def create_intel_loaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     return train_loader, val_loader, test_loader, test_ds, class_names
 
@@ -1486,6 +1486,7 @@ def main() -> None:
     loaders_by_seed: Dict[int, Tuple[DataLoader, DataLoader, DataLoader, Dataset, List[str]]] = {}
     stage_durations: Dict[str, List[float]] = {"s3": [], "s4": [], "s5": []}
     all_durations: List[float] = []
+    import gc
 
     for idx, u in enumerate(queue, start=1):
         unit_id = u["unit_id"]
@@ -1517,15 +1518,13 @@ def main() -> None:
         print(f"\n>>> [UNIT {idx}/{len(queue)}] Starting {unit_id} (Elapsed: {elapsed_sec/60:.1f}m) <<<")
         unit_t0 = time.perf_counter()
 
-        if seed not in loaders_by_seed:
-            loaders_by_seed[seed] = create_intel_loaders(
-                args.data_dir,
-                img_size=224,
-                batch_size=args.batch_size,
-                num_workers=args.num_workers,
-                seed=seed,
-            )
-        train_loader, val_loader, test_loader, test_ds, class_names = loaders_by_seed[seed]
+        train_loader, val_loader, test_loader, test_ds, class_names = create_intel_loaders(
+            args.data_dir,
+            img_size=224,
+            batch_size=args.batch_size,
+            num_workers=args.num_workers,
+            seed=seed,
+        )
 
         if stage == "s3":
             ckpt_path = ckpt_dir / f"best_{model_name}_ls0_intel_seed{seed}.pth"
@@ -1656,6 +1655,13 @@ def main() -> None:
         stage_durations[stage].append(unit_sec)
         all_durations.append(unit_sec)
         update_all_summaries_and_zip(root, res_dir, args.seeds)
+
+        # Free GPU & CPU memory after every unit so 60-unit runs never accumulate /dev/shm or CUDA cache
+        del model
+        del train_loader, val_loader, test_loader, test_ds
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
         total_elapsed = time.perf_counter() - session_t0
         p_acc = payload["pgd_accuracy"]

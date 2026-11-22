@@ -1,0 +1,70 @@
+{
+  "unit_id": "s3_ls0_intel_efficientnet_b0_seed0",
+  "session_id": "S3",
+  "dataset": "intel",
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "label_smoothing": 0.0,
+  "environment": {
+    "session_id": "Wave1_BatchA_S3_S4_S5",
+    "environment": "kaggle",
+    "git_commit": "919c08f",
+    "timestamp_utc": "2026-11-22T07:18:20.551595+00:00",
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "numpy_version": "2.1.3",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "gpu_vram_gb": 14.56
+  },
+  "history": {
+    "train_loss": [
+      0.6553,
+      0.2456,
+      0.1668,
+      0.1155,
+      0.0837,
+      0.071
+    ],
+    "val_acc": [
+      0.9215,
+      0.9286,
+      0.9291,
+      0.9386,
+      0.9353,
+      0.9372
+    ],
+    "best_epoch": 4,
+    "best_val_acc": 0.9386
+  },
+  "num_test_images": 3000,
+  "clean_accuracy": 0.9317,
+  "fgsm_accuracy": {
+    "0.0": 0.9317,
+    "0.01": 0.1193,
+    "0.03": 0.4023,
+    "0.05": 0.2257
+  },
+  "fgsm_pred_accuracy": {
+    "0.0": 0.9317,
+    "0.01": 0.1797,
+    "0.03": 0.441,
+    "0.05": 0.2253
+  },
+  "pgd_accuracy": {
+    "0.0": 0.9317,
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.05": 0.0
+  },
+  "pgd_correct_counts": {
+    "0.0": 2795,
+    "0.01": 0,
+    "0.03": 0,
+    "0.05": 0
+  },
+  "elapsed_seconds": 766.55
+}

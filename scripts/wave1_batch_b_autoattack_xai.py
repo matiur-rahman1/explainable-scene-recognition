@@ -403,7 +403,7 @@ def create_intel_loaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     val_loader = DataLoader(
         val_ds,
@@ -411,7 +411,7 @@ def create_intel_loaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     test_loader = DataLoader(
         test_ds,
@@ -419,7 +419,7 @@ def create_intel_loaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin,
-        persistent_workers=pw,
+        persistent_workers=False,
     )
     return train_loader, val_loader, test_loader, test_ds, class_names
 

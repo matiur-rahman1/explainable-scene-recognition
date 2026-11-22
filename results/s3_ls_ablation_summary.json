@@ -1,0 +1,128 @@
+{
+  "session_id": "S3",
+  "completed_units": [
+    "s3_ls0_intel_resnet50_seed0",
+    "s3_ls0_intel_resnet50_seed1",
+    "s3_ls0_intel_resnet50_seed2",
+    "s3_ls0_intel_efficientnet_b0_seed0",
+    "s3_ls0_intel_efficientnet_b0_seed1"
+  ],
+  "aggregated_ls0": {
+    "resnet50": {
+      "num_seeds": 3,
+      "label_smoothing": 0.0,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.9376,
+          "std": 0.0032
+        },
+        "0.01": {
+          "mean": 0.564,
+          "std": 0.0078
+        },
+        "0.03": {
+          "mean": 0.6085,
+          "std": 0.0118
+        },
+        "0.05": {
+          "mean": 0.6068,
+          "std": 0.0354
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.9376,
+          "std": 0.0032
+        },
+        "0.01": {
+          "mean": 0.612,
+          "std": 0.0091
+        },
+        "0.03": {
+          "mean": 0.6505,
+          "std": 0.0139
+        },
+        "0.05": {
+          "mean": 0.6344,
+          "std": 0.0413
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.9376,
+          "std": 0.0032
+        },
+        "0.01": {
+          "mean": 0.0079,
+          "std": 0.0036
+        },
+        "0.03": {
+          "mean": 0.0027,
+          "std": 0.0024
+        },
+        "0.05": {
+          "mean": 0.0013,
+          "std": 0.0017
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "num_seeds": 2,
+      "label_smoothing": 0.0,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.9324,
+          "std": 0.0007
+        },
+        "0.01": {
+          "mean": 0.1133,
+          "std": 0.006
+        },
+        "0.03": {
+          "mean": 0.381,
+          "std": 0.0213
+        },
+        "0.05": {
+          "mean": 0.23,
+          "std": 0.0043
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.9324,
+          "std": 0.0007
+        },
+        "0.01": {
+          "mean": 0.173,
+          "std": 0.0067
+        },
+        "0.03": {
+          "mean": 0.4182,
+          "std": 0.0229
+        },
+        "0.05": {
+          "mean": 0.23,
+          "std": 0.0047
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.9324,
+          "std": 0.0007
+        },
+        "0.01": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.03": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.05": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  }
+}

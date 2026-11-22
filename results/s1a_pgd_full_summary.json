@@ -12,7 +12,9 @@
     "s1a_pgd_full_intel_efficientnet_b0_seed0",
     "s1a_pgd_full_intel_efficientnet_b0_seed1",
     "s1a_pgd_full_intel_efficientnet_b0_seed2",
-    "s1a_pgd_full_intel_convnext_tiny_seed0"
+    "s1a_pgd_full_intel_convnext_tiny_seed0",
+    "s1a_pgd_full_intel_convnext_tiny_seed1",
+    "s1a_pgd_full_intel_convnext_tiny_seed2"
   ],
   "aggregated": {
     "resnet50": {
@@ -148,63 +150,65 @@
       "fgsm_pred_overshoot_any_seed": true
     },
     "convnext_tiny": {
-      "num_seeds": 1,
+      "num_seeds": 3,
       "seeds": [
-        0
+        0,
+        1,
+        2
       ],
       "num_test_images": 3000,
       "fgsm_accuracy": {
         "0.0": {
-          "mean": 0.942,
-          "std": 0.0
+          "mean": 0.9427,
+          "std": 0.0009
         },
         "0.01": {
-          "mean": 0.668,
-          "std": 0.0
+          "mean": 0.6419,
+          "std": 0.0222
         },
         "0.03": {
-          "mean": 0.6113,
-          "std": 0.0
+          "mean": 0.5806,
+          "std": 0.0269
         },
         "0.05": {
-          "mean": 0.6087,
-          "std": 0.0
+          "mean": 0.5664,
+          "std": 0.0339
         }
       },
       "fgsm_pred_accuracy": {
         "0.0": {
-          "mean": 0.942,
-          "std": 0.0
+          "mean": 0.9427,
+          "std": 0.0009
         },
         "0.01": {
-          "mean": 0.7157,
-          "std": 0.0
+          "mean": 0.6899,
+          "std": 0.0229
         },
         "0.03": {
-          "mean": 0.6597,
-          "std": 0.0
+          "mean": 0.6292,
+          "std": 0.0279
         },
         "0.05": {
-          "mean": 0.657,
-          "std": 0.0
+          "mean": 0.6149,
+          "std": 0.035
         }
       },
       "pgd_accuracy": {
         "0.0": {
-          "mean": 0.942,
-          "std": 0.0
+          "mean": 0.9427,
+          "std": 0.0009
         },
         "0.01": {
-          "mean": 0.111,
-          "std": 0.0
+          "mean": 0.115,
+          "std": 0.0118
         },
         "0.03": {
-          "mean": 0.0003,
-          "std": 0.0
+          "mean": 0.0005,
+          "std": 0.0003
         },
         "0.05": {
-          "mean": 0.0,
-          "std": 0.0
+          "mean": 0.0001,
+          "std": 0.0001
         }
       },
       "pgd_monotonic_all_seeds": true,

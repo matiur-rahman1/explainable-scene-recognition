@@ -471,15 +471,20 @@ class CLIPSceneClassifier(nn.Module):
         return torch.stack(zeroshot_weights, dim=1)
 
     def _to_clip_norm(self, x: torch.Tensor) -> torch.Tensor:
-        rgb = x * self.im_std + self.im_mean
-        return (rgb - self.cl_mean) / self.cl_std
+        im_std = self.im_std.to(device=x.device, dtype=x.dtype)
+        im_mean = self.im_mean.to(device=x.device, dtype=x.dtype)
+        cl_mean = self.cl_mean.to(device=x.device, dtype=x.dtype)
+        cl_std = self.cl_std.to(device=x.device, dtype=x.dtype)
+        rgb = x * im_std + im_mean
+        return (rgb - cl_mean) / cl_std
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x_clip = self._to_clip_norm(x)
         img_feats = self.visual(x_clip)
         img_feats = F.normalize(img_feats, dim=-1)
         if self.mode == "zeroshot":
-            return self.logit_scale * (img_feats @ self.text_Features)
+            tf = self.text_Features.to(device=img_feats.device, dtype=img_feats.dtype)
+            return self.logit_scale * (img_feats @ tf)
         return self.head(img_feats)
 
 

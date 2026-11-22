@@ -1,0 +1,73 @@
+{
+  "unit_id": "s1a_pgd_full_intel_convnext_tiny_seed1",
+  "session_id": "S1a",
+  "dataset": "intel",
+  "model": "convnext_tiny",
+  "backbone_id": "convnext_tiny",
+  "seed": 1,
+  "checkpoint_source": "/kaggle/input/notebooks/matiurrahman11/notebook12b3779eb4/checkpoints/best_convnext_tiny_intel_seed1.pth",
+  "environment": {
+    "session_id": "S1b",
+    "environment": "kaggle",
+    "git_commit": "f9c5e12",
+    "timestamp_utc": "2026-11-22T05:02:20.926636+00:00",
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "open_clip_version": "4.2.2",
+    "numpy_version": "2.1.3",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "gpu_vram_gb": 14.56
+  },
+  "attack_protocol": {
+    "precision": "FP32 (autocast disabled)",
+    "data_parallel_gpus": 2,
+    "batch_size": 64,
+    "num_test_images": 3000,
+    "epsilons": [
+      0.0,
+      0.01,
+      0.03,
+      0.05
+    ],
+    "pgd_steps": 10,
+    "pgd_step_size_formula": "2.5 * eps / 10",
+    "pgd_random_start": true,
+    "normalization_scaled_bounds": true
+  },
+  "num_test_images": 3000,
+  "clean_accuracy": 0.942,
+  "fgsm_accuracy": {
+    "0.0": 0.942,
+    "0.01": 0.644,
+    "0.03": 0.5847,
+    "0.05": 0.5647
+  },
+  "fgsm_pred_accuracy": {
+    "0.0": 0.942,
+    "0.01": 0.694,
+    "0.03": 0.6357,
+    "0.05": 0.6163
+  },
+  "pgd_accuracy": {
+    "0.0": 0.942,
+    "0.01": 0.131,
+    "0.03": 0.001,
+    "0.05": 0.0
+  },
+  "pgd_correct_counts": {
+    "0.0": 2826,
+    "0.01": 393,
+    "0.03": 3,
+    "0.05": 0
+  },
+  "diagnostics": {
+    "pgd_strictly_monotonic_non_increasing": true,
+    "fgsm_non_monotonic_overshoot": false,
+    "fgsm_pred_non_monotonic_overshoot": false
+  },
+  "elapsed_seconds": 1526.49
+}

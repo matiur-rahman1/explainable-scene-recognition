@@ -1,0 +1,288 @@
+{
+  "session_id": "S1a+S1b_unified_6models",
+  "dataset": "intel",
+  "num_test_images": 3000,
+  "attack_precision": "FP32 (no AMP)",
+  "pgd_steps": 10,
+  "pgd_step_size": "2.5 * eps / 10",
+  "completed_units": [
+    "s1a_pgd_full_intel_resnet50_seed0",
+    "s1a_pgd_full_intel_resnet50_seed1",
+    "s1a_pgd_full_intel_resnet50_seed2",
+    "s1a_pgd_full_intel_efficientnet_b0_seed0",
+    "s1a_pgd_full_intel_efficientnet_b0_seed1",
+    "s1a_pgd_full_intel_efficientnet_b0_seed2",
+    "s1a_pgd_full_intel_convnext_tiny_seed0",
+    "s1a_pgd_full_intel_convnext_tiny_seed1",
+    "s1a_pgd_full_intel_convnext_tiny_seed2",
+    "s1b_pgd_full_intel_swin_tiny_seed0",
+    "s1b_pgd_full_intel_swin_tiny_seed1",
+    "s1b_pgd_full_intel_swin_tiny_seed2"
+  ],
+  "aggregated": {
+    "resnet50": {
+      "num_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_test_images": 3000,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.9419,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.6699,
+          "std": 0.0197
+        },
+        "0.03": {
+          "mean": 0.6851,
+          "std": 0.0227
+        },
+        "0.05": {
+          "mean": 0.6712,
+          "std": 0.01
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.9419,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.7152,
+          "std": 0.0182
+        },
+        "0.03": {
+          "mean": 0.7252,
+          "std": 0.0204
+        },
+        "0.05": {
+          "mean": 0.7012,
+          "std": 0.0015
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.9419,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.0591,
+          "std": 0.0042
+        },
+        "0.03": {
+          "mean": 0.0134,
+          "std": 0.0034
+        },
+        "0.05": {
+          "mean": 0.0079,
+          "std": 0.0011
+        }
+      },
+      "pgd_monotonic_all_seeds": true,
+      "fgsm_overshoot_any_seed": true,
+      "fgsm_pred_overshoot_any_seed": true
+    },
+    "efficientnet_b0": {
+      "num_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_test_images": 3000,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.9369,
+          "std": 0.0028
+        },
+        "0.01": {
+          "mean": 0.1757,
+          "std": 0.0143
+        },
+        "0.03": {
+          "mean": 0.4438,
+          "std": 0.0116
+        },
+        "0.05": {
+          "mean": 0.2812,
+          "std": 0.1178
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.9369,
+          "std": 0.0028
+        },
+        "0.01": {
+          "mean": 0.2285,
+          "std": 0.0154
+        },
+        "0.03": {
+          "mean": 0.4815,
+          "std": 0.012
+        },
+        "0.05": {
+          "mean": 0.2856,
+          "std": 0.1228
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.9369,
+          "std": 0.0028
+        },
+        "0.01": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.03": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.05": {
+          "mean": 0.0001,
+          "std": 0.0001
+        }
+      },
+      "pgd_monotonic_all_seeds": false,
+      "fgsm_overshoot_any_seed": true,
+      "fgsm_pred_overshoot_any_seed": true
+    },
+    "convnext_tiny": {
+      "num_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_test_images": 3000,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.9427,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.6419,
+          "std": 0.0222
+        },
+        "0.03": {
+          "mean": 0.5806,
+          "std": 0.0269
+        },
+        "0.05": {
+          "mean": 0.5664,
+          "std": 0.0339
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.9427,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.6899,
+          "std": 0.0229
+        },
+        "0.03": {
+          "mean": 0.6292,
+          "std": 0.0279
+        },
+        "0.05": {
+          "mean": 0.6149,
+          "std": 0.035
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.9427,
+          "std": 0.0009
+        },
+        "0.01": {
+          "mean": 0.115,
+          "std": 0.0118
+        },
+        "0.03": {
+          "mean": 0.0005,
+          "std": 0.0003
+        },
+        "0.05": {
+          "mean": 0.0001,
+          "std": 0.0001
+        }
+      },
+      "pgd_monotonic_all_seeds": true,
+      "fgsm_overshoot_any_seed": false,
+      "fgsm_pred_overshoot_any_seed": false
+    },
+    "swin_tiny": {
+      "num_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_test_images": 3000,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.5917,
+          "std": 0.0344
+        },
+        "0.03": {
+          "mean": 0.54,
+          "std": 0.0498
+        },
+        "0.05": {
+          "mean": 0.5314,
+          "std": 0.0498
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.639,
+          "std": 0.0337
+        },
+        "0.03": {
+          "mean": 0.5868,
+          "std": 0.0488
+        },
+        "0.05": {
+          "mean": 0.5785,
+          "std": 0.0484
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.0432,
+          "std": 0.0185
+        },
+        "0.03": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.05": {
+          "mean": 0.0002,
+          "std": 0.0001
+        }
+      },
+      "pgd_monotonic_all_seeds": false,
+      "fgsm_overshoot_any_seed": false,
+      "fgsm_pred_overshoot_any_seed": false
+    }
+  }
+}

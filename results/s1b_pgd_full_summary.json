@@ -1,0 +1,81 @@
+{
+  "session_id": "S1b",
+  "dataset": "intel",
+  "num_test_images": 3000,
+  "attack_precision": "FP32 (no AMP)",
+  "pgd_steps": 10,
+  "pgd_step_size": "2.5 * eps / 10",
+  "completed_units": [
+    "s1b_pgd_full_intel_swin_tiny_seed0",
+    "s1b_pgd_full_intel_swin_tiny_seed1",
+    "s1b_pgd_full_intel_swin_tiny_seed2"
+  ],
+  "aggregated": {
+    "swin_tiny": {
+      "num_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_test_images": 3000,
+      "fgsm_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.5917,
+          "std": 0.0344
+        },
+        "0.03": {
+          "mean": 0.54,
+          "std": 0.0498
+        },
+        "0.05": {
+          "mean": 0.5314,
+          "std": 0.0498
+        }
+      },
+      "fgsm_pred_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.639,
+          "std": 0.0337
+        },
+        "0.03": {
+          "mean": 0.5868,
+          "std": 0.0488
+        },
+        "0.05": {
+          "mean": 0.5785,
+          "std": 0.0484
+        }
+      },
+      "pgd_accuracy": {
+        "0.0": {
+          "mean": 0.944,
+          "std": 0.0019
+        },
+        "0.01": {
+          "mean": 0.0432,
+          "std": 0.0185
+        },
+        "0.03": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "0.05": {
+          "mean": 0.0002,
+          "std": 0.0001
+        }
+      },
+      "pgd_monotonic_all_seeds": false,
+      "fgsm_overshoot_any_seed": false,
+      "fgsm_pred_overshoot_any_seed": false
+    }
+  }
+}

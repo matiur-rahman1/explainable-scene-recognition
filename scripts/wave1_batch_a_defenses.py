@@ -899,6 +899,13 @@ def evaluate_cam_drift_and_faithfulness_fp32(
             }
             for k, vals in metrics[m].items()
         }
+        # Save per-image arrays for 10,000-sample paired bootstrap test in Session S9
+        out_summary[f"{m}_per_image"] = {
+            "cosine_sim": [round(float(x), 5) for x in metrics[m]["cosine_sim"]],
+            "spearman_rho": [round(float(x), 5) for x in metrics[m]["spearman_rho"]],
+            "top20_iou": [round(float(x), 5) for x in metrics[m]["top20_iou"]],
+            "delta_auc": [round(float(x), 5) for x in metrics[m]["delta_auc"]],
+        }
     return out_summary
 
 
@@ -1429,7 +1436,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--stages", nargs="+", default=["s3", "s4", "s5"], choices=["s3", "s4", "s5"])
     p.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     p.add_argument("--batch_size", type=int, default=64)
-    p.add_argument("--num_workers", type=int, default=2)
+    p.add_argument("--num_workers", type=int, default=0)
     p.add_argument("--no_dp", action="store_true")
     p.add_argument("--budget_minutes", type=float, default=600.0)
     p.add_argument("--dry_run", action="store_true")

@@ -911,7 +911,7 @@ def evaluate_autoattack_suite_fp32(
         getattr(test_ds, "targets", []), max_samples=num_samples, seed=42
     )
     sub_loader = DataLoader(
-        Subset(test_ds, indices), batch_size=batch_size, shuffle=False, num_workers=2
+        Subset(test_ds, indices), batch_size=batch_size, shuffle=False, num_workers=0
     )
 
     set_seed(seed + 2026)
@@ -1513,7 +1513,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--stages", nargs="+", default=["s1b_clip", "s2", "s7"], choices=["s1b_clip", "s2", "s7"])
     p.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     p.add_argument("--batch_size", type=int, default=64)
-    p.add_argument("--num_workers", type=int, default=2)
+    p.add_argument("--num_workers", type=int, default=0)
     p.add_argument("--no_dp", action="store_true")
     p.add_argument("--budget_minutes", type=float, default=600.0)
     p.add_argument("--dry_run", action="store_true")

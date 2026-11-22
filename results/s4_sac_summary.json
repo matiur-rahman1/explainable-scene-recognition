@@ -1,0 +1,87 @@
+{
+  "session_id": "S4",
+  "completed_units": [
+    "s4_sac_intel_resnet50_beta0p0_seed0",
+    "s4_sac_intel_resnet50_beta0p0_seed1",
+    "s4_sac_intel_resnet50_beta0p0_seed2",
+    "s4_sac_intel_resnet50_beta0p05_seed0"
+  ],
+  "aggregated": {
+    "resnet50": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "beta": 0.0,
+        "clean_acc": {
+          "mean": 0.928,
+          "std": 0.0012
+        },
+        "pgd_001": {
+          "mean": 0.2096,
+          "std": 0.0125
+        },
+        "pgd_003": {
+          "mean": 0.0787,
+          "std": 0.0146
+        },
+        "pgd_005": {
+          "mean": 0.0415,
+          "std": 0.0085
+        },
+        "vg_cam_cosine": {
+          "mean": 0.8586,
+          "std": 0.0191
+        },
+        "vg_cam_spearman": {
+          "mean": 0.7359,
+          "std": 0.0354
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.4422,
+          "std": 0.0282
+        },
+        "vg_delta_auc": {
+          "mean": 0.176,
+          "std": 0.0139
+        }
+      },
+      "beta_0.05": {
+        "num_seeds": 1,
+        "beta": 0.05,
+        "clean_acc": {
+          "mean": 0.932,
+          "std": 0.0
+        },
+        "pgd_001": {
+          "mean": 0.2207,
+          "std": 0.0
+        },
+        "pgd_003": {
+          "mean": 0.103,
+          "std": 0.0
+        },
+        "pgd_005": {
+          "mean": 0.059,
+          "std": 0.0
+        },
+        "vg_cam_cosine": {
+          "mean": 0.8767,
+          "std": 0.0
+        },
+        "vg_cam_spearman": {
+          "mean": 0.7756,
+          "std": 0.0
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.4723,
+          "std": 0.0
+        },
+        "vg_delta_auc": {
+          "mean": 0.1647,
+          "std": 0.0
+        }
+      }
+    },
+    "convnext_tiny": {},
+    "swin_tiny": {}
+  }
+}

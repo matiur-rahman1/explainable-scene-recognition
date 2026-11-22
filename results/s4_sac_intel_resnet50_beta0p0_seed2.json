@@ -1,0 +1,138 @@
+{
+  "unit_id": "s4_sac_intel_resnet50_beta0p0_seed2",
+  "session_id": "S4",
+  "dataset": "intel",
+  "defense_type": "sac_pgd_at",
+  "model": "resnet50",
+  "beta": 0.0,
+  "seed": 2,
+  "init_checkpoint": "/kaggle/input/notebooks/matiurrahman11/notebook12b3779eb4/checkpoints/best_resnet50_intel_seed2.pth",
+  "saved_checkpoint": "/kaggle/working/checkpoints/best_resnet50_sac_beta0p0_intel_seed2.pth",
+  "environment": {
+    "session_id": "Wave1_BatchA_S3_S4_S5",
+    "environment": "kaggle",
+    "git_commit": "05d8de8",
+    "timestamp_utc": "2026-11-22T12:07:36.036991+00:00",
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "numpy_version": "2.1.3",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "gpu_vram_gb": 14.56
+  },
+  "history": {
+    "train_loss": [
+      0.8017,
+      0.7375,
+      0.7084
+    ],
+    "reg_loss": [
+      0.138,
+      0.1534,
+      0.161
+    ],
+    "val_clean_acc": [
+      0.95,
+      0.94,
+      0.9433
+    ],
+    "val_pgd_acc": [
+      0.1267,
+      0.18,
+      0.17
+    ],
+    "best_epoch": 2,
+    "best_combined_val_score": 0.56
+  },
+  "num_test_images": 3000,
+  "clean_accuracy": 0.9267,
+  "fgsm_accuracy": {
+    "0.0": 0.9267,
+    "0.03": 0.7443
+  },
+  "fgsm_pred_accuracy": {
+    "0.0": 0.9267,
+    "0.03": 0.7863
+  },
+  "pgd_accuracy": {
+    "0.0": 0.9267,
+    "0.01": 0.1947,
+    "0.03": 0.0697,
+    "0.05": 0.038
+  },
+  "pgd_correct_counts": {
+    "0.0": 2780,
+    "0.01": 584,
+    "0.03": 209,
+    "0.05": 114
+  },
+  "cam_drift_and_faithfulness": {
+    "num_eval_images": 200,
+    "epsilon": 0.03,
+    "pgd_steps": 10,
+    "vg_layercam": {
+      "cosine_sim": {
+        "mean": 0.8327,
+        "std": 0.1238
+      },
+      "spearman_rho": {
+        "mean": 0.6902,
+        "std": 0.2143
+      },
+      "top20_iou": {
+        "mean": 0.4023,
+        "std": 0.2007
+      },
+      "l1_drift": {
+        "mean": 0.1554,
+        "std": 0.0573
+      },
+      "insertion_auc": {
+        "mean": 0.6863,
+        "std": 0.1361
+      },
+      "deletion_auc": {
+        "mean": 0.499,
+        "std": 0.1917
+      },
+      "delta_auc": {
+        "mean": 0.1873,
+        "std": 0.1257
+      }
+    },
+    "gradcam": {
+      "cosine_sim": {
+        "mean": 0.4113,
+        "std": 0.3274
+      },
+      "spearman_rho": {
+        "mean": 0.2423,
+        "std": 0.4072
+      },
+      "top20_iou": {
+        "mean": 0.2359,
+        "std": 0.2348
+      },
+      "l1_drift": {
+        "mean": 0.1913,
+        "std": 0.0652
+      },
+      "insertion_auc": {
+        "mean": 0.6964,
+        "std": 0.1254
+      },
+      "deletion_auc": {
+        "mean": 0.4877,
+        "std": 0.1988
+      },
+      "delta_auc": {
+        "mean": 0.2087,
+        "std": 0.1299
+      }
+    }
+  },
+  "elapsed_seconds": 1547.59
+}

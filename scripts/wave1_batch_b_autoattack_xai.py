@@ -145,22 +145,22 @@ def detect_env_dirs(
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
 
-    used_input_cache = False
+    # IMPORTANT: /kaggle/input is READ-ONLY (os error 30 if HF/timm/open_clip tries to write logs or weights there).
+    # Always point HF_HOME, TORCH_HOME, TIMM_CACHE_DIR to writable /kaggle/working/pretrained_cache,
+    # and pre-populate it from ALL attached /kaggle/input/**/pretrained_cache directories.
     k_in = Path("/kaggle/input")
     if k_in.is_dir():
-        for cand in k_in.rglob("pretrained_cache"):
+        for cand in sorted(k_in.rglob("pretrained_cache")):
             if cand.is_dir():
-                os.environ.setdefault("HF_HOME", str(cand / "hf"))
-                os.environ.setdefault("TORCH_HOME", str(cand / "torch"))
-                os.environ.setdefault("TIMM_CACHE_DIR", str(cand / "timm"))
-                used_input_cache = True
-                print(f"[CACHE] Using attached pretrained_cache from {cand}")
-                break
+                try:
+                    shutil.copytree(cand, cache_dir, dirs_exist_ok=True)
+                    print(f"[CACHE] Copied cached weights from {cand} -> writable {cache_dir}")
+                except Exception as e:
+                    print(f"[WARN] Could not copy cache from {cand}: {e}")
 
-    if not used_input_cache:
-        os.environ.setdefault("HF_HOME", str(cache_dir / "hf"))
-        os.environ.setdefault("TORCH_HOME", str(cache_dir / "torch"))
-        os.environ.setdefault("TIMM_CACHE_DIR", str(cache_dir / "timm"))
+    os.environ["HF_HOME"] = str(cache_dir / "hf")
+    os.environ["TORCH_HOME"] = str(cache_dir / "torch")
+    os.environ["TIMM_CACHE_DIR"] = str(cache_dir / "timm")
 
     return env_name, root, res_dir, ckpt_dir, cache_dir
 

@@ -69,7 +69,7 @@ This repository benchmarks six architectures across three paradigms—**Classica
 
 ```bibtex
 @article{rahman2026explainable_neurocomputing,
-  author  = {Rahman, MD Matiur and Tao, Huanjie},
+  author  = {Rahman, MD Matiur},
   title   = {Explainable Deep Learning for Scene Classification and Pattern Recognition: A Cross-Paradigm Benchmark and Attribution-Consistent Adversarial Defense},
   journal = {Neurocomputing},
   year    = {2026},

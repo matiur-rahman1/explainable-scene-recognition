@@ -10,7 +10,16 @@
     "s4_sac_intel_resnet50_beta0p1_seed0",
     "s4_sac_intel_resnet50_beta0p1_seed1",
     "s4_sac_intel_resnet50_beta0p1_seed2",
-    "s4_sac_intel_resnet50_beta0p2_seed0"
+    "s4_sac_intel_resnet50_beta0p2_seed0",
+    "s4_sac_intel_resnet50_beta0p2_seed1",
+    "s4_sac_intel_resnet50_beta0p2_seed2",
+    "s4_sac_intel_convnext_tiny_beta0p0_seed0",
+    "s4_sac_intel_convnext_tiny_beta0p0_seed1",
+    "s4_sac_intel_convnext_tiny_beta0p0_seed2",
+    "s4_sac_intel_convnext_tiny_beta0p05_seed0",
+    "s4_sac_intel_convnext_tiny_beta0p05_seed1",
+    "s4_sac_intel_convnext_tiny_beta0p05_seed2",
+    "s4_sac_intel_convnext_tiny_beta0p1_seed0"
   ],
   "aggregated": {
     "resnet50": {
@@ -123,43 +132,152 @@
         }
       },
       "beta_0.2": {
-        "num_seeds": 1,
+        "num_seeds": 3,
         "beta": 0.2,
         "clean_acc": {
-          "mean": 0.9237,
+          "mean": 0.9289,
+          "std": 0.0037
+        },
+        "pgd_001": {
+          "mean": 0.2424,
+          "std": 0.0053
+        },
+        "pgd_003": {
+          "mean": 0.1029,
+          "std": 0.0063
+        },
+        "pgd_005": {
+          "mean": 0.0597,
+          "std": 0.0073
+        },
+        "vg_cam_cosine": {
+          "mean": 0.8949,
+          "std": 0.008
+        },
+        "vg_cam_spearman": {
+          "mean": 0.8137,
+          "std": 0.0146
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.5056,
+          "std": 0.0166
+        },
+        "vg_delta_auc": {
+          "mean": 0.1798,
+          "std": 0.0126
+        }
+      }
+    },
+    "convnext_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "beta": 0.0,
+        "clean_acc": {
+          "mean": 0.924,
+          "std": 0.0069
+        },
+        "pgd_001": {
+          "mean": 0.8371,
+          "std": 0.0489
+        },
+        "pgd_003": {
+          "mean": 0.6639,
+          "std": 0.0174
+        },
+        "pgd_005": {
+          "mean": 0.3981,
+          "std": 0.0083
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9668,
+          "std": 0.0234
+        },
+        "vg_cam_spearman": {
+          "mean": 0.8922,
+          "std": 0.072
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.6717,
+          "std": 0.1134
+        },
+        "vg_delta_auc": {
+          "mean": 0.1993,
+          "std": 0.0183
+        }
+      },
+      "beta_0.05": {
+        "num_seeds": 3,
+        "beta": 0.05,
+        "clean_acc": {
+          "mean": 0.9197,
+          "std": 0.0013
+        },
+        "pgd_001": {
+          "mean": 0.8711,
+          "std": 0.0021
+        },
+        "pgd_003": {
+          "mean": 0.6808,
+          "std": 0.0025
+        },
+        "pgd_005": {
+          "mean": 0.3936,
+          "std": 0.004
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9852,
+          "std": 0.003
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9502,
+          "std": 0.0079
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.7524,
+          "std": 0.0032
+        },
+        "vg_delta_auc": {
+          "mean": 0.183,
+          "std": 0.0266
+        }
+      },
+      "beta_0.1": {
+        "num_seeds": 1,
+        "beta": 0.1,
+        "clean_acc": {
+          "mean": 0.921,
           "std": 0.0
         },
         "pgd_001": {
-          "mean": 0.2463,
+          "mean": 0.875,
           "std": 0.0
         },
         "pgd_003": {
-          "mean": 0.1117,
+          "mean": 0.6817,
           "std": 0.0
         },
         "pgd_005": {
-          "mean": 0.07,
+          "mean": 0.3983,
           "std": 0.0
         },
         "vg_cam_cosine": {
-          "mean": 0.8917,
+          "mean": 0.9877,
           "std": 0.0
         },
         "vg_cam_spearman": {
-          "mean": 0.8056,
+          "mean": 0.9498,
           "std": 0.0
         },
         "vg_cam_top20_iou": {
-          "mean": 0.5079,
+          "mean": 0.7546,
           "std": 0.0
         },
         "vg_delta_auc": {
-          "mean": 0.1624,
+          "mean": 0.2173,
           "std": 0.0
         }
       }
     },
-    "convnext_tiny": {},
     "swin_tiny": {}
   }
 }

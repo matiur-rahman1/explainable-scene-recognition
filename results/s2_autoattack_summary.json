@@ -1,0 +1,113 @@
+{
+  "session_id": "S2",
+  "completed_units": [
+    "s2_autoattack_intel_resnet50_seed0",
+    "s2_autoattack_intel_resnet50_seed1",
+    "s2_autoattack_intel_resnet50_seed2",
+    "s2_autoattack_intel_efficientnet_b0_seed0",
+    "s2_autoattack_intel_efficientnet_b0_seed1",
+    "s2_autoattack_intel_efficientnet_b0_seed2",
+    "s2_autoattack_intel_convnext_tiny_seed0"
+  ],
+  "aggregated": {
+    "resnet50": {
+      "num_seeds": 3,
+      "num_eval_images": 1000,
+      "epsilon": 0.03,
+      "clean_accuracy": {
+        "mean": 0.9353,
+        "std": 0.0021
+      },
+      "fgsm_accuracy": {
+        "mean": 0.6783,
+        "std": 0.0276
+      },
+      "pgd10_accuracy": {
+        "mean": 0.011,
+        "std": 0.0029
+      },
+      "apgd_ce_accuracy": {
+        "mean": 0.002,
+        "std": 0.0014
+      },
+      "apgd_dlr_accuracy": {
+        "mean": 0.0007,
+        "std": 0.0009
+      },
+      "square_accuracy": {
+        "mean": 0.6427,
+        "std": 0.0341
+      },
+      "autoattack_ensemble_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "efficientnet_b0": {
+      "num_seeds": 3,
+      "num_eval_images": 1000,
+      "epsilon": 0.03,
+      "clean_accuracy": {
+        "mean": 0.9313,
+        "std": 0.0031
+      },
+      "fgsm_accuracy": {
+        "mean": 0.4453,
+        "std": 0.0249
+      },
+      "pgd10_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "apgd_ce_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "apgd_dlr_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "square_accuracy": {
+        "mean": 0.318,
+        "std": 0.0071
+      },
+      "autoattack_ensemble_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "convnext_tiny": {
+      "num_seeds": 1,
+      "num_eval_images": 1000,
+      "epsilon": 0.03,
+      "clean_accuracy": {
+        "mean": 0.934,
+        "std": 0.0
+      },
+      "fgsm_accuracy": {
+        "mean": 0.602,
+        "std": 0.0
+      },
+      "pgd10_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "apgd_ce_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "apgd_dlr_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "square_accuracy": {
+        "mean": 0.763,
+        "std": 0.0
+      },
+      "autoattack_ensemble_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}

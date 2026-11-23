@@ -1555,6 +1555,7 @@ def main() -> None:
         print(f"[DRY RUN COMPLETE] All S1b-CLIP/S2/S7 pipelines verified in {dt:.1f}s! Pending units: {pending}/{len(queue)}.")
         return
 
+    import gc
     all_durations: List[float] = []
 
     for idx, u in enumerate(queue, start=1):
@@ -1601,168 +1602,180 @@ def main() -> None:
         print(f"\n>>> [UNIT {idx}/{len(queue)}] Starting {unit_id} (Elapsed: {elapsed_sec/60:.1f}m) <<<")
         unit_t0 = time.perf_counter()
 
-        if stage == "s1b_clip":
-            model, ckpt_src = load_s1_model(model_name, seed, found_ckpts, class_names, device, use_dp=use_dp)
-            # Evaluate Clean, FGSM, FGSM_pred, PGD-10 on all 3,000 test images in strict FP32
-            clean_corr = 0
-            clean_tot = 0
-            with torch.no_grad():
-                with torch.amp.autocast(device_type=device.type, enabled=False):
-                    for images, labels in test_loader:
+        try:
+            if stage == "s1b_clip":
+                model, ckpt_src = load_s1_model(model_name, seed, found_ckpts, class_names, device, use_dp=use_dp)
+                # Evaluate Clean, FGSM, FGSM_pred, PGD-10 on all 3,000 test images in strict FP32
+                clean_corr = 0
+                clean_tot = 0
+                with torch.no_grad():
+                    with torch.amp.autocast(device_type=device.type, enabled=False):
+                        for images, labels in test_loader:
+                            images = images.to(device).float()
+                            labels = labels.to(device)
+                            clean_corr += int((model(images).argmax(dim=1) == labels).sum().item())
+                            clean_tot += images.size(0)
+                clean_acc = round(clean_corr / max(1, clean_tot), 4)
+                fgsm_res = {"0.0": clean_acc}
+                fgsm_pred_res = {"0.0": clean_acc}
+                pgd_res = {"0.0": clean_acc}
+                pgd_counts = {"0.0": clean_corr}
+
+                atk_seed = 0 if model_name == "clip_zeroshot" else seed
+                for eps in (0.01, 0.03, 0.05):
+                    ek = str(eps)
+                    fc, fpc, pc, tot = 0, 0, 0, 0
+                    set_seed(atk_seed * 1000 + int(round(eps * 10000)))
+                    for images, labels in tqdm(test_loader, leave=False, desc=f"CLIP FP32 Attacks (eps={eps})"):
                         images = images.to(device).float()
                         labels = labels.to(device)
-                        clean_corr += int((model(images).argmax(dim=1) == labels).sum().item())
-                        clean_tot += images.size(0)
-            clean_acc = round(clean_corr / max(1, clean_tot), 4)
-            fgsm_res = {"0.0": clean_acc}
-            fgsm_pred_res = {"0.0": clean_acc}
-            pgd_res = {"0.0": clean_acc}
-            pgd_counts = {"0.0": clean_corr}
+                        af = fgsm_attack_fp32(model, images, labels, epsilon=eps, use_pred_label=False)
+                        afp = fgsm_attack_fp32(model, images, labels, epsilon=eps, use_pred_label=True)
+                        ap = pgd_attack_fp32(model, images, labels, epsilon=eps, num_steps=10)
+                        with torch.no_grad():
+                            with torch.amp.autocast(device_type=device.type, enabled=False):
+                                fc += int((model(af).argmax(dim=1) == labels).sum().item())
+                                fpc += int((model(afp).argmax(dim=1) == labels).sum().item())
+                                pc += int((model(ap).argmax(dim=1) == labels).sum().item())
+                        tot += images.size(0)
+                    fgsm_res[ek] = round(fc / max(1, tot), 4)
+                    fgsm_pred_res[ek] = round(fpc / max(1, tot), 4)
+                    pgd_res[ek] = round(pc / max(1, tot), 4)
+                    pgd_counts[ek] = pc
 
-            atk_seed = 0 if model_name == "clip_zeroshot" else seed
-            for eps in (0.01, 0.03, 0.05):
-                ek = str(eps)
-                fc, fpc, pc, tot = 0, 0, 0, 0
-                set_seed(atk_seed * 1000 + int(round(eps * 10000)))
-                for images, labels in tqdm(test_loader, leave=False, desc=f"CLIP FP32 Attacks (eps={eps})"):
-                    images = images.to(device).float()
-                    labels = labels.to(device)
-                    af = fgsm_attack_fp32(model, images, labels, epsilon=eps, use_pred_label=False)
-                    afp = fgsm_attack_fp32(model, images, labels, epsilon=eps, use_pred_label=True)
-                    ap = pgd_attack_fp32(model, images, labels, epsilon=eps, num_steps=10)
-                    with torch.no_grad():
-                        with torch.amp.autocast(device_type=device.type, enabled=False):
-                            fc += int((model(af).argmax(dim=1) == labels).sum().item())
-                            fpc += int((model(afp).argmax(dim=1) == labels).sum().item())
-                            pc += int((model(ap).argmax(dim=1) == labels).sum().item())
-                    tot += images.size(0)
-                fgsm_res[ek] = round(fc / max(1, tot), 4)
-                fgsm_pred_res[ek] = round(fpc / max(1, tot), 4)
-                pgd_res[ek] = round(pc / max(1, tot), 4)
-                pgd_counts[ek] = pc
+                eks = ["0.0", "0.01", "0.03", "0.05"]
+                p_seq = [pgd_res[k] for k in eks]
+                f_seq = [fgsm_res[k] for k in eks]
+                fp_seq = [fgsm_pred_res[k] for k in eks]
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S1b",
+                    "dataset": "intel",
+                    "model": model_name,
+                    "backbone_id": "open_clip:ViT-B-16/openai",
+                    "seed": seed,
+                    "checkpoint_source": ckpt_src,
+                    "environment": env_meta,
+                    "num_test_images": clean_tot,
+                    "clean_accuracy": clean_acc,
+                    "fgsm_accuracy": fgsm_res,
+                    "fgsm_pred_accuracy": fgsm_pred_res,
+                    "pgd_accuracy": pgd_res,
+                    "pgd_correct_counts": pgd_counts,
+                    "diagnostics": {
+                        "pgd_strictly_monotonic_non_increasing": all(p_seq[i] >= p_seq[i + 1] for i in range(3)),
+                        "fgsm_non_monotonic_overshoot": any(f_seq[i] < f_seq[i + 1] for i in range(3)),
+                        "fgsm_pred_non_monotonic_overshoot": any(fp_seq[i] < fp_seq[i + 1] for i in range(3)),
+                    },
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
+                print(
+                    f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {clean_acc*100:.2f}% | "
+                    f"PGD-10(.01/.03/.05): {pgd_res['0.01']*100:.2f}%/{pgd_res['0.03']*100:.2f}%/{pgd_res['0.05']*100:.2f}% | "
+                    f"Time: {unit_sec/60:.1f}m"
+                )
 
-            eks = ["0.0", "0.01", "0.03", "0.05"]
-            p_seq = [pgd_res[k] for k in eks]
-            f_seq = [fgsm_res[k] for k in eks]
-            fp_seq = [fgsm_pred_res[k] for k in eks]
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S1b",
-                "dataset": "intel",
-                "model": model_name,
-                "backbone_id": "open_clip:ViT-B-16/openai",
-                "seed": seed,
-                "checkpoint_source": ckpt_src,
-                "environment": env_meta,
-                "num_test_images": clean_tot,
-                "clean_accuracy": clean_acc,
-                "fgsm_accuracy": fgsm_res,
-                "fgsm_pred_accuracy": fgsm_pred_res,
-                "pgd_accuracy": pgd_res,
-                "pgd_correct_counts": pgd_counts,
-                "diagnostics": {
-                    "pgd_strictly_monotonic_non_increasing": all(p_seq[i] >= p_seq[i + 1] for i in range(3)),
-                    "fgsm_non_monotonic_overshoot": any(f_seq[i] < f_seq[i + 1] for i in range(3)),
-                    "fgsm_pred_non_monotonic_overshoot": any(fp_seq[i] < fp_seq[i + 1] for i in range(3)),
-                },
-                "elapsed_seconds": round(unit_sec, 2),
-            }
-            print(
-                f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {clean_acc*100:.2f}% | "
-                f"PGD-10(.01/.03/.05): {pgd_res['0.01']*100:.2f}%/{pgd_res['0.03']*100:.2f}%/{pgd_res['0.05']*100:.2f}% | "
-                f"Time: {unit_sec/60:.1f}m"
-            )
+            elif stage == "s2":
+                model, ckpt_src = load_s1_model(model_name, seed, found_ckpts, class_names, device, use_dp=use_dp)
+                aa_res = evaluate_autoattack_suite_fp32(
+                    model=model,
+                    test_ds=test_ds,
+                    device=device,
+                    seed=seed,
+                    num_samples=1000,
+                    epsilon=0.03,
+                    batch_size=args.batch_size,
+                    apgd_steps=25,
+                    square_queries=120,
+                )
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S2",
+                    "dataset": "intel",
+                    "model": model_name,
+                    "seed": seed,
+                    "checkpoint_source": ckpt_src,
+                    "environment": env_meta,
+                    **aa_res,
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
+                print(
+                    f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {aa_res['clean_accuracy']*100:.2f}% | "
+                    f"PGD-10: {aa_res['pgd10_accuracy']*100:.2f}% | APGD-CE: {aa_res['apgd_ce_accuracy']*100:.2f}% | "
+                    f"APGD-DLR: {aa_res['apgd_dlr_accuracy']*100:.2f}% | Square: {aa_res['square_accuracy']*100:.2f}% | "
+                    f"AA-Ensemble: {aa_res['autoattack_ensemble_accuracy']*100:.2f}% | Time: {unit_sec/60:.1f}m"
+                )
 
-        elif stage == "s2":
-            model, ckpt_src = load_s1_model(model_name, seed, found_ckpts, class_names, device, use_dp=use_dp)
-            aa_res = evaluate_autoattack_suite_fp32(
-                model=model,
-                test_ds=test_ds,
-                device=device,
-                seed=seed,
-                num_samples=1000,
-                epsilon=0.03,
-                batch_size=args.batch_size,
-                apgd_steps=25,
-                square_queries=120,
-            )
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S2",
-                "dataset": "intel",
-                "model": model_name,
-                "seed": seed,
-                "checkpoint_source": ckpt_src,
-                "environment": env_meta,
-                **aa_res,
-                "elapsed_seconds": round(unit_sec, 2),
-            }
-            print(
-                f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {aa_res['clean_accuracy']*100:.2f}% | "
-                f"PGD-10: {aa_res['pgd10_accuracy']*100:.2f}% | APGD-CE: {aa_res['apgd_ce_accuracy']*100:.2f}% | "
-                f"APGD-DLR: {aa_res['apgd_dlr_accuracy']*100:.2f}% | Square: {aa_res['square_accuracy']*100:.2f}% | "
-                f"AA-Ensemble: {aa_res['autoattack_ensemble_accuracy']*100:.2f}% | Time: {unit_sec/60:.1f}m"
-            )
+            elif stage == "s7_xai":
+                model, ckpt_src = load_s1_model(model_name, 0, found_ckpts, class_names, device, use_dp=use_dp)
+                xai_res = evaluate_s7_xai_unit_fp32(
+                    model=model,
+                    model_name=model_name,
+                    test_ds=test_ds,
+                    device=device,
+                    num_samples=1000,
+                    steps=20,
+                )
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S7",
+                    "dataset": "intel",
+                    "model": model_name,
+                    "seed": 0,
+                    "checkpoint_source": ckpt_src,
+                    "environment": env_meta,
+                    "xai_results": xai_res,
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
+                vg_d = xai_res["methods"]["vg_layercam"]["delta_auc"]["mean"]
+                gc_d = xai_res["methods"]["gradcam"]["delta_auc"]["mean"]
+                hr_d = xai_res["methods"]["hirescam"]["delta_auc"]["mean"]
+                print(
+                    f"[UNIT {idx}/{len(queue)} DONE] {unit_id} (N=1,000) | "
+                    f"Delta-AUC -> VG-LayerCAM: {vg_d:+.4f} | Grad-CAM: {gc_d:+.4f} | HiResCAM: {hr_d:+.4f} | "
+                    f"Time: {unit_sec/60:.1f}m"
+                )
 
-        elif stage == "s7_xai":
-            model, ckpt_src = load_s1_model(model_name, 0, found_ckpts, class_names, device, use_dp=use_dp)
-            xai_res = evaluate_s7_xai_unit_fp32(
-                model=model,
-                model_name=model_name,
-                test_ds=test_ds,
-                device=device,
-                num_samples=1000,
-                steps=20,
-            )
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S7",
-                "dataset": "intel",
-                "model": model_name,
-                "seed": 0,
-                "checkpoint_source": ckpt_src,
-                "environment": env_meta,
-                "xai_results": xai_res,
-                "elapsed_seconds": round(unit_sec, 2),
-            }
-            vg_d = xai_res["methods"]["vg_layercam"]["delta_auc"]["mean"]
-            gc_d = xai_res["methods"]["gradcam"]["delta_auc"]["mean"]
-            hr_d = xai_res["methods"]["hirescam"]["delta_auc"]["mean"]
-            print(
-                f"[UNIT {idx}/{len(queue)} DONE] {unit_id} (N=1,000) | "
-                f"Delta-AUC -> VG-LayerCAM: {vg_d:+.4f} | Grad-CAM: {gc_d:+.4f} | HiResCAM: {hr_d:+.4f} | "
-                f"Time: {unit_sec/60:.1f}m"
-            )
+            elif stage == "s7_diag":
+                diag_res = run_s7_diagnostics_fp32(
+                    found_ckpts=found_ckpts,
+                    test_ds=test_ds,
+                    class_names=class_names,
+                    device=device,
+                    num_samples=200,
+                )
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S7_Diagnostics",
+                    "dataset": "intel",
+                    "environment": env_meta,
+                    "diagnostics": diag_res,
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
+                print(f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | All 3 S7 diagnostics finished in {unit_sec/60:.1f}m!")
+            else:
+                raise ValueError(f"Unknown stage {stage}")
 
-        elif stage == "s7_diag":
-            diag_res = run_s7_diagnostics_fp32(
-                found_ckpts=found_ckpts,
-                test_ds=test_ds,
-                class_names=class_names,
-                device=device,
-                num_samples=200,
-            )
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S7_Diagnostics",
-                "dataset": "intel",
-                "environment": env_meta,
-                "diagnostics": diag_res,
-                "elapsed_seconds": round(unit_sec, 2),
-            }
-            print(f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | All 3 S7 diagnostics finished in {unit_sec/60:.1f}m!")
-        else:
-            raise ValueError(f"Unknown stage {stage}")
+            with open(json_path, "w", encoding="utf-8") as f:
+                json.dump(payload, f, indent=2)
 
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2)
-
-        all_durations.append(unit_sec)
-        update_all_summaries_and_zip(root, res_dir, args.seeds)
+            all_durations.append(unit_sec)
+            update_all_summaries_and_zip(root, res_dir, args.seeds)
+        except Exception as e:
+            import traceback
+            print(f"[ERROR in {unit_id}]: {e}")
+            traceback.print_exc()
+            update_all_summaries_and_zip(root, res_dir, args.seeds)
+        finally:
+            if "model" in locals():
+                del model
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
     update_all_summaries_and_zip(root, res_dir, args.seeds)
     print("\n" + "=" * 80)

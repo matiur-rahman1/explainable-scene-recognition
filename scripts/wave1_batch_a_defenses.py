@@ -1525,158 +1525,164 @@ def main() -> None:
         print(f"\n>>> [UNIT {idx}/{len(queue)}] Starting {unit_id} (Elapsed: {elapsed_sec/60:.1f}m) <<<")
         unit_t0 = time.perf_counter()
 
-        train_loader, val_loader, test_loader, test_ds, class_names = create_intel_loaders(
-            args.data_dir,
-            img_size=224,
-            batch_size=args.batch_size,
-            num_workers=args.num_workers,
-            seed=seed,
-        )
-
-        if stage == "s3":
-            ckpt_path = ckpt_dir / f"best_{model_name}_ls0_intel_seed{seed}.pth"
-            model, hist, _ = train_standard_clean_model(
-                model_name=model_name,
+        try:
+            train_loader, val_loader, test_loader, test_ds, class_names = create_intel_loaders(
+                args.data_dir,
+                img_size=224,
+                batch_size=args.batch_size,
+                num_workers=args.num_workers,
                 seed=seed,
-                train_loader=train_loader,
-                val_loader=val_loader,
-                num_classes=len(class_names),
-                device=device,
-                epochs=6,
-                lr=2e-4,
-                label_smoothing=0.0,
-                save_path=ckpt_path,
-                use_dp=use_dp,
             )
-            atk_res = evaluate_full_test_attacks_fp32(
-                model=model,
-                test_loader=test_loader,
-                device=device,
-                seed=seed,
-                epsilons=DEFAULT_EPSILONS,
-                pgd_steps=10,
-                eval_fgsm_all_eps=True,
-            )
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S3",
-                "dataset": "intel",
-                "model": model_name,
-                "seed": seed,
-                "label_smoothing": 0.0,
-                "environment": env_meta,
-                "history": hist,
-                "num_test_images": atk_res["num_test_images"],
-                "clean_accuracy": atk_res["clean_accuracy"],
-                "fgsm_accuracy": atk_res["fgsm_accuracy"],
-                "fgsm_pred_accuracy": atk_res["fgsm_pred_accuracy"],
-                "pgd_accuracy": atk_res["pgd_accuracy"],
-                "pgd_correct_counts": atk_res["pgd_correct_counts"],
-                "elapsed_seconds": round(unit_sec, 2),
-            }
-        else:
-            defense_type = u["defense_type"]
-            beta_val = float(u["beta"])
-            b_tag = str(beta_val).replace(".", "p")
-            ckpt_name = (
-                f"best_{model_name}_sac_beta{b_tag}_intel_seed{seed}.pth"
-                if stage == "s4"
-                else f"best_{model_name}_{defense_type}_intel_seed{seed}.pth"
-            )
-            ckpt_path = ckpt_dir / ckpt_name
 
-            init_model, init_src = load_clean_s1_checkpoint(
-                model_name=model_name,
-                seed=seed,
-                found_ckpts=found_ckpts,
-                ckpt_dir=ckpt_dir,
-                train_loader=train_loader,
-                val_loader=val_loader,
-                num_classes=len(class_names),
-                device=device,
-            )
-            model, hist, _ = train_defended_model(
-                defense_type=defense_type,
-                model_name=model_name,
-                seed=seed,
-                beta_val=beta_val,
-                init_model=init_model,
-                train_loader=train_loader,
-                val_loader=val_loader,
-                device=device,
-                save_path=ckpt_path,
-                epochs=3,
-                lr=1e-4,
-                epsilon=0.03,
-                pgd_steps=2,
-                clean_weight=0.5,
-                use_dp=use_dp,
-            )
-            atk_res = evaluate_full_test_attacks_fp32(
-                model=model,
-                test_loader=test_loader,
-                device=device,
-                seed=seed,
-                epsilons=DEFAULT_EPSILONS,
-                pgd_steps=10,
-                eval_fgsm_all_eps=False,
-            )
-            drift_res = evaluate_cam_drift_and_faithfulness_fp32(
-                model=model,
-                model_name=model_name,
-                test_ds=test_ds,
-                device=device,
-                seed=seed,
-                num_samples=200,
-                epsilon=0.03,
-                pgd_steps=10,
-                ins_del_steps=20,
-            )
-            unit_sec = time.perf_counter() - unit_t0
-            payload = {
-                "unit_id": unit_id,
-                "session_id": "S4" if stage == "s4" else "S5",
-                "dataset": "intel",
-                "defense_type": defense_type,
-                "model": model_name,
-                "beta": beta_val,
-                "seed": seed,
-                "init_checkpoint": init_src,
-                "saved_checkpoint": str(ckpt_path),
-                "environment": env_meta,
-                "history": hist,
-                "num_test_images": atk_res["num_test_images"],
-                "clean_accuracy": atk_res["clean_accuracy"],
-                "fgsm_accuracy": atk_res["fgsm_accuracy"],
-                "fgsm_pred_accuracy": atk_res["fgsm_pred_accuracy"],
-                "pgd_accuracy": atk_res["pgd_accuracy"],
-                "pgd_correct_counts": atk_res["pgd_correct_counts"],
-                "cam_drift_and_faithfulness": drift_res,
-                "elapsed_seconds": round(unit_sec, 2),
-            }
+            if stage == "s3":
+                ckpt_path = ckpt_dir / f"best_{model_name}_ls0_intel_seed{seed}.pth"
+                model, hist, _ = train_standard_clean_model(
+                    model_name=model_name,
+                    seed=seed,
+                    train_loader=train_loader,
+                    val_loader=val_loader,
+                    num_classes=len(class_names),
+                    device=device,
+                    epochs=6,
+                    lr=2e-4,
+                    label_smoothing=0.0,
+                    save_path=ckpt_path,
+                    use_dp=use_dp,
+                )
+                atk_res = evaluate_full_test_attacks_fp32(
+                    model=model,
+                    test_loader=test_loader,
+                    device=device,
+                    seed=seed,
+                    epsilons=DEFAULT_EPSILONS,
+                    pgd_steps=10,
+                    eval_fgsm_all_eps=True,
+                )
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S3",
+                    "dataset": "intel",
+                    "model": model_name,
+                    "seed": seed,
+                    "label_smoothing": 0.0,
+                    "environment": env_meta,
+                    "history": hist,
+                    "num_test_images": atk_res["num_test_images"],
+                    "clean_accuracy": atk_res["clean_accuracy"],
+                    "fgsm_accuracy": atk_res["fgsm_accuracy"],
+                    "fgsm_pred_accuracy": atk_res["fgsm_pred_accuracy"],
+                    "pgd_accuracy": atk_res["pgd_accuracy"],
+                    "pgd_correct_counts": atk_res["pgd_correct_counts"],
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
+            else:
+                defense_type = u["defense_type"]
+                beta_val = float(u["beta"])
+                b_tag = str(beta_val).replace(".", "p")
+                ckpt_name = (
+                    f"best_{model_name}_sac_beta{b_tag}_intel_seed{seed}.pth"
+                    if stage == "s4"
+                    else f"best_{model_name}_{defense_type}_intel_seed{seed}.pth"
+                )
+                ckpt_path = ckpt_dir / ckpt_name
 
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2)
+                init_model, init_src = load_clean_s1_checkpoint(
+                    model_name=model_name,
+                    seed=seed,
+                    found_ckpts=found_ckpts,
+                    ckpt_dir=ckpt_dir,
+                    train_loader=train_loader,
+                    val_loader=val_loader,
+                    num_classes=len(class_names),
+                    device=device,
+                )
+                model, hist, _ = train_defended_model(
+                    defense_type=defense_type,
+                    model_name=model_name,
+                    seed=seed,
+                    beta_val=beta_val,
+                    init_model=init_model,
+                    train_loader=train_loader,
+                    val_loader=val_loader,
+                    device=device,
+                    save_path=ckpt_path,
+                    epochs=3,
+                    lr=1e-4,
+                    epsilon=0.03,
+                    pgd_steps=2,
+                    clean_weight=0.5,
+                    use_dp=use_dp,
+                )
+                atk_res = evaluate_full_test_attacks_fp32(
+                    model=model,
+                    test_loader=test_loader,
+                    device=device,
+                    seed=seed,
+                    epsilons=DEFAULT_EPSILONS,
+                    pgd_steps=10,
+                    eval_fgsm_all_eps=False,
+                )
+                drift_res = evaluate_cam_drift_and_faithfulness_fp32(
+                    model=model,
+                    model_name=model_name,
+                    test_ds=test_ds,
+                    device=device,
+                    seed=seed,
+                    num_samples=200,
+                    epsilon=0.03,
+                    pgd_steps=10,
+                    ins_del_steps=20,
+                )
+                unit_sec = time.perf_counter() - unit_t0
+                payload = {
+                    "unit_id": unit_id,
+                    "session_id": "S4" if stage == "s4" else "S5",
+                    "dataset": "intel",
+                    "defense_type": defense_type,
+                    "model": model_name,
+                    "beta": beta_val,
+                    "seed": seed,
+                    "init_checkpoint": init_src,
+                    "saved_checkpoint": str(ckpt_path),
+                    "environment": env_meta,
+                    "history": hist,
+                    "num_test_images": atk_res["num_test_images"],
+                    "clean_accuracy": atk_res["clean_accuracy"],
+                    "fgsm_accuracy": atk_res["fgsm_accuracy"],
+                    "fgsm_pred_accuracy": atk_res["fgsm_pred_accuracy"],
+                    "pgd_accuracy": atk_res["pgd_accuracy"],
+                    "pgd_correct_counts": atk_res["pgd_correct_counts"],
+                    "cam_drift_and_faithfulness": drift_res,
+                    "elapsed_seconds": round(unit_sec, 2),
+                }
 
-        stage_durations[stage].append(unit_sec)
-        all_durations.append(unit_sec)
-        update_all_summaries_and_zip(root, res_dir, args.seeds)
+            with open(json_path, "w", encoding="utf-8") as f:
+                json.dump(payload, f, indent=2)
 
-        # Free GPU & CPU memory after every unit so 60-unit runs never accumulate /dev/shm or CUDA cache
-        del model
-        del train_loader, val_loader, test_loader, test_ds
-        gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
+            stage_durations[stage].append(unit_sec)
+            all_durations.append(unit_sec)
+            update_all_summaries_and_zip(root, res_dir, args.seeds)
 
-        total_elapsed = time.perf_counter() - session_t0
-        p_acc = payload["pgd_accuracy"]
-        print(
-            f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {payload['clean_accuracy']*100:.2f}% | "
-            f"PGD-10(.01/.03/.05): {p_acc['0.01']*100:.2f}%/{p_acc['0.03']*100:.2f}%/{p_acc['0.05']*100:.2f}% | "
-            f"Time: {unit_sec/60:.1f}m | Total Elapsed: {total_elapsed/60:.1f}m"
-        )
+            total_elapsed = time.perf_counter() - session_t0
+            p_acc = payload["pgd_accuracy"]
+            print(
+                f"[UNIT {idx}/{len(queue)} DONE] {unit_id} | Clean: {payload['clean_accuracy']*100:.2f}% | "
+                f"PGD-10(.01/.03/.05): {p_acc['0.01']*100:.2f}%/{p_acc['0.03']*100:.2f}%/{p_acc['0.05']*100:.2f}% | "
+                f"Time: {unit_sec/60:.1f}m | Total Elapsed: {total_elapsed/60:.1f}m"
+            )
+        except Exception as e:
+            import traceback
+            print(f"[ERROR in {unit_id}]: {e}")
+            traceback.print_exc()
+            update_all_summaries_and_zip(root, res_dir, args.seeds)
+        finally:
+            for v_name in ("model", "init_model", "train_loader", "val_loader", "test_loader", "test_ds"):
+                if v_name in locals():
+                    del locals()[v_name]
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
     update_all_summaries_and_zip(root, res_dir, args.seeds)
     print("\n" + "=" * 80)

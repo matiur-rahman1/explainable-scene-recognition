@@ -1,0 +1,106 @@
+{
+  "unit_id": "s7_xai_diagnostics_intel_seed0",
+  "session_id": "S7_Diagnostics",
+  "dataset": "intel",
+  "environment": {
+    "session_id": "Wave1_BatchB_S1bCLIP_S2_S7",
+    "environment": "kaggle",
+    "git_commit": "54aab83",
+    "timestamp_utc": "2026-12-01T07:44:05.664149+00:00",
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "open_clip_version": "4.2.2",
+    "numpy_version": "2.1.3",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "gpu_vram_gb": 14.56
+  },
+  "diagnostics": {
+    "num_eval_images": 200,
+    "adebayo_cascading_randomization": {
+      "resnet50": {
+        "spearman_vs_top_stage_randomized": {
+          "mean": 0.0504,
+          "std": 0.2987
+        },
+        "spearman_vs_full_randomized": {
+          "mean": 0.0928,
+          "std": 0.3947
+        },
+        "passes_adebayo_sanity_check": true
+      },
+      "convnext_tiny": {
+        "spearman_vs_top_stage_randomized": {
+          "mean": 0.2021,
+          "std": 0.3508
+        },
+        "spearman_vs_full_randomized": {
+          "mean": -0.1541,
+          "std": 0.3798
+        },
+        "passes_adebayo_sanity_check": true
+      },
+      "swin_tiny": {
+        "spearman_vs_top_stage_randomized": {
+          "mean": 0.1868,
+          "std": 0.3424
+        },
+        "spearman_vs_full_randomized": {
+          "mean": -0.1143,
+          "std": 0.3763
+        },
+        "passes_adebayo_sanity_check": true
+      }
+    },
+    "swin_multistage_attribution": {
+      "stage2_14x14": {
+        "vg_layercam_delta_auc": {
+          "mean": 0.1532,
+          "std": 0.2035
+        },
+        "gradcam_delta_auc": {
+          "mean": 0.0351,
+          "std": 0.2065
+        }
+      },
+      "stage3_7x7": {
+        "vg_layercam_delta_auc": {
+          "mean": 0.2104,
+          "std": 0.2233
+        },
+        "gradcam_delta_auc": {
+          "mean": 0.0361,
+          "std": 0.2902
+        }
+      },
+      "stage4_7x7": {
+        "vg_layercam_delta_auc": {
+          "mean": 0.2058,
+          "std": 0.2262
+        },
+        "gradcam_delta_auc": {
+          "mean": -0.1061,
+          "std": 0.2791
+        }
+      }
+    },
+    "clip_layernorm_gating_diagnostic": {
+      "gradcam_signed_delta_auc": {
+        "mean": 0.1059,
+        "std": 0.1502
+      },
+      "vg_layercam_relu_gate_delta_auc": {
+        "mean": -0.0603,
+        "std": 0.1458
+      },
+      "vg_layercam_abs_gate_delta_auc": {
+        "mean": 0.1044,
+        "std": 0.1288
+      }
+    }
+  },
+  "elapsed_seconds": 950.87
+}

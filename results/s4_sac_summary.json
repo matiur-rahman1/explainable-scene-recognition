@@ -19,7 +19,17 @@
     "s4_sac_intel_convnext_tiny_beta0p05_seed0",
     "s4_sac_intel_convnext_tiny_beta0p05_seed1",
     "s4_sac_intel_convnext_tiny_beta0p05_seed2",
-    "s4_sac_intel_convnext_tiny_beta0p1_seed0"
+    "s4_sac_intel_convnext_tiny_beta0p1_seed0",
+    "s4_sac_intel_convnext_tiny_beta0p1_seed1",
+    "s4_sac_intel_convnext_tiny_beta0p1_seed2",
+    "s4_sac_intel_convnext_tiny_beta0p2_seed0",
+    "s4_sac_intel_convnext_tiny_beta0p2_seed1",
+    "s4_sac_intel_convnext_tiny_beta0p2_seed2",
+    "s4_sac_intel_swin_tiny_beta0p0_seed0",
+    "s4_sac_intel_swin_tiny_beta0p0_seed1",
+    "s4_sac_intel_swin_tiny_beta0p0_seed2",
+    "s4_sac_intel_swin_tiny_beta0p05_seed0",
+    "s4_sac_intel_swin_tiny_beta0p05_seed1"
   ],
   "aggregated": {
     "resnet50": {
@@ -242,42 +252,151 @@
         }
       },
       "beta_0.1": {
-        "num_seeds": 1,
+        "num_seeds": 3,
         "beta": 0.1,
         "clean_acc": {
-          "mean": 0.921,
-          "std": 0.0
+          "mean": 0.9257,
+          "std": 0.0033
         },
         "pgd_001": {
-          "mean": 0.875,
-          "std": 0.0
+          "mean": 0.8307,
+          "std": 0.0314
         },
         "pgd_003": {
-          "mean": 0.6817,
-          "std": 0.0
+          "mean": 0.6511,
+          "std": 0.0217
         },
         "pgd_005": {
-          "mean": 0.3983,
-          "std": 0.0
+          "mean": 0.3913,
+          "std": 0.0054
         },
         "vg_cam_cosine": {
-          "mean": 0.9877,
-          "std": 0.0
+          "mean": 0.972,
+          "std": 0.0117
         },
         "vg_cam_spearman": {
-          "mean": 0.9498,
-          "std": 0.0
+          "mean": 0.9058,
+          "std": 0.033
         },
         "vg_cam_top20_iou": {
-          "mean": 0.7546,
-          "std": 0.0
+          "mean": 0.6791,
+          "std": 0.0534
         },
         "vg_delta_auc": {
-          "mean": 0.2173,
-          "std": 0.0
+          "mean": 0.2151,
+          "std": 0.016
+        }
+      },
+      "beta_0.2": {
+        "num_seeds": 3,
+        "beta": 0.2,
+        "clean_acc": {
+          "mean": 0.9202,
+          "std": 0.0014
+        },
+        "pgd_001": {
+          "mean": 0.8719,
+          "std": 0.0024
+        },
+        "pgd_003": {
+          "mean": 0.6806,
+          "std": 0.0048
+        },
+        "pgd_005": {
+          "mean": 0.3926,
+          "std": 0.0019
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9865,
+          "std": 0.0024
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9517,
+          "std": 0.0086
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.759,
+          "std": 0.0017
+        },
+        "vg_delta_auc": {
+          "mean": 0.1824,
+          "std": 0.0265
         }
       }
     },
-    "swin_tiny": {}
+    "swin_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "beta": 0.0,
+        "clean_acc": {
+          "mean": 0.9376,
+          "std": 0.0019
+        },
+        "pgd_001": {
+          "mean": 0.6993,
+          "std": 0.0071
+        },
+        "pgd_003": {
+          "mean": 0.4889,
+          "std": 0.0238
+        },
+        "pgd_005": {
+          "mean": 0.2629,
+          "std": 0.02
+        },
+        "vg_cam_cosine": {
+          "mean": 0.7648,
+          "std": 0.0241
+        },
+        "vg_cam_spearman": {
+          "mean": 0.6401,
+          "std": 0.025
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.4055,
+          "std": 0.0254
+        },
+        "vg_delta_auc": {
+          "mean": 0.207,
+          "std": 0.0135
+        }
+      },
+      "beta_0.05": {
+        "num_seeds": 2,
+        "beta": 0.05,
+        "clean_acc": {
+          "mean": 0.9368,
+          "std": 0.0018
+        },
+        "pgd_001": {
+          "mean": 0.6905,
+          "std": 0.0005
+        },
+        "pgd_003": {
+          "mean": 0.4622,
+          "std": 0.0019
+        },
+        "pgd_005": {
+          "mean": 0.252,
+          "std": 0.0087
+        },
+        "vg_cam_cosine": {
+          "mean": 0.7574,
+          "std": 0.0365
+        },
+        "vg_cam_spearman": {
+          "mean": 0.6379,
+          "std": 0.0529
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.4065,
+          "std": 0.0455
+        },
+        "vg_delta_auc": {
+          "mean": 0.2002,
+          "std": 0.0015
+        }
+      }
+    }
   }
 }

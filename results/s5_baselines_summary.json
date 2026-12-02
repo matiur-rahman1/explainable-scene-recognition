@@ -6,7 +6,13 @@
     "s5_trades_intel_resnet50_seed2",
     "s5_mart_intel_resnet50_seed0",
     "s5_mart_intel_resnet50_seed1",
-    "s5_mart_intel_resnet50_seed2"
+    "s5_mart_intel_resnet50_seed2",
+    "s5_trades_intel_swin_tiny_seed0",
+    "s5_trades_intel_swin_tiny_seed1",
+    "s5_trades_intel_swin_tiny_seed2",
+    "s5_mart_intel_swin_tiny_seed0",
+    "s5_mart_intel_swin_tiny_seed1",
+    "s5_mart_intel_swin_tiny_seed2"
   ],
   "aggregated": {
     "resnet50": {
@@ -82,6 +88,77 @@
       }
     },
     "convnext_tiny": {},
-    "swin_tiny": {}
+    "swin_tiny": {
+      "trades": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.8474,
+          "std": 0.0077
+        },
+        "pgd_001": {
+          "mean": 0.7877,
+          "std": 0.0084
+        },
+        "pgd_003": {
+          "mean": 0.6282,
+          "std": 0.005
+        },
+        "pgd_005": {
+          "mean": 0.4258,
+          "std": 0.0018
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9705,
+          "std": 0.0024
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9405,
+          "std": 0.003
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.7839,
+          "std": 0.0077
+        },
+        "vg_delta_auc": {
+          "mean": 0.0857,
+          "std": 0.0196
+        }
+      },
+      "mart": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.8008,
+          "std": 0.0062
+        },
+        "pgd_001": {
+          "mean": 0.7458,
+          "std": 0.0073
+        },
+        "pgd_003": {
+          "mean": 0.617,
+          "std": 0.0068
+        },
+        "pgd_005": {
+          "mean": 0.4481,
+          "std": 0.0059
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9629,
+          "std": 0.0072
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9071,
+          "std": 0.0175
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.7534,
+          "std": 0.0171
+        },
+        "vg_delta_auc": {
+          "mean": 0.0635,
+          "std": 0.0185
+        }
+      }
+    }
   }
 }

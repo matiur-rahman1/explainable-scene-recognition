@@ -1434,6 +1434,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--data_dir", type=str, default=None)
     p.add_argument("--out_root", type=str, default=None)
     p.add_argument("--stages", nargs="+", default=["s3", "s4", "s5"], choices=["s3", "s4", "s5"])
+    p.add_argument("--models", nargs="+", default=None, help="Optional subset of models to run")
     p.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     p.add_argument("--batch_size", type=int, default=64)
     p.add_argument("--num_workers", type=int, default=0)
@@ -1455,6 +1456,9 @@ def main() -> None:
     env_meta = get_env_metadata(env_name)
 
     queue = build_unit_queue(args.stages, args.seeds)
+    if args.models:
+        allowed = set(m.lower() for m in args.models)
+        queue = [u for u in queue if u["model"].lower() in allowed]
     print("=" * 80)
     print(f"SESSION {SESSION_ID} | Env: {env_name} | Device: {device} ({env_meta['gpu_name']} x{env_meta['gpu_count']})")
     print(f"DataParallel (2 GPUs): {use_dp} | Batch Size: {args.batch_size} | Time Budget: {args.budget_minutes:.1f}m")

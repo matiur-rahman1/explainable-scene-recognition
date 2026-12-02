@@ -1,0 +1,87 @@
+{
+  "session_id": "S5",
+  "completed_units": [
+    "s5_trades_intel_resnet50_seed0",
+    "s5_trades_intel_resnet50_seed1",
+    "s5_trades_intel_resnet50_seed2",
+    "s5_mart_intel_resnet50_seed0",
+    "s5_mart_intel_resnet50_seed1",
+    "s5_mart_intel_resnet50_seed2"
+  ],
+  "aggregated": {
+    "resnet50": {
+      "trades": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.9202,
+          "std": 0.0025
+        },
+        "pgd_001": {
+          "mean": 0.2372,
+          "std": 0.0176
+        },
+        "pgd_003": {
+          "mean": 0.0983,
+          "std": 0.0032
+        },
+        "pgd_005": {
+          "mean": 0.0548,
+          "std": 0.0044
+        },
+        "vg_cam_cosine": {
+          "mean": 0.8599,
+          "std": 0.0013
+        },
+        "vg_cam_spearman": {
+          "mean": 0.7302,
+          "std": 0.0096
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.4346,
+          "std": 0.0092
+        },
+        "vg_delta_auc": {
+          "mean": 0.0609,
+          "std": 0.0016
+        }
+      },
+      "mart": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.9076,
+          "std": 0.0049
+        },
+        "pgd_001": {
+          "mean": 0.2735,
+          "std": 0.0175
+        },
+        "pgd_003": {
+          "mean": 0.1051,
+          "std": 0.003
+        },
+        "pgd_005": {
+          "mean": 0.0548,
+          "std": 0.0053
+        },
+        "vg_cam_cosine": {
+          "mean": 0.846,
+          "std": 0.0035
+        },
+        "vg_cam_spearman": {
+          "mean": 0.7047,
+          "std": 0.0139
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.415,
+          "std": 0.0141
+        },
+        "vg_delta_auc": {
+          "mean": 0.064,
+          "std": 0.0052
+        }
+      }
+    },
+    "convnext_tiny": {},
+    "swin_tiny": {}
+  }
+}

@@ -7,6 +7,12 @@
     "s5_mart_intel_resnet50_seed0",
     "s5_mart_intel_resnet50_seed1",
     "s5_mart_intel_resnet50_seed2",
+    "s5_trades_intel_convnext_tiny_seed0",
+    "s5_trades_intel_convnext_tiny_seed1",
+    "s5_trades_intel_convnext_tiny_seed2",
+    "s5_mart_intel_convnext_tiny_seed0",
+    "s5_mart_intel_convnext_tiny_seed1",
+    "s5_mart_intel_convnext_tiny_seed2",
     "s5_trades_intel_swin_tiny_seed0",
     "s5_trades_intel_swin_tiny_seed1",
     "s5_trades_intel_swin_tiny_seed2",
@@ -87,7 +93,78 @@
         }
       }
     },
-    "convnext_tiny": {},
+    "convnext_tiny": {
+      "trades": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.878,
+          "std": 0.0015
+        },
+        "pgd_001": {
+          "mean": 0.837,
+          "std": 0.0033
+        },
+        "pgd_003": {
+          "mean": 0.7099,
+          "std": 0.0045
+        },
+        "pgd_005": {
+          "mean": 0.5218,
+          "std": 0.0053
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9941,
+          "std": 0.0006
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9773,
+          "std": 0.0021
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.8204,
+          "std": 0.003
+        },
+        "vg_delta_auc": {
+          "mean": 0.135,
+          "std": 0.0128
+        }
+      },
+      "mart": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.8457,
+          "std": 0.0114
+        },
+        "pgd_001": {
+          "mean": 0.8078,
+          "std": 0.0115
+        },
+        "pgd_003": {
+          "mean": 0.6983,
+          "std": 0.0102
+        },
+        "pgd_005": {
+          "mean": 0.5387,
+          "std": 0.0052
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9953,
+          "std": 0.0007
+        },
+        "vg_cam_spearman": {
+          "mean": 0.9798,
+          "std": 0.0044
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.8301,
+          "std": 0.012
+        },
+        "vg_delta_auc": {
+          "mean": 0.1319,
+          "std": 0.0289
+        }
+      }
+    },
     "swin_tiny": {
       "trades": {
         "num_seeds": 3,

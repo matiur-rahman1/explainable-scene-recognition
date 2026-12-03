@@ -1,0 +1,38 @@
+{
+  "unit_id": "s8_sac_sun397_convnext_tiny_beta0p1_seed2",
+  "session_id": "S8_sac",
+  "dataset": "sun397_100",
+  "model": "convnext_tiny",
+  "beta": 0.1,
+  "seed": 2,
+  "environment": {
+    "session_id": "Wave2_BatchD_S8_SUN397_100",
+    "environment": "kaggle",
+    "git_commit": "3e5cdbf",
+    "timestamp_utc": "2026-12-02T14:31:52.409123+00:00",
+    "python_version": "3.13.16",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2
+  },
+  "clean_accuracy": 0.7204,
+  "macro_f1": 0.7181,
+  "robustness": {
+    "num_robust_eval_images": 1000,
+    "fgsm_003": 0.242,
+    "pgd10_001": 0.53,
+    "pgd10_003": 0.163
+  },
+  "cam_drift": {
+    "num_eval_images": 200,
+    "vg_cam_cosine": 0.9689,
+    "vg_cam_spearman": 0.9282,
+    "vg_cam_top20_iou": 0.7159,
+    "vg_insertion_auc": 0.5385,
+    "vg_deletion_auc": 0.248,
+    "vg_delta_auc": 0.2906
+  },
+  "elapsed_seconds": 1100.08
+}

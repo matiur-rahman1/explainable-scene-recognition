@@ -1,0 +1,824 @@
+{
+  "session_id": "S8",
+  "dataset": "sun397_100",
+  "train": {
+    "resnet50": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.6735,
+        "std": 0.0101
+      },
+      "macro_f1": {
+        "mean": 0.6605,
+        "std": 0.0125
+      },
+      "fgsm_003": {
+        "mean": 0.1873,
+        "std": 0.0048
+      },
+      "pgd10_001": {
+        "mean": 0.0113,
+        "std": 0.0024
+      },
+      "pgd10_003": {
+        "mean": 0.0013,
+        "std": 0.0009
+      }
+    },
+    "efficientnet_b0": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.7165,
+        "std": 0.009
+      },
+      "macro_f1": {
+        "mean": 0.7147,
+        "std": 0.0096
+      },
+      "fgsm_003": {
+        "mean": 0.056,
+        "std": 0.0008
+      },
+      "pgd10_001": {
+        "mean": 0.0003,
+        "std": 0.0005
+      },
+      "pgd10_003": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "convnext_tiny": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.8447,
+        "std": 0.0076
+      },
+      "macro_f1": {
+        "mean": 0.8438,
+        "std": 0.0076
+      },
+      "fgsm_003": {
+        "mean": 0.127,
+        "std": 0.0179
+      },
+      "pgd10_001": {
+        "mean": 0.0063,
+        "std": 0.0026
+      },
+      "pgd10_003": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "swin_tiny": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.8086,
+        "std": 0.0018
+      },
+      "macro_f1": {
+        "mean": 0.8072,
+        "std": 0.0019
+      },
+      "fgsm_003": {
+        "mean": 0.0917,
+        "std": 0.0025
+      },
+      "pgd10_001": {
+        "mean": 0.0027,
+        "std": 0.0012
+      },
+      "pgd10_003": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "clip_linear": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.8565,
+        "std": 0.0008
+      },
+      "macro_f1": {
+        "mean": 0.8538,
+        "std": 0.0008
+      },
+      "fgsm_003": {
+        "mean": 0.1603,
+        "std": 0.0033
+      },
+      "pgd10_001": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pgd10_003": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "clip_zeroshot": {
+      "num_seeds": 3,
+      "clean_acc": {
+        "mean": 0.8216,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.8136,
+        "std": 0.0
+      },
+      "fgsm_003": {
+        "mean": 0.149,
+        "std": 0.0
+      },
+      "pgd10_001": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pgd10_003": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  "xai": {
+    "resnet50": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.2387,
+          "std": 0.1594
+        },
+        "del": {
+          "mean": 0.0874,
+          "std": 0.0663
+        },
+        "delta": {
+          "mean": 0.1513,
+          "std": 0.1194
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.232,
+          "std": 0.1597
+        },
+        "del": {
+          "mean": 0.0911,
+          "std": 0.0674
+        },
+        "delta": {
+          "mean": 0.1409,
+          "std": 0.1198
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.2317,
+          "std": 0.1597
+        },
+        "del": {
+          "mean": 0.0914,
+          "std": 0.0675
+        },
+        "delta": {
+          "mean": 0.1403,
+          "std": 0.1198
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.2322,
+          "std": 0.1598
+        },
+        "del": {
+          "mean": 0.0908,
+          "std": 0.0671
+        },
+        "delta": {
+          "mean": 0.1413,
+          "std": 0.1199
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.2387,
+          "std": 0.1594
+        },
+        "del": {
+          "mean": 0.0874,
+          "std": 0.0663
+        },
+        "delta": {
+          "mean": 0.1513,
+          "std": 0.1194
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.1509,
+          "std": 0.1103
+        },
+        "del": {
+          "mean": 0.1521,
+          "std": 0.1125
+        },
+        "delta": {
+          "mean": -0.0012,
+          "std": 0.058
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.3833,
+          "std": 0.209
+        },
+        "del": {
+          "mean": 0.1514,
+          "std": 0.1253
+        },
+        "delta": {
+          "mean": 0.2319,
+          "std": 0.1648
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.3628,
+          "std": 0.211
+        },
+        "del": {
+          "mean": 0.1619,
+          "std": 0.1279
+        },
+        "delta": {
+          "mean": 0.2009,
+          "std": 0.1647
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.3637,
+          "std": 0.2104
+        },
+        "del": {
+          "mean": 0.1611,
+          "std": 0.1277
+        },
+        "delta": {
+          "mean": 0.2026,
+          "std": 0.1642
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.3646,
+          "std": 0.2106
+        },
+        "del": {
+          "mean": 0.1604,
+          "std": 0.127
+        },
+        "delta": {
+          "mean": 0.2042,
+          "std": 0.1655
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.391,
+          "std": 0.2094
+        },
+        "del": {
+          "mean": 0.1474,
+          "std": 0.1231
+        },
+        "delta": {
+          "mean": 0.2436,
+          "std": 0.1654
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.2706,
+          "std": 0.1825
+        },
+        "del": {
+          "mean": 0.2652,
+          "std": 0.1776
+        },
+        "delta": {
+          "mean": 0.0054,
+          "std": 0.1054
+        }
+      }
+    },
+    "convnext_tiny": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.6328,
+          "std": 0.2029
+        },
+        "del": {
+          "mean": 0.2414,
+          "std": 0.1944
+        },
+        "delta": {
+          "mean": 0.3914,
+          "std": 0.1896
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.5198,
+          "std": 0.2102
+        },
+        "del": {
+          "mean": 0.4044,
+          "std": 0.2419
+        },
+        "delta": {
+          "mean": 0.1154,
+          "std": 0.263
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.5763,
+          "std": 0.2098
+        },
+        "del": {
+          "mean": 0.3612,
+          "std": 0.2429
+        },
+        "delta": {
+          "mean": 0.2152,
+          "std": 0.2492
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.6039,
+          "std": 0.2225
+        },
+        "del": {
+          "mean": 0.2301,
+          "std": 0.1729
+        },
+        "delta": {
+          "mean": 0.3739,
+          "std": 0.1985
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.6328,
+          "std": 0.2029
+        },
+        "del": {
+          "mean": 0.2415,
+          "std": 0.1944
+        },
+        "delta": {
+          "mean": 0.3914,
+          "std": 0.1896
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.4323,
+          "std": 0.2235
+        },
+        "del": {
+          "mean": 0.432,
+          "std": 0.2236
+        },
+        "delta": {
+          "mean": 0.0003,
+          "std": 0.1522
+        }
+      }
+    },
+    "swin_tiny": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.5198,
+          "std": 0.1992
+        },
+        "del": {
+          "mean": 0.4028,
+          "std": 0.2522
+        },
+        "delta": {
+          "mean": 0.117,
+          "std": 0.2698
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.4676,
+          "std": 0.2108
+        },
+        "del": {
+          "mean": 0.4492,
+          "std": 0.2389
+        },
+        "delta": {
+          "mean": 0.0184,
+          "std": 0.2429
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.5655,
+          "std": 0.2052
+        },
+        "del": {
+          "mean": 0.3796,
+          "std": 0.2588
+        },
+        "delta": {
+          "mean": 0.1859,
+          "std": 0.238
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.5712,
+          "std": 0.2214
+        },
+        "del": {
+          "mean": 0.3102,
+          "std": 0.233
+        },
+        "delta": {
+          "mean": 0.261,
+          "std": 0.2336
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.5656,
+          "std": 0.1997
+        },
+        "del": {
+          "mean": 0.3768,
+          "std": 0.2603
+        },
+        "delta": {
+          "mean": 0.1888,
+          "std": 0.2433
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.462,
+          "std": 0.2294
+        },
+        "del": {
+          "mean": 0.46,
+          "std": 0.226
+        },
+        "delta": {
+          "mean": 0.002,
+          "std": 0.1548
+        }
+      }
+    },
+    "clip_linear": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.4734,
+          "std": 0.2269
+        },
+        "del": {
+          "mean": 0.3149,
+          "std": 0.2294
+        },
+        "delta": {
+          "mean": 0.1586,
+          "std": 0.2233
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.4101,
+          "std": 0.223
+        },
+        "del": {
+          "mean": 0.3755,
+          "std": 0.232
+        },
+        "delta": {
+          "mean": 0.0347,
+          "std": 0.1902
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.3587,
+          "std": 0.2318
+        },
+        "del": {
+          "mean": 0.4225,
+          "std": 0.2299
+        },
+        "delta": {
+          "mean": -0.0637,
+          "std": 0.1884
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.3559,
+          "std": 0.2372
+        },
+        "del": {
+          "mean": 0.4229,
+          "std": 0.2189
+        },
+        "delta": {
+          "mean": -0.067,
+          "std": 0.2031
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.3531,
+          "std": 0.2279
+        },
+        "del": {
+          "mean": 0.4302,
+          "std": 0.2282
+        },
+        "delta": {
+          "mean": -0.0771,
+          "std": 0.1772
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.3695,
+          "std": 0.208
+        },
+        "del": {
+          "mean": 0.3676,
+          "std": 0.2092
+        },
+        "delta": {
+          "mean": 0.0019,
+          "std": 0.1038
+        }
+      }
+    },
+    "clip_zeroshot": {
+      "gradcam": {
+        "ins": {
+          "mean": 0.4621,
+          "std": 0.2322
+        },
+        "del": {
+          "mean": 0.3127,
+          "std": 0.2291
+        },
+        "delta": {
+          "mean": 0.1494,
+          "std": 0.2231
+        }
+      },
+      "gradcam++": {
+        "ins": {
+          "mean": 0.4047,
+          "std": 0.2224
+        },
+        "del": {
+          "mean": 0.3608,
+          "std": 0.2233
+        },
+        "delta": {
+          "mean": 0.0439,
+          "std": 0.1825
+        }
+      },
+      "layercam": {
+        "ins": {
+          "mean": 0.3527,
+          "std": 0.2324
+        },
+        "del": {
+          "mean": 0.4136,
+          "std": 0.235
+        },
+        "delta": {
+          "mean": -0.0608,
+          "std": 0.1876
+        }
+      },
+      "vg_layercam": {
+        "ins": {
+          "mean": 0.352,
+          "std": 0.2374
+        },
+        "del": {
+          "mean": 0.4127,
+          "std": 0.2208
+        },
+        "delta": {
+          "mean": -0.0608,
+          "std": 0.2007
+        }
+      },
+      "hirescam": {
+        "ins": {
+          "mean": 0.348,
+          "std": 0.2274
+        },
+        "del": {
+          "mean": 0.4203,
+          "std": 0.2327
+        },
+        "delta": {
+          "mean": -0.0723,
+          "std": 0.1753
+        }
+      },
+      "random": {
+        "ins": {
+          "mean": 0.3622,
+          "std": 0.2102
+        },
+        "del": {
+          "mean": 0.361,
+          "std": 0.2117
+        },
+        "delta": {
+          "mean": 0.0013,
+          "std": 0.1017
+        }
+      }
+    }
+  },
+  "sac": {
+    "convnext_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.7805,
+          "std": 0.0378
+        },
+        "macro_f1": {
+          "mean": 0.7793,
+          "std": 0.0389
+        },
+        "fgsm_003": {
+          "mean": 0.4107,
+          "std": 0.1147
+        },
+        "pgd10_001": {
+          "mean": 0.3287,
+          "std": 0.1532
+        },
+        "pgd10_003": {
+          "mean": 0.1203,
+          "std": 0.0604
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9384,
+          "std": 0.0253
+        },
+        "vg_cam_spearman": {
+          "mean": 0.8581,
+          "std": 0.0629
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.6292,
+          "std": 0.091
+        },
+        "vg_delta_auc": {
+          "mean": 0.3394,
+          "std": 0.0379
+        }
+      },
+      "beta_0.1": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.7799,
+          "std": 0.0423
+        },
+        "macro_f1": {
+          "mean": 0.7786,
+          "std": 0.043
+        },
+        "fgsm_003": {
+          "mean": 0.397,
+          "std": 0.1098
+        },
+        "pgd10_001": {
+          "mean": 0.3113,
+          "std": 0.158
+        },
+        "pgd10_003": {
+          "mean": 0.0717,
+          "std": 0.0652
+        },
+        "vg_cam_cosine": {
+          "mean": 0.9253,
+          "std": 0.0322
+        },
+        "vg_cam_spearman": {
+          "mean": 0.8386,
+          "std": 0.0716
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.5906,
+          "std": 0.0933
+        },
+        "vg_delta_auc": {
+          "mean": 0.3254,
+          "std": 0.0328
+        }
+      }
+    },
+    "swin_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.7947,
+          "std": 0.0018
+        },
+        "macro_f1": {
+          "mean": 0.7931,
+          "std": 0.0019
+        },
+        "fgsm_003": {
+          "mean": 0.3763,
+          "std": 0.0327
+        },
+        "pgd10_001": {
+          "mean": 0.062,
+          "std": 0.0036
+        },
+        "pgd10_003": {
+          "mean": 0.0107,
+          "std": 0.0005
+        },
+        "vg_cam_cosine": {
+          "mean": 0.7265,
+          "std": 0.0156
+        },
+        "vg_cam_spearman": {
+          "mean": 0.4436,
+          "std": 0.0071
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.2997,
+          "std": 0.0088
+        },
+        "vg_delta_auc": {
+          "mean": 0.2888,
+          "std": 0.0027
+        }
+      },
+      "beta_0.1": {
+        "num_seeds": 3,
+        "clean_acc": {
+          "mean": 0.7968,
+          "std": 0.0028
+        },
+        "macro_f1": {
+          "mean": 0.7947,
+          "std": 0.0024
+        },
+        "fgsm_003": {
+          "mean": 0.332,
+          "std": 0.0558
+        },
+        "pgd10_001": {
+          "mean": 0.05,
+          "std": 0.0141
+        },
+        "pgd10_003": {
+          "mean": 0.0073,
+          "std": 0.0017
+        },
+        "vg_cam_cosine": {
+          "mean": 0.7247,
+          "std": 0.0198
+        },
+        "vg_cam_spearman": {
+          "mean": 0.4375,
+          "std": 0.0248
+        },
+        "vg_cam_top20_iou": {
+          "mean": 0.2846,
+          "std": 0.012
+        },
+        "vg_delta_auc": {
+          "mean": 0.2947,
+          "std": 0.007
+        }
+      }
+    }
+  }
+}

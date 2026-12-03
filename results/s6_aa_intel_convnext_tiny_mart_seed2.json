@@ -1,0 +1,36 @@
+{
+  "unit_id": "s6_aa_intel_convnext_tiny_mart_seed2",
+  "session_id": "S6",
+  "dataset": "intel",
+  "model": "convnext_tiny",
+  "defense": "mart",
+  "seed": 2,
+  "checkpoint_source": "/kaggle/input/notebooks/matiurrahman11/wave-1-batch-a/checkpoints/best_convnext_tiny_mart_intel_seed2.pth",
+  "environment": {
+    "session_id": "Wave2_BatchC_S6_DefendedAutoAttack",
+    "environment": "kaggle",
+    "git_commit": "3e5cdbf",
+    "timestamp_utc": "2026-12-02T14:30:01.672074+00:00",
+    "python_version": "3.13.16",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2
+  },
+  "num_eval_images": 1000,
+  "epsilon": 0.03,
+  "clean_accuracy": 0.843,
+  "fgsm_accuracy": 0.719,
+  "pgd10_accuracy": 0.703,
+  "apgd_ce_accuracy": 0.699,
+  "apgd_dlr_accuracy": 0.692,
+  "square_accuracy": 0.803,
+  "autoattack_ensemble_accuracy": 0.687,
+  "gradient_masking_sanity_checks": {
+    "unbounded_pgd_eps050_acc": 0.0,
+    "input_grad_l2_norm_mean": 0.00019,
+    "whitebox_stronger_than_blackbox_square": true
+  },
+  "elapsed_seconds": 1083.3
+}

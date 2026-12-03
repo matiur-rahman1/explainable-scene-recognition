@@ -1,0 +1,28 @@
+{
+  "unit_id": "s8_train_sun397_efficientnet_b0_seed0",
+  "session_id": "S8_train",
+  "dataset": "sun397_100",
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "environment": {
+    "session_id": "Wave2_BatchD_S8_SUN397_100",
+    "environment": "kaggle",
+    "git_commit": "3e5cdbf",
+    "timestamp_utc": "2026-12-02T14:31:52.409123+00:00",
+    "python_version": "3.13.16",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "timm_version": "1.0.30",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2
+  },
+  "clean_accuracy": 0.7124,
+  "macro_f1": 0.7108,
+  "robustness": {
+    "num_robust_eval_images": 1000,
+    "fgsm_003": 0.055,
+    "pgd10_001": 0.001,
+    "pgd10_003": 0.0
+  },
+  "elapsed_seconds": 191.52
+}

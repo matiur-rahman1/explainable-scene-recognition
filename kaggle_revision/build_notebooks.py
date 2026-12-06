@@ -14,8 +14,14 @@ JOBS = [
         "--budget_minutes 270",
     ),
     (
+        "job1b_complete_xai",
+        "Revision-1 — Kaggle Job 1B: Complete Remaining 13 Job 1 XAI Units (Pure-PyTorch Ablation/FullGrad/CLIP Rollout + Multi-Seed, ~35–45 min)",
+        "!pip install -q timm==1.0.30 open-clip-torch==4.2.2 kagglehub",
+        "--budget_minutes 120",
+    ),
+    (
         "job2_complete_s6_and_val_beta",
-        "Revision-1 — Kaggle Job 2: Validation-Only SAC Beta Selection + Complete 3-Seed S6 (~5–7 h)",
+        "Revision-1 — Kaggle Job 2: Complete 3-Seed S6 + 12/12 Post-Defense ROAD/Logit/Mean + Val-Only Beta + FP32 Ckpts for Job 4 (~3.5–4.5 h)",
         "!pip install -q timm==1.0.30 kagglehub",
         "--budget_minutes 450",
     ),

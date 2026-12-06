@@ -64,7 +64,7 @@
 ## 4. Numbers or References That Could Not Be Verified
 
 - **Unverified Numbers in Manuscript:** **0** (`58/58` checks in `results/NUMBER_CHECK.csv` pass against raw JSON/CSV logs in `results/`).
-- **Exact `timm 1.0.30` Resolved `pretrained_cfg['tag']` Strings:** Earlier JSON logs recorded `"timm_version": "1.0.30"` and exact `timm.create_model` identifiers (`resnet50`, `efficientnet_b0`, `convnext_tiny`, `swin_tiny_patch4_window7_224`) without logging `model.pretrained_cfg['tag']` verbatim. Accordingly, `paper/main.tex` currently reports only the verified `timm.create_model` identifiers; **Job 1 (`rev1_job1_timm_swin_inspection.json`) will log `model.pretrained_cfg['tag']` and `hf_hub_id` verbatim for all four `timm` models**, which will then be added to Sec. 4.
+- **Exact `timm 1.0.30` Resolved `pretrained_cfg['tag']` Strings:** **VERIFIED IN JOB 1** (`results/rev1_job1_timm_swin_inspection.json`): `resnet50` → `timm/resnet50.a1_in1k`, `efficientnet_b0` → `timm/efficientnet_b0.ra_in1k`, `convnext_tiny` → `timm/convnext_tiny.in12k_ft_in1k`, `swin_tiny_patch4_window7_224` → `timm/swin_tiny_patch4_window7_224.ms_in1k`. Ready to insert verbatim into `paper/main.tex` Sec. 4 on next manuscript edit pass.
 - **Unverified References:** **0**. All 8 newly added citations in `paper/references.bib` (`rong2022consistent`, `kannan2018adversarial`, `ross2018improving`, `muhammad2020eigen`, `desai2020ablation`, `srinivas2019full`, `xie2019feature`, `yan2021cifs`) were web-verified for exact authors, venue, year, and DOI/arXiv ID before insertion. All 70 entries in `paper/references.bib` are cited in `paper/main.tex` (`0` undefined, `0` uncited).
 
 ---
@@ -73,11 +73,12 @@
 
 | Job | Notebook (`kaggle_revision/`) | Target Hardware | Projected Wall Time (2× T4) | Actual GPU Hours Used | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Job 1** | `job1_eval_diagnostics.ipynb` | 2× Tesla T4 | 2.0–3.0 h | `0.0 h` | **Ready to run first** |
-| **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 4.5–6.5 h | `0.0 h` | Queued |
+| **Job 1** | `job1_eval_diagnostics.ipynb` | 2× Tesla T4 | 2.0–3.0 h | **`2.65 h`** (`158.93 min`) | **Ingested (31/43 units; GPU1 OOM on `pytorch_grad_cam` ResNet-50)** |
+| **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | `0.0 h` | **Ready (completes remaining 13 XAI units in pure PyTorch, zero OOM)** |
+| **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 3.5–4.5 h | `0.0 h` | **Upgraded & ready (0 duplicate training; completes 36/36 S6 + 12/12 ROAD/Logit/Mean + val β + saves 4 FP32 ckpts for Job 4)** |
 | **Job 3** | `job3_trades_mart_frontier.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Queued |
-| **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.5–4.0 h | `0.0 h` | Queued |
+| **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.5–3.5 h | `0.0 h` | Queued (will load Job 2 FP32 ckpts directly) |
 | **Job 5** | `job5_extra_dataset_and_alp.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Lowest priority (quota permitting) |
-| **Total (Rev 1)** | — | **2× Tesla T4** | **15.0–21.0 h (Jobs 1–4)** | **`0.0 h` spent so far** | **Awaiting Job 1 upload** |
+| **Total (Rev 1)** | — | **2× Tesla T4** | **15.3–19.0 h (Jobs 1–4)** | **`2.65 h` spent so far** | **Job 1 ingested; Job 1B / Job 2 next** |
 
 *(Note: Kaggle bills wall-clock session time on `GPU T4 x2` against the ~30 h/week GPU quota. Actual hours will be recorded from each job's `elapsed_seconds` JSON field as outputs are ingested.)*

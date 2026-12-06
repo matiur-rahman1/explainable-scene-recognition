@@ -1,0 +1,288 @@
+{
+  "unit_id": "rev1_job1_timm_swin_inspection",
+  "num_eval_images": 200,
+  "swin_checkpoint_found": true,
+  "timm_resolved_tags": {
+    "resnet50": {
+      "timm_name": "resnet50",
+      "tag": "a1_in1k",
+      "hf_hub_id": "timm/resnet50.a1_in1k",
+      "architecture": "resnet50"
+    },
+    "efficientnet_b0": {
+      "timm_name": "efficientnet_b0",
+      "tag": "ra_in1k",
+      "hf_hub_id": "timm/efficientnet_b0.ra_in1k",
+      "architecture": "efficientnet_b0"
+    },
+    "convnext_tiny": {
+      "timm_name": "convnext_tiny",
+      "tag": "in12k_ft_in1k",
+      "hf_hub_id": "timm/convnext_tiny.in12k_ft_in1k",
+      "architecture": "convnext_tiny"
+    },
+    "swin_tiny": {
+      "timm_name": "swin_tiny_patch4_window7_224",
+      "tag": "ms_in1k",
+      "hf_hub_id": "timm/swin_tiny_patch4_window7_224.ms_in1k",
+      "architecture": "swin_tiny_patch4_window7_224"
+    }
+  },
+  "swin_stage_architecture": {
+    "stage1_layers_0": {
+      "num_blocks": 2,
+      "blocks": [
+        {
+          "block": 0,
+          "input_resolution": [
+            56,
+            56
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 1,
+          "input_resolution": [
+            56,
+            56
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "stage2_layers_1": {
+      "num_blocks": 2,
+      "blocks": [
+        {
+          "block": 0,
+          "input_resolution": [
+            28,
+            28
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 1,
+          "input_resolution": [
+            28,
+            28
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "stage3_layers_2": {
+      "num_blocks": 6,
+      "blocks": [
+        {
+          "block": 0,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 1,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            3,
+            3
+          ]
+        },
+        {
+          "block": 2,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 3,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            3,
+            3
+          ]
+        },
+        {
+          "block": 4,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 5,
+          "input_resolution": [
+            14,
+            14
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "stage4_layers_3": {
+      "num_blocks": 2,
+      "blocks": [
+        {
+          "block": 0,
+          "input_resolution": [
+            7,
+            7
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        },
+        {
+          "block": 1,
+          "input_resolution": [
+            7,
+            7
+          ],
+          "window_size": [
+            7,
+            7
+          ],
+          "shift_size": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "swin_gradcam_sign_cancellation": {
+    "stage1_layers_0": {
+      "observed_act_shape_CHW": [
+        [
+          96,
+          56,
+          56
+        ]
+      ],
+      "mean_channel_cancel_frac": 0.9183,
+      "std_channel_cancel_frac": 0.0187,
+      "weighted_grad_mass_cancel_frac": 0.9211,
+      "std_weighted_grad_mass_cancel_frac": 0.0184
+    },
+    "stage2_layers_1": {
+      "observed_act_shape_CHW": [
+        [
+          192,
+          28,
+          28
+        ]
+      ],
+      "mean_channel_cancel_frac": 0.8523,
+      "std_channel_cancel_frac": 0.0285,
+      "weighted_grad_mass_cancel_frac": 0.8545,
+      "std_weighted_grad_mass_cancel_frac": 0.0287
+    },
+    "stage3_layers_2": {
+      "observed_act_shape_CHW": [
+        [
+          384,
+          14,
+          14
+        ]
+      ],
+      "mean_channel_cancel_frac": 0.7018,
+      "std_channel_cancel_frac": 0.0432,
+      "weighted_grad_mass_cancel_frac": 0.6945,
+      "std_weighted_grad_mass_cancel_frac": 0.0482
+    },
+    "stage4_layers_3": {
+      "observed_act_shape_CHW": [
+        [
+          768,
+          7,
+          7
+        ]
+      ],
+      "mean_channel_cancel_frac": 0.4656,
+      "std_channel_cancel_frac": 0.0456,
+      "weighted_grad_mass_cancel_frac": 0.4558,
+      "std_weighted_grad_mass_cancel_frac": 0.0522
+    }
+  },
+  "elapsed_seconds": 71.64
+}

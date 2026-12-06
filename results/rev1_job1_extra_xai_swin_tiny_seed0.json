@@ -1,0 +1,5 @@
+{
+  "unit_id": "rev1_job1_extra_xai_swin_tiny_seed0",
+  "status": "error",
+  "error": "index 7 is out of bounds for dimension 1 with size 7"
+}

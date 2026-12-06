@@ -1,0 +1,5 @@
+{
+  "unit_id": "rev1_job1_extra_xai_clip_zeroshot_seed0",
+  "status": "error",
+  "error": "too many indices for tensor of dimension 3"
+}

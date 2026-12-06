@@ -1,0 +1,129 @@
+{
+  "unit_id": "rev1_job1_adebayo_all_convnext_tiny_seed0",
+  "status": "ok",
+  "model": "convnext_tiny",
+  "num_eval_images": 100,
+  "depths": {
+    "head_only": {
+      "gradcam": {
+        "mean_spearman": 0.0031,
+        "std": 0.3197
+      },
+      "gradcam++": {
+        "mean_spearman": -0.0297,
+        "std": 0.389
+      },
+      "layercam": {
+        "mean_spearman": -0.0163,
+        "std": 0.1377
+      },
+      "hirescam": {
+        "mean_spearman": 0.0031,
+        "std": 0.3197
+      },
+      "xgradcam": {
+        "mean_spearman": 0.0031,
+        "std": 0.3197
+      },
+      "eigencam": {
+        "mean_spearman": -0.0148,
+        "std": 0.4796
+      },
+      "vg_layercam": {
+        "mean_spearman": -0.0472,
+        "std": 0.4336
+      }
+    },
+    "top_stage": {
+      "gradcam": {
+        "mean_spearman": 0.0356,
+        "std": 0.2919
+      },
+      "gradcam++": {
+        "mean_spearman": 0.0402,
+        "std": 0.3766
+      },
+      "layercam": {
+        "mean_spearman": -0.0055,
+        "std": 0.1557
+      },
+      "hirescam": {
+        "mean_spearman": 0.0356,
+        "std": 0.2919
+      },
+      "xgradcam": {
+        "mean_spearman": 0.0356,
+        "std": 0.2919
+      },
+      "eigencam": {
+        "mean_spearman": -0.0287,
+        "std": 0.47
+      },
+      "vg_layercam": {
+        "mean_spearman": 0.2082,
+        "std": 0.3447
+      }
+    },
+    "top2_stages": {
+      "gradcam": {
+        "mean_spearman": 0.0085,
+        "std": 0.2885
+      },
+      "gradcam++": {
+        "mean_spearman": -0.0121,
+        "std": 0.3106
+      },
+      "layercam": {
+        "mean_spearman": -0.0086,
+        "std": 0.1186
+      },
+      "hirescam": {
+        "mean_spearman": 0.0085,
+        "std": 0.2885
+      },
+      "xgradcam": {
+        "mean_spearman": 0.0085,
+        "std": 0.2885
+      },
+      "eigencam": {
+        "mean_spearman": -0.0387,
+        "std": 0.4375
+      },
+      "vg_layercam": {
+        "mean_spearman": 0.0585,
+        "std": 0.3004
+      }
+    },
+    "full_random": {
+      "gradcam": {
+        "mean_spearman": 0.0861,
+        "std": 0.2769
+      },
+      "gradcam++": {
+        "mean_spearman": 0.1231,
+        "std": 0.3264
+      },
+      "layercam": {
+        "mean_spearman": 0.0186,
+        "std": 0.1249
+      },
+      "hirescam": {
+        "mean_spearman": 0.0861,
+        "std": 0.2769
+      },
+      "xgradcam": {
+        "mean_spearman": 0.0861,
+        "std": 0.2769
+      },
+      "eigencam": {
+        "mean_spearman": -0.0172,
+        "std": 0.427
+      },
+      "vg_layercam": {
+        "mean_spearman": -0.1271,
+        "std": 0.3803
+      }
+    }
+  },
+  "elapsed_seconds": 192.4
+}

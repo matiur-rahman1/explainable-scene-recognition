@@ -1,0 +1,7 @@
+{
+  "unit_id": "rev1_job1_postdef_multimetric_resnet50_pgd_at_seed0",
+  "status": "missing_checkpoint",
+  "expected": [
+    "best_resnet50_sac_beta0p0_intel_seed0.pth"
+  ]
+}

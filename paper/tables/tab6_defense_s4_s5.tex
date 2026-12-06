@@ -1,6 +1,6 @@
 \begin{table*}[t!]
 \centering
-\caption{Multi-seed ($s \in \{0, 1, 2\}$) comparison of standard PGD-AT ($\beta=0.0$), proposed SAC-PGD-AT ($\beta \in \{0.05, 0.1, 0.2\}$), TRADES ($\beta=6.0$), and MART ($\beta=5.0$) on Intel Natural Scenes under an identical 3-epoch budget (strict FP32 full-test $N=3{,}000$ accuracy/PGD-10; $N=200$ stratified CAM stability and post-defense VG-LayerCAM $\Delta\text{AUC}$).}
+\caption{Multi-seed ($s \in \{0, 1, 2\}$) comparison of standard PGD-AT ($\beta=0.0$), SAC-PGD-AT ($\beta \in \{0.05, 0.1, 0.2\}$), and single default-weight TRADES ($\beta=6.0$) and MART ($\beta=5.0$) on Intel Natural Scenes under an identical 3-epoch budget (strict FP32 full-test $N=3{,}000$ accuracy/PGD-10; $N=200$ stratified test images per seed [$600$ pooled evaluations across 3 seeds] for CAM stability and post-defense VG-LayerCAM $\Delta\text{AUC}$).}
 \label{tab:defense_s4_s5}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccccc}

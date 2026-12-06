@@ -17,4 +17,4 @@
 | Automated `NUMBER_CHECK.csv` verification | `58/58` exact JSON matches | **PASS** |
 | LaTeX integrity (`\ref`, `\cite`, `\includegraphics`, braces/envs, zero MD leaks) | `undef_refs=0`, `undef_cites=0`, `missing_imgs=0`, `env_issues=0`, `md_leaks=0` | **PASS** |
 | Elsevier Highlights (`<= 85` chars per bullet) | `5` bullets, `0` over limit | **PASS** |
-| Banned AI-cliché scan & self-plagiarism check vs `README.md` | `cliche_hits=0`, 7-gram overlap `0.05%` | **PASS** |
+| Banned AI-cliché scan & self-plagiarism check vs `README.md` | `cliche_hits=0`, 7-gram overlap `0.04%` | **PASS** |

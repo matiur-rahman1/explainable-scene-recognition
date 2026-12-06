@@ -1,27 +1,27 @@
 \begin{table*}[t!]
 \centering
-\caption{Complete 15-pair McNemar significance matrix with Holm--Bonferroni family-wise error correction on Intel Natural Scenes (Seed 0: $N=3{,}000$; 3-seed pooled: $N=9{,}000$).}
+\caption{Complete 15-pair exact two-sided McNemar significance matrix with Holm--Bonferroni family-wise error correction on Intel Natural Scenes, shown separately per seed ($s \in \{0,1,2\}$, $N=3{,}000$ each) and pooled across seeds ($N=9{,}000$). Because pooled comparisons evaluate the same $3{,}000$ test images three times (pseudo-replication), per-seed significance counts (\textbf{Sig.\ Seeds}) provide the primary conservative test.}
 \label{tab:mcnemar_holm}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-\textbf{Model Pair ($A$ vs.\ $B$)} & \textbf{Seed 0 $n_{10}/n_{01}$} & \textbf{Seed 0 $p_{\text{exact}}$} & \textbf{Seed 0 $p_{\text{Holm}}$} & \textbf{Pooled $n_{10}/n_{01}$} & \textbf{Pooled $\chi^2_{\text{cc}}$} & \textbf{Pooled $p_{\text{Holm}}$} & \textbf{Sig.\ (Holm $.05$)} \\
+\textbf{Model Pair ($A$ vs.\ $B$)} & \textbf{Seed 0 $p_{\text{Holm}}$} & \textbf{Seed 1 $p_{\text{Holm}}$} & \textbf{Seed 2 $p_{\text{Holm}}$} & \textbf{Sig.\ Seeds} & \textbf{Pooled $n_{10}/n_{01}$} & \textbf{Pooled $\chi^2_{\text{cc}}$} & \textbf{Pooled $p_{\text{Holm}}$} \\
 \midrule
-Swin-Tiny vs.\ CLIP-ZS & 127 / 83 & $0.0029$ & $0.0350$ & 376 / 223 & 38.57 & $<10^{-4}$ & \textbf{Yes} \\
-ConvNeXt-Tiny vs.\ CLIP-ZS & 123 / 78 & $0.0018$ & $0.0239$ & 385 / 244 & 31.16 & $<10^{-4}$ & \textbf{Yes} \\
-ResNet-50 vs.\ CLIP-ZS & 117 / 71 & $0.0010$ & $0.0137$ & 354 / 220 & 30.82 & $<10^{-4}$ & \textbf{Yes} \\
-CLIP-Linear vs.\ CLIP-ZS & 52 / 14 & $<10^{-4}$ & $<10^{-4}$ & 159 / 41 & 68.44 & $<10^{-4}$ & \textbf{Yes} \\
-EfficientNet-B0 vs.\ CLIP-ZS & 122 / 84 & $0.0098$ & $0.1075$ & 361 / 272 & 12.23 & $0.0051$ & \textbf{Yes} \\
-Swin-Tiny vs.\ EfficientNet-B0 & 66 / 60 & $0.6562$ & $1.0000$ & 227 / 163 & 10.18 & $0.0139$ & \textbf{Yes} \\
-ConvNeXt-Tiny vs.\ EfficientNet-B0 & 61 / 54 & $0.5760$ & $1.0000$ & 220 / 168 & 6.70 & $0.0858$ & No \\
-ResNet-50 vs.\ EfficientNet-B0 & 67 / 59 & $0.5331$ & $1.0000$ & 219 / 174 & 4.93 & $0.2106$ & No \\
-Swin-Tiny vs.\ CLIP-Linear & 86 / 80 & $0.6981$ & $1.0000$ & 250 / 215 & 2.49 & $0.8034$ & No \\
-CLIP-Linear vs.\ EfficientNet-B0 & 81 / 81 & $1.0000$ & $1.0000$ & 265 / 236 & 1.56 & $1.0000$ & No \\
-ConvNeXt-Tiny vs.\ CLIP-Linear & 82 / 75 & $0.6322$ & $1.0000$ & 258 / 235 & 0.98 & $1.0000$ & No \\
-Swin-Tiny vs.\ ResNet-50 & 60 / 62 & $0.9279$ & $1.0000$ & 187 / 168 & 0.91 & $1.0000$ & No \\
-ResNet-50 vs.\ CLIP-Linear & 75 / 67 & $0.5571$ & $1.0000$ & 226 / 210 & 0.52 & $1.0000$ & No \\
-Swin-Tiny vs.\ ConvNeXt-Tiny & 48 / 49 & $1.0000$ & $1.0000$ & 153 / 141 & 0.41 & $1.0000$ & No \\
-ConvNeXt-Tiny vs.\ ResNet-50 & 58 / 59 & $1.0000$ & $1.0000$ & 188 / 181 & 0.10 & $1.0000$ & No \\
+Swin-Tiny vs.\ CLIP-ZS & $0.0350$ & $0.0036$ & $0.0007$ & \textbf{3/3} & 376 / 223 & 38.57 & $<10^{-4}$ \\
+ConvNeXt-Tiny vs.\ CLIP-ZS & $0.0239$ & $0.0424$ & $0.0055$ & \textbf{3/3} & 385 / 244 & 31.16 & $<10^{-4}$ \\
+ResNet-50 vs.\ CLIP-ZS & $0.0137$ & $0.0424$ & $0.0127$ & \textbf{3/3} & 354 / 220 & 30.82 & $<10^{-4}$ \\
+CLIP-Linear vs.\ CLIP-ZS & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & \textbf{3/3} & 159 / 41 & 68.44 & $<10^{-4}$ \\
+EfficientNet-B0 vs.\ CLIP-ZS & $0.1075$ & $1.0000$ & $0.3091$ & 0/3 & 361 / 272 & 12.23 & $0.0051$ \\
+Swin-Tiny vs.\ EfficientNet-B0 & $1.0000$ & $0.0666$ & $0.3279$ & 0/3 & 227 / 163 & 10.18 & $0.0139$ \\
+ConvNeXt-Tiny vs.\ EfficientNet-B0 & $1.0000$ & $0.3165$ & $1.0000$ & 0/3 & 220 / 168 & 6.70 & $0.0858$ \\
+ResNet-50 vs.\ EfficientNet-B0 & $1.0000$ & $0.5718$ & $1.0000$ & 0/3 & 219 / 174 & 4.93 & $0.2106$ \\
+Swin-Tiny vs.\ CLIP-Linear & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 250 / 215 & 2.49 & $0.8034$ \\
+CLIP-Linear vs.\ EfficientNet-B0 & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 265 / 236 & 1.56 & $1.0000$ \\
+ConvNeXt-Tiny vs.\ CLIP-Linear & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 258 / 235 & 0.98 & $1.0000$ \\
+Swin-Tiny vs.\ ResNet-50 & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 187 / 168 & 0.91 & $1.0000$ \\
+ResNet-50 vs.\ CLIP-Linear & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 226 / 210 & 0.52 & $1.0000$ \\
+Swin-Tiny vs.\ ConvNeXt-Tiny & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 153 / 141 & 0.41 & $1.0000$ \\
+ConvNeXt-Tiny vs.\ ResNet-50 & $1.0000$ & $1.0000$ & $1.0000$ & 0/3 & 188 / 181 & 0.10 & $1.0000$ \\
 \bottomrule
 \end{tabular}%
 }

@@ -1,6 +1,6 @@
 \begin{table*}[t!]
 \centering
-\caption{Expanded 8-method XAI faithfulness benchmark ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) in strict FP32 on $N=1{,}000$ stratified Intel Natural Scenes test images ($S=20$ steps). Best method per backbone is \textbf{bold}; $\dagger$ indicates VG-LayerCAM significantly outperforms Grad-CAM and LayerCAM ($p_{\text{Holm}} < 10^{-3}$, 10,000-sample paired bootstrap).}
+\caption{Expanded 8-method XAI faithfulness benchmark ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) in strict FP32 on $N=1{,}000$ stratified Intel Natural Scenes test images ($S=20$ steps, Seed~0 trained models). Highest point estimate per backbone is \textbf{bold}; $\dagger$ indicates VG-LayerCAM significantly outperforms Grad-CAM and LayerCAM ($p_{\text{Holm}} < 10^{-3}$, 10,000-sample paired bootstrap; on ConvNeXt-Tiny, the difference vs.\ Grad-CAM/HiResCAM/XGrad-CAM is not significant, $p_{\text{Holm}}=0.232$).}
 \label{tab:xai_intel_n1000}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}

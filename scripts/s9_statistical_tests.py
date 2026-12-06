@@ -252,7 +252,7 @@ def main() -> None:
     t1_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Multi-seed ($s \in \{0, 1, 2\}$) clean classification performance and FP32 inference efficiency across six architectural configurations on the full Intel Natural Scenes test set ($N=3{,}000$; Mean $\pm$ Std).}",
+        r"\caption{Multi-seed ($s \in \{0, 1, 2\}$) clean classification performance and FP32 inference efficiency across five architectures (six configurations) on the full Intel Natural Scenes test set ($N=3{,}000$; Mean $\pm$ Std).}",
         r"\label{tab:intel_clean}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llccccc}",
@@ -283,41 +283,52 @@ def main() -> None:
     t1_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab1_intel_clean.tex").write_text("\n".join(t1_lines), encoding="utf-8")
 
-    # Table 2: All 15 Pairwise McNemar Tests + Holm-Bonferroni (Seed 0 N=3,000 and Pooled N=9,000)
-    m0 = s1_train["mcnemar_by_seed"]["seed_0"]
+    # Table 2: All 15 Pairwise McNemar Tests + Holm-Bonferroni (Per-Seed S0/S1/S2 N=3,000 + Pooled N=9,000)
+    mc_per_seed = load_json(RES / "s9_mcnemar_per_seed.json")
     mp = s1_train["mcnemar_by_seed"]["pooled_3seeds_9000"]
+    by_s_map = {
+        s: {r["pair"]: r for r in mc_per_seed["by_seed"][f"seed_{s}"]}
+        for s in (0, 1, 2)
+    }
     pair_order = sorted(mp.keys(), key=lambda k: mp[k]["p_value_exact"])
     t2_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Complete 15-pair McNemar significance matrix with Holm--Bonferroni family-wise error correction on Intel Natural Scenes (Seed 0: $N=3{,}000$; 3-seed pooled: $N=9{,}000$).}",
+        r"\caption{Complete 15-pair exact two-sided McNemar significance matrix with Holm--Bonferroni family-wise error correction on Intel Natural Scenes, shown separately per seed ($s \in \{0,1,2\}$, $N=3{,}000$ each) and pooled across seeds ($N=9{,}000$). Because pooled comparisons evaluate the same $3{,}000$ test images three times (pseudo-replication), per-seed significance counts (\textbf{Sig.\ Seeds}) provide the primary conservative test.}",
         r"\label{tab:mcnemar_holm}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lccccccc}",
         r"\toprule",
-        r"\textbf{Model Pair ($A$ vs.\ $B$)} & \textbf{Seed 0 $n_{10}/n_{01}$} & \textbf{Seed 0 $p_{\text{exact}}$} & \textbf{Seed 0 $p_{\text{Holm}}$} & \textbf{Pooled $n_{10}/n_{01}$} & \textbf{Pooled $\chi^2_{\text{cc}}$} & \textbf{Pooled $p_{\text{Holm}}$} & \textbf{Sig.\ (Holm $.05$)} \\",
+        r"\textbf{Model Pair ($A$ vs.\ $B$)} & \textbf{Seed 0 $p_{\text{Holm}}$} & \textbf{Seed 1 $p_{\text{Holm}}$} & \textbf{Seed 2 $p_{\text{Holm}}$} & \textbf{Sig.\ Seeds} & \textbf{Pooled $n_{10}/n_{01}$} & \textbf{Pooled $\chi^2_{\text{cc}}$} & \textbf{Pooled $p_{\text{Holm}}$} \\",
         r"\midrule",
     ]
     for pk in pair_order:
         a_k, b_k = pk.split("_vs_")
-        r0, rp = m0[pk], mp[pk]
-        sig_str = r"\textbf{Yes}" if rp["significant_holm_005"] else "No"
+        rp = mp[pk]
+        ps = []
+        for s in (0, 1, 2):
+            if pk in by_s_map[s]:
+                ps.append(by_s_map[s][pk]["p_holm"])
+            else:
+                rev = f"{b_k}_vs_{a_k}"
+                ps.append(by_s_map[s][rev]["p_holm"])
+        sig_cnt = sum(1 for p in ps if p < 0.05)
+        sig_str = f"\\textbf{{{sig_cnt}/3}}" if sig_cnt == 3 else f"{sig_cnt}/3"
         t2_lines.append(
             f"{SHORT_MODEL[a_k]} vs.\\ {SHORT_MODEL[b_k]} & "
-            f"{r0['n10_a_only_correct']} / {r0['n01_b_only_correct']} & "
-            f"{fmt_p(r0['p_value_exact'])} & {fmt_p(r0['p_value_holm'])} & "
+            f"{fmt_p(ps[0])} & {fmt_p(ps[1])} & {fmt_p(ps[2])} & {sig_str} & "
             f"{rp['n10_a_only_correct']} / {rp['n01_b_only_correct']} & "
-            f"{rp['chi2_cc']:.2f} & {fmt_p(rp['p_value_holm'])} & {sig_str} \\\\"
+            f"{rp['chi2_cc']:.2f} & {fmt_p(rp['p_value_holm'])} \\\\"
         )
     t2_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab2_mcnemar_holm.tex").write_text("\n".join(t2_lines), encoding="utf-8")
 
-    # Table 3: S7 Intel N=1,000 8-Method XAI Faithfulness (Delta-AUC + best Ins/Del highlight)
+    # Table 3: S7 Intel N=1,000 8-Method XAI Faithfulness (Seed 0 model)
     methods_8 = ["gradcam", "gradcam++", "layercam", "hirescam", "xgradcam", "scorecam", "vg_layercam", "random"]
     t3_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Expanded 8-method XAI faithfulness benchmark ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) in strict FP32 on $N=1{,}000$ stratified Intel Natural Scenes test images ($S=20$ steps). Best method per backbone is \textbf{bold}; $\dagger$ indicates VG-LayerCAM significantly outperforms Grad-CAM and LayerCAM ($p_{\text{Holm}} < 10^{-3}$, 10,000-sample paired bootstrap).}",
+        r"\caption{Expanded 8-method XAI faithfulness benchmark ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) in strict FP32 on $N=1{,}000$ stratified Intel Natural Scenes test images ($S=20$ steps, Seed~0 trained models). Highest point estimate per backbone is \textbf{bold}; $\dagger$ indicates VG-LayerCAM significantly outperforms Grad-CAM and LayerCAM ($p_{\text{Holm}} < 10^{-3}$, 10,000-sample paired bootstrap; on ConvNeXt-Tiny, the difference vs.\ Grad-CAM/HiResCAM/XGrad-CAM is not significant, $p_{\text{Holm}}=0.232$).}",
         r"\label{tab:xai_intel_n1000}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lcccccccc}",
@@ -349,24 +360,24 @@ def main() -> None:
     t3_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab3_xai_intel_n1000.tex").write_text("\n".join(t3_lines), encoding="utf-8")
 
-    # Table 4: S7 Three Reviewer Diagnostics (Adebayo, Swin Multi-Stage, CLIP LayerNorm Gate)
+    # Table 4: S7 Three Reviewer Diagnostics (Adebayo, Swin Multi-Stage [true grids 28x28, 14x14, 7x7], CLIP Gate)
     ad = s7_diag["diagnostics"]["adebayo_cascading_randomization"]
     sw = s7_diag["diagnostics"]["swin_multistage_attribution"]
     cl = s7_diag["diagnostics"]["clip_layernorm_gating_diagnostic"]
     t4_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Mechanistic XAI diagnostics on $N=200$ stratified Intel test images in strict FP32: (a) Adebayo cascading parameter-randomization sanity check on VG-LayerCAM; (b) Swin-Tiny multi-stage attribution across Stages 2--4; (c) CLIP ViT-B/16 pre-projection LayerNorm activation gating ($\text{ReLU}(A)$ vs.\ $|A|$).}",
+        r"\caption{Mechanistic XAI diagnostics on $N=200$ stratified Intel test images in strict FP32 (Seed~0 models): (a) Adebayo cascading parameter randomization on VG-LayerCAM (Spearman $\rho$, Mean $\pm$ Std vs.\ trained map); (b) Swin-Tiny multi-stage attribution across Stages 2--4 with true hooked feature-map grids ($28{\times}28$, $14{\times}14$, $7{\times}7$); (c) CLIP ViT-B/16 pre-projection LayerNorm activation gating ($\text{ReLU}(A)$ vs.\ $|A|$).}",
         r"\label{tab:xai_diagnostics}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{llcc|lcc|lc}",
+        r"\begin{tabular}{lcc|lcc|lc}",
         r"\toprule",
-        r"\multicolumn{4}{c|}{\textbf{(a) Adebayo Randomization (Spearman $\rho$)}} & \multicolumn{3}{c|}{\textbf{(b) Swin-Tiny Multi-Stage ($\Delta\text{AUC}\uparrow$)}} & \multicolumn{2}{c}{\textbf{(c) CLIP LayerNorm Gate ($\Delta\text{AUC}\uparrow$)}} \\",
-        r"\textbf{Backbone} & \textbf{Top-Stage Rand.} & \textbf{Full Rand.} & \textbf{Pass} & \textbf{Stage (Grid)} & \textbf{Grad-CAM} & \textbf{VG-LayerCAM} & \textbf{Attribution Variant} & \textbf{$\Delta\text{AUC}$} \\",
+        r"\multicolumn{3}{c|}{\textbf{(a) Adebayo Randomization (Spearman $\rho$)}} & \multicolumn{3}{c|}{\textbf{(b) Swin-Tiny Multi-Stage ($\Delta\text{AUC}\uparrow$)}} & \multicolumn{2}{c}{\textbf{(c) CLIP LayerNorm Gate ($\Delta\text{AUC}\uparrow$)}} \\",
+        r"\textbf{Backbone} & \textbf{Top-Stage Rand.} & \textbf{Full Rand.} & \textbf{Stage (True Grid)} & \textbf{Grad-CAM} & \textbf{VG-LayerCAM} & \textbf{Attribution Variant} & \textbf{$\Delta\text{AUC}$} \\",
         r"\midrule",
-        f"ResNet-50 & ${ad['resnet50']['spearman_vs_top_stage_randomized']['mean']:+.4f}$ & ${ad['resnet50']['spearman_vs_full_randomized']['mean']:+.4f}$ & Yes & Stage 2 ($14{{\\times}}14$) & ${sw['stage2_14x14']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage2_14x14']['vg_layercam_delta_auc']['mean']:+.4f}$}} & Grad-CAM (signed) & \\textbf{{${cl['gradcam_signed_delta_auc']['mean']:+.4f}$}} \\\\",
-        f"ConvNeXt-Tiny & ${ad['convnext_tiny']['spearman_vs_top_stage_randomized']['mean']:+.4f}$ & ${ad['convnext_tiny']['spearman_vs_full_randomized']['mean']:+.4f}$ & Yes & Stage 3 ($7{{\\times}}7$) & ${sw['stage3_7x7']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage3_7x7']['vg_layercam_delta_auc']['mean']:+.4f}$}} & VG-LayerCAM ($\\text{{ReLU}}(A)$) & ${cl['vg_layercam_relu_gate_delta_auc']['mean']:+.4f}$ \\\\",
-        f"Swin-Tiny & ${ad['swin_tiny']['spearman_vs_top_stage_randomized']['mean']:+.4f}$ & ${ad['swin_tiny']['spearman_vs_full_randomized']['mean']:+.4f}$ & Yes & Stage 4 ($7{{\\times}}7$) & ${sw['stage4_7x7']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage4_7x7']['vg_layercam_delta_auc']['mean']:+.4f}$}} & VG-LayerCAM ($|A|$ gate) & \\textbf{{${cl['vg_layercam_abs_gate_delta_auc']['mean']:+.4f}$}} \\\\",
+        f"ResNet-50 & ${ad['resnet50']['spearman_vs_top_stage_randomized']['mean']:+.4f}\\pm{ad['resnet50']['spearman_vs_top_stage_randomized']['std']:.2f}$ & ${ad['resnet50']['spearman_vs_full_randomized']['mean']:+.4f}\\pm{ad['resnet50']['spearman_vs_full_randomized']['std']:.2f}$ & Stage 2 ($28{{\\times}}28$) & ${sw['stage2_14x14']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage2_14x14']['vg_layercam_delta_auc']['mean']:+.4f}$}} & Grad-CAM (signed) & \\textbf{{${cl['gradcam_signed_delta_auc']['mean']:+.4f}$}} \\\\",
+        f"ConvNeXt-Tiny & ${ad['convnext_tiny']['spearman_vs_top_stage_randomized']['mean']:+.4f}\\pm{ad['convnext_tiny']['spearman_vs_top_stage_randomized']['std']:.2f}$ & ${ad['convnext_tiny']['spearman_vs_full_randomized']['mean']:+.4f}\\pm{ad['convnext_tiny']['spearman_vs_full_randomized']['std']:.2f}$ & Stage 3 ($14{{\\times}}14$) & ${sw['stage3_7x7']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage3_7x7']['vg_layercam_delta_auc']['mean']:+.4f}$}} & VG-LayerCAM ($\\text{{ReLU}}(A)$) & ${cl['vg_layercam_relu_gate_delta_auc']['mean']:+.4f}$ \\\\",
+        f"Swin-Tiny & ${ad['swin_tiny']['spearman_vs_top_stage_randomized']['mean']:+.4f}\\pm{ad['swin_tiny']['spearman_vs_top_stage_randomized']['std']:.2f}$ & ${ad['swin_tiny']['spearman_vs_full_randomized']['mean']:+.4f}\\pm{ad['swin_tiny']['spearman_vs_full_randomized']['std']:.2f}$ & Stage 4 ($7{{\\times}}7$) & ${sw['stage4_7x7']['gradcam_delta_auc']['mean']:+.4f}$ & \\textbf{{${sw['stage4_7x7']['vg_layercam_delta_auc']['mean']:+.4f}$}} & VG-LayerCAM ($|A|$ gate) & ${cl['vg_layercam_abs_gate_delta_auc']['mean']:+.4f}$ \\\\",
         r"\bottomrule",
         r"\end{tabular}%",
         r"}",
@@ -374,16 +385,16 @@ def main() -> None:
     ]
     (TAB_DIR / "tab4_xai_diagnostics.tex").write_text("\n".join(t4_lines), encoding="utf-8")
 
-    # Table 5: Undefended Full-Test (N=3,000) FGSM/PGD-10 + S2 AutoAttack (N=1,000) + S3 LS=0.0 Ablation
+    # Table 5: Undefended Full-Test (N=3,000) FGSM/PGD-10 + S2 Reduced AutoAttack (N=1,000) + LS=0.0 Ablation
     t5_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Undefended strict-FP32 adversarial robustness across 3 seeds on Intel Natural Scenes: full-test ($N=3{,}000$) FGSM, $\text{FGSM}_{\text{pred}}$, and 10-step PGD-$L_\infty$, alongside $N=1{,}000$ AutoAttack ($\epsilon=0.03$: APGD-CE, APGD-DLR, Black-Box Square, and Ensemble) and label-smoothing ablation ($\alpha_{\text{ls}}=0.0$).}",
+        r"\caption{Undefended strict-FP32 adversarial robustness across 3 seeds on Intel Natural Scenes: full-test ($N=3{,}000$) FGSM, $\text{FGSM}_{\text{pred}}$, and 10-step PGD-$L_\infty$, alongside $N=1{,}000$ reduced AutoAttack ($\epsilon=0.03$: 25-step APGD-CE, 25-step APGD-DLR, 120-query Black-Box Square, and Ensemble) and unsmoothed cross-entropy ablation ($\alpha_{\text{ls}}=0.0$).}",
         r"\label{tab:adv_undefended}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lcccccccc}",
         r"\toprule",
-        r"\textbf{Architecture ($\alpha_{\text{ls}}$)} & \textbf{Clean} & \textbf{FGSM (.01 / .03 / .05)} & \textbf{$\text{FGSM}_{\text{pred}}$ (.01 / .03)} & \textbf{PGD-10 (.01)} & \textbf{PGD-10 (.03)} & \textbf{PGD-10 (.05)} & \textbf{Square (.03)} & \textbf{AA-Ens (.03)} \\",
+        r"\textbf{Configuration ($\alpha_{\text{ls}}$)} & \textbf{Clean} & \textbf{FGSM (.01 / .03 / .05)} & \textbf{$\text{FGSM}_{\text{pred}}$ (.01 / .03)} & \textbf{PGD-10 (.01)} & \textbf{PGD-10 (.03)} & \textbf{PGD-10 (.05)} & \textbf{Square (.03)} & \textbf{Red.\ AA (.03)} \\",
         r"\midrule",
     ]
     for m in ALL_SIX:
@@ -417,11 +428,11 @@ def main() -> None:
     t5_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab5_adv_undefended_aa.tex").write_text("\n".join(t5_lines), encoding="utf-8")
 
-    # Table 6: S4 SAC-PGD-AT Beta Grid + S5 TRADES & MART Comparison (3 Seeds, Full Test N=3,000 + CAM Drift N=200)
+    # Table 6: S4 SAC-PGD-AT Beta Grid + S5 TRADES & MART Comparison (3 Seeds, Full Test N=3,000 + CAM Drift N=200/seed)
     t6_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Multi-seed ($s \in \{0, 1, 2\}$) comparison of standard PGD-AT ($\beta=0.0$), proposed SAC-PGD-AT ($\beta \in \{0.05, 0.1, 0.2\}$), TRADES ($\beta=6.0$), and MART ($\beta=5.0$) on Intel Natural Scenes under an identical 3-epoch budget (strict FP32 full-test $N=3{,}000$ accuracy/PGD-10; $N=200$ stratified CAM stability and post-defense VG-LayerCAM $\Delta\text{AUC}$).}",
+        r"\caption{Multi-seed ($s \in \{0, 1, 2\}$) comparison of standard PGD-AT ($\beta=0.0$), SAC-PGD-AT ($\beta \in \{0.05, 0.1, 0.2\}$), and single default-weight TRADES ($\beta=6.0$) and MART ($\beta=5.0$) on Intel Natural Scenes under an identical 3-epoch budget (strict FP32 full-test $N=3{,}000$ accuracy/PGD-10; $N=200$ stratified test images per seed [$600$ pooled evaluations across 3 seeds] for CAM stability and post-defense VG-LayerCAM $\Delta\text{AUC}$).}",
         r"\label{tab:defense_s4_s5}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llcccccccc}",
@@ -467,16 +478,16 @@ def main() -> None:
     t6_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab6_defense_s4_s5.tex").write_text("\n".join(t6_lines), encoding="utf-8")
 
-    # Table 7: S6 Complete 12/12 Defended AutoAttack Table
+    # Table 7: S6 Complete 12/12 Defended Reduced AutoAttack Table
     t7_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Complete strict-FP32 defended AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$) across all 12 backbone--defense configurations. All units satisfy $\text{AA-Ens} \ll \text{Square}$, confirming zero gradient masking.}",
+        r"\caption{Defended strict-FP32 reduced AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$: 25-step APGD-CE, 25-step APGD-DLR, and 120-query Square Attack) across all 12 backbone--defense configurations ($n \in \{1, 2, 3\}$ seeds as indicated). All units satisfy $\text{Red.\ AA} \ll \text{Square}$, showing no evidence of gradient masking under these checks.}",
         r"\label{tab:defended_aa_s6}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llccccccc}",
         r"\toprule",
-        r"\textbf{Backbone} & \textbf{Defense (Seeds)} & \textbf{Clean (\%)} & \textbf{PGD-10 (\%)} & \textbf{APGD-CE (\%)} & \textbf{APGD-DLR (\%)} & \textbf{Square (\%)} & \textbf{AA-Ens (\%)} & \textbf{Gap (PGD10$-$AA)} \\",
+        r"\textbf{Backbone} & \textbf{Defense (Seeds)} & \textbf{Clean (\%)} & \textbf{PGD-10 (\%)} & \textbf{APGD-CE (\%)} & \textbf{APGD-DLR (\%)} & \textbf{Square (\%)} & \textbf{Red.\ AA (\%)} & \textbf{Gap (PGD10$-$AA)} \\",
         r"\midrule",
     ]
     df_labels = {"pgd_at": "PGD-AT ($\\beta=0.0$)", "sac_b0p2": "SAC-PGD-AT ($\\beta=0.2$)", "trades": "TRADES ($\\beta=6.0$)", "mart": "MART ($\\beta=5.0$)"}
@@ -499,16 +510,16 @@ def main() -> None:
     t7_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab7_defended_autoattack_s6.tex").write_text("\n".join(t7_lines), encoding="utf-8")
 
-    # Table 8: S8 Complete SUN397-100 Benchmark (Clean 3-seed + XAI N=500 + SAC 3-seed)
+    # Table 8: S8 Complete SUN397-100 Benchmark (Clean 3-seed + 6-method XAI N=500 Seed 0 + SAC 3-seed)
     t8_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Large-scale generalization on 100-class SUN397-100 ($N=5{,}000$ test images, 3 seeds; $N=500$ strict-FP32 XAI faithfulness; $N=1{,}000$ PGD-10 robustness). Top panel: undefended six-architecture benchmark. Bottom panel: 3-seed PGD-AT ($\beta=0.0$) vs.\ SAC-PGD-AT ($\beta=0.1$) scope-boundary analysis.}",
+        r"\caption{Large-scale generalization on 100-class SUN397-100 ($N=5{,}000$ test images, 3 seeds; $N=500$ strict-FP32 6-method XAI faithfulness on Seed~0 models; $N=1{,}000$ PGD-10 robustness). Top panel: undefended five-architecture (six-configuration) benchmark. Bottom panel: 3-seed PGD-AT ($\beta=0.0$) vs.\ SAC-PGD-AT ($\beta=0.1$) operating-regime analysis.}",
         r"\label{tab:sun397_full}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lccccccccc}",
+        r"\begin{tabular}{lcccccccccc}",
         r"\toprule",
-        r"\textbf{Architecture (Undefended, 3 Seeds)} & \textbf{Clean Acc.\ (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Grad-CAM $\Delta$} & \textbf{Grad-CAM++ $\Delta$} & \textbf{LayerCAM $\Delta$} & \textbf{HiResCAM $\Delta$} & \textbf{VG-LayerCAM $\Delta$} & \textbf{FGSM (.03)} & \textbf{PGD (.01/.03)} \\",
+        r"\textbf{Configuration (Undefended, 3 Seeds)} & \textbf{Clean Acc.\ (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Grad-CAM $\Delta$} & \textbf{Grad-CAM++ $\Delta$} & \textbf{LayerCAM $\Delta$} & \textbf{HiResCAM $\Delta$} & \textbf{VG-LayerCAM $\Delta$} & \textbf{Random $\Delta$} & \textbf{FGSM (.03)} & \textbf{PGD (.01/.03)} \\",
         r"\midrule",
     ]
     sun_order = ["clip_linear", "convnext_tiny", "clip_zeroshot", "swin_tiny", "efficientnet_b0", "resnet50"]
@@ -520,10 +531,10 @@ def main() -> None:
         if m == "clip_linear":
             c_s = f"\\textbf{{{c_s}}}"
             f_s = f"\\textbf{{{f_s}}}"
-        m_vals = {k: xa[k]["delta"]["mean"] for k in ("gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam")}
+        m_vals = {k: xa[k]["delta"]["mean"] for k in ("gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam", "random")}
         bv = max(m_vals.values())
         cs = []
-        for k in ("gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam"):
+        for k in ("gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam", "random"):
             s = f"${m_vals[k]:+.4f}$"
             if abs(m_vals[k] - bv) < 1e-4:
                 s = f"\\textbf{{{s}}}"
@@ -534,7 +545,7 @@ def main() -> None:
         )
     t8_lines.extend([
         r"\midrule",
-        r"\textbf{Defended Configuration (3 Seeds)} & \textbf{Clean Acc.\ (\%)} & \textbf{Macro-F1 (\%)} & \textbf{PGD (.01)} & \textbf{PGD (.03)} & \textbf{CAM Cos$\uparrow$} & \textbf{Spearman $\rho\uparrow$} & \textbf{Top-20\% IoU$\uparrow$} & \textbf{Post-Def.\ $\Delta\text{AUC}$} & \textbf{FGSM (.03)} \\",
+        r"\textbf{Defended Configuration (3 Seeds)} & \textbf{Clean Acc.\ (\%)} & \textbf{Macro-F1 (\%)} & \textbf{PGD (.01)} & \textbf{PGD (.03)} & \textbf{CAM Cos$\uparrow$} & \textbf{Spearman $\rho\uparrow$} & \textbf{Top-20\% IoU$\uparrow$} & \textbf{Post-Def.\ $\Delta\text{AUC}$} & \textbf{FGSM (.03)} & \textbf{---} \\",
         r"\midrule",
     ])
     for m in ["convnext_tiny", "swin_tiny"]:
@@ -548,7 +559,7 @@ def main() -> None:
                 f"{d['pgd10_003']['mean']*100:.2f}$\\pm${d['pgd10_003']['std']*100:.2f} & "
                 f"{d['vg_cam_cosine']['mean']:.4f} & {d['vg_cam_spearman']['mean']:.4f} & "
                 f"{d['vg_cam_top20_iou']['mean']:.4f} & ${d['vg_delta_auc']['mean']:+.4f}$ & "
-                f"{d['fgsm_003']['mean']*100:.2f} \\\\"
+                f"{d['fgsm_003']['mean']*100:.2f} & --- \\\\"
             )
     t8_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab8_sun397_full.tex").write_text("\n".join(t8_lines), encoding="utf-8")

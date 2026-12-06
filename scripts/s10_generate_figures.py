@@ -133,55 +133,55 @@ def make_fig2(s7_xai, s8_sun):
     models = ["convnext_tiny", "swin_tiny", "resnet50", "efficientnet_b0", "clip_linear", "clip_zeroshot"]
     mlbls = ["ConvNeXt\nTiny", "Swin\nTiny", "ResNet\n50", "EffNet\nB0", "CLIP\nLinear", "CLIP\nZS"]
 
-    # Panel (a): Intel N=1,000 (show 6 key methods for clarity; all 8 are in Table 3)
-    m_intel = ["gradcam", "gradcam++", "layercam", "hirescam", "scorecam", "vg_layercam"]
-    m_lbls = ["Grad-CAM", "Grad-CAM++", "LayerCAM", "HiResCAM", "Score-CAM", "VG-LayerCAM (Ours)"]
-    m_cols = [C_GREY, C_SKY, C_YELLOW, C_PURPLE, C_GREEN, C_ORANGE]
+    # Panel (a): Intel N=1,000 — ALL 8 methods (including XGrad-CAM and Random)
+    m_intel = ["gradcam", "gradcam++", "layercam", "hirescam", "xgradcam", "scorecam", "vg_layercam", "random"]
+    m_lbls = ["Grad-CAM", "Grad-CAM++", "LayerCAM", "HiResCAM", "XGrad-CAM", "Score-CAM", "VG-LayerCAM (Ours)", "Random"]
+    m_cols = [C_GREY, C_SKY, C_YELLOW, C_PURPLE, "#8C564B", C_GREEN, C_ORANGE, "#CCCCCC"]
 
     x = np.arange(len(models))
-    w = 0.13
+    w = 0.10
     for i, (mk, ml, mc) in enumerate(zip(m_intel, m_lbls, m_cols)):
         vals = [s7_xai["aggregated"][m][mk]["delta_auc"]["mean"] for m in models]
         edge = "#111111" if mk == "vg_layercam" else "#555555"
-        lw = 1.2 if mk == "vg_layercam" else 0.5
-        ax1.bar(x + (i - 2.5) * w, vals, width=w, label=ml, color=mc, edgecolor=edge, linewidth=lw)
+        lw = 1.15 if mk == "vg_layercam" else 0.45
+        ax1.bar(x + (i - 3.5) * w, vals, width=w, label=ml, color=mc, edgecolor=edge, linewidth=lw)
 
     ax1.axhline(0.0, color="#222222", lw=0.9)
     ax1.set_xticks(x)
     ax1.set_xticklabels(mlbls)
     ax1.set_ylabel("Faithfulness Gap $\\Delta$AUC ($\\text{Ins} - \\text{Del} \\uparrow$)")
-    ax1.set_title("(a) Intel Natural Scenes XAI Benchmark (N=1,000, Strict FP32)")
-    ax1.set_ylim(-0.14, 0.37)
+    ax1.set_title("(a) Intel Natural Scenes 8-Method XAI (N=1,000, Seed 0)")
+    ax1.set_ylim(-0.14, 0.39)
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
-    ax1.legend(loc="upper right", ncol=2, fontsize=7.8)
-    ax1.annotate("VG-LayerCAM #1\n(+0.1984 vs -0.0993,\n$p_{Holm}<10^{-3}$)",
+    ax1.legend(loc="upper right", ncol=2, fontsize=7.0)
+    ax1.annotate("VG-LayerCAM #1 on Swin\n(+0.1984 vs -0.0993,\n$p_{Holm}<10^{-3}$)",
                  xy=(1 + 2.5 * w, 0.1984), xytext=(1.35, 0.255),
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.3),
-                 fontsize=7.8, fontweight="bold", color=C_ORANGE)
+                 fontsize=7.5, fontweight="bold", color=C_ORANGE)
 
-    # Panel (b): SUN397-100 N=500
-    m_sun = ["gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam"]
-    s_lbls = ["Grad-CAM", "Grad-CAM++", "LayerCAM", "HiResCAM", "VG-LayerCAM (Ours)"]
-    s_cols = [C_GREY, C_SKY, C_YELLOW, C_PURPLE, C_ORANGE]
-    w2 = 0.155
+    # Panel (b): SUN397-100 N=500 — ALL 6 methods (including Random)
+    m_sun = ["gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam", "random"]
+    s_lbls = ["Grad-CAM", "Grad-CAM++", "LayerCAM", "HiResCAM", "VG-LayerCAM (Ours)", "Random"]
+    s_cols = [C_GREY, C_SKY, C_YELLOW, C_PURPLE, C_ORANGE, "#CCCCCC"]
+    w2 = 0.13
     for i, (mk, ml, mc) in enumerate(zip(m_sun, s_lbls, s_cols)):
         vals = [s8_sun["xai"][m][mk]["delta"]["mean"] for m in models]
         edge = "#111111" if mk == "vg_layercam" else "#555555"
-        lw = 1.2 if mk == "vg_layercam" else 0.5
-        ax2.bar(x + (i - 2.0) * w2, vals, width=w2, label=ml, color=mc, edgecolor=edge, linewidth=lw)
+        lw = 1.15 if mk == "vg_layercam" else 0.45
+        ax2.bar(x + (i - 2.5) * w2, vals, width=w2, label=ml, color=mc, edgecolor=edge, linewidth=lw)
 
     ax2.axhline(0.0, color="#222222", lw=0.9)
     ax2.set_xticks(x)
     ax2.set_xticklabels(mlbls)
     ax2.set_ylabel("Faithfulness Gap $\\Delta$AUC ($\\uparrow$)")
-    ax2.set_title("(b) SUN397-100 XAI Replication (N=500, Strict FP32)")
+    ax2.set_title("(b) SUN397-100 6-Method XAI (N=500, Seed 0)")
     ax2.set_ylim(-0.12, 0.48)
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
-    ax2.legend(loc="upper right", ncol=2, fontsize=7.6)
-    ax2.annotate("VG-LayerCAM #1\n(+0.2610,\n$p_{Holm}=5\\times 10^{-4}$)",
-                 xy=(1 + 2.0 * w2, 0.2610), xytext=(1.22, 0.305),
+    ax2.legend(loc="upper right", ncol=2, fontsize=7.2)
+    ax2.annotate("VG-LayerCAM #1 on Swin\n(+0.2610,\n$p_{Holm}=5\\times 10^{-4}$)",
+                 xy=(1 + 1.5 * w2, 0.2610), xytext=(1.22, 0.305),
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.3),
-                 fontsize=7.6, fontweight="bold", color=C_ORANGE)
+                 fontsize=7.4, fontweight="bold", color=C_ORANGE)
 
     plt.tight_layout()
     plt.savefig(FIG / "fig2_xai_benchmark_n1000.png")
@@ -201,7 +201,6 @@ def make_fig3(s7_diag):
     top_r = [ad[k]["spearman_vs_top_stage_randomized"]["mean"] for k in b_keys]
     full_r = [ad[k]["spearman_vs_full_randomized"]["mean"] for k in b_keys]
     x = np.arange(3)
-    ax1.axhspan(-0.25, 0.25, color=C_GREEN, alpha=0.12, label="Pass Band ($|\\rho|<0.25$)")
     ax1.bar(x - 0.17, top_r, width=0.32, color=C_SKY, edgecolor="#333", label="Top-Stage Randomized")
     ax1.bar(x + 0.17, full_r, width=0.32, color=C_BLUE, edgecolor="#333", label="Full Model Randomized")
     ax1.axhline(0.0, color="#333", lw=0.8)
@@ -216,10 +215,10 @@ def make_fig3(s7_diag):
     ax1.legend(loc="upper left", fontsize=7.6)
     ax1.grid(axis="y", linestyle="--", alpha=0.3)
 
-    # Panel (b): Swin Multi-Stage Attribution
+    # Panel (b): Swin Multi-Stage Attribution (true timm feature-map grids: 28x28, 14x14, 7x7)
     sw = diag["swin_multistage_attribution"]
     st_keys = ["stage2_14x14", "stage3_7x7", "stage4_7x7"]
-    st_lbls = ["Stage 2\n(14x14)", "Stage 3\n(7x7)", "Stage 4\n(7x7)"]
+    st_lbls = ["Stage 2\n(28\u00d728)", "Stage 3\n(14\u00d714)", "Stage 4\n(7\u00d77)"]
     gc_v = [sw[k]["gradcam_delta_auc"]["mean"] for k in st_keys]
     vg_v = [sw[k]["vg_layercam_delta_auc"]["mean"] for k in st_keys]
     ax2.bar(x - 0.17, gc_v, width=0.32, color=C_GREY, edgecolor="#333", label="Grad-CAM")
@@ -250,7 +249,7 @@ def make_fig3(s7_diag):
     for b, val in zip(bars, c_vals):
         ax3.text(b.get_x() + b.get_width() / 2, val + (0.01 if val >= 0 else -0.025),
                  f"{val:+.4f}", ha="center", fontsize=8.8, fontweight="bold")
-    ax3.annotate("+0.1647 recovery\nvia signed $|A|$ gate!",
+    ax3.annotate("+0.1647 recovery\nvia signed $|A|$ gate",
                  xy=(2, c_vals[2] - 0.01), xytext=(0.75, 0.132),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.4),
                  fontsize=8.2, fontweight="bold", color=C_GREEN)
@@ -258,7 +257,7 @@ def make_fig3(s7_diag):
     ax3.set_xticklabels(c_lbls)
     ax3.set_ylim(-0.10, 0.17)
     ax3.set_ylabel("CLIP-Linear $\\Delta$AUC ($\\uparrow$)")
-    ax3.set_title("(c) CLIP LayerNorm Gate Mechanism Proof")
+    ax3.set_title("(c) CLIP LayerNorm Gate Diagnostic")
     ax3.grid(axis="y", linestyle="--", alpha=0.3)
 
     plt.tight_layout()
@@ -311,10 +310,10 @@ def make_fig4(s4_sac, s5_base, s6_aa):
                  xy=(92.57, 0.2151), xytext=(85.0, 0.222),
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.5),
                  fontsize=8.2, fontweight="bold", color=C_ORANGE)
-    ax1.annotate("TRADES/MART\nXAI collapse\n(-32% to -70%)",
-                 xy=(84.74, 0.0857), xytext=(86.2, 0.098),
+    ax1.annotate("TRADES/MART\nXAI drop vs PGD-AT\n(-32% to -69%)",
+                 xy=(84.74, 0.0857), xytext=(86.0, 0.098),
                  arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.3),
-                 fontsize=8.0, fontweight="bold", color=C_BLUE)
+                 fontsize=7.8, fontweight="bold", color=C_BLUE)
 
     ax1.set_xlabel("3-Seed Clean Test Accuracy (%, N=3,000)")
     ax1.set_ylabel("Post-Defense VG-LayerCAM $\\Delta$AUC ($\\uparrow$)")
@@ -345,15 +344,15 @@ def make_fig4(s4_sac, s5_base, s6_aa):
 
     w = 0.27
     ax2.bar(xg - w, p10, width=w, color=C_SKY, edgecolor="#333", lw=0.6, label="PGD-10 ($\\epsilon=0.03$)")
-    ax2.bar(xg, aa, width=w, color=C_ORANGE, edgecolor="#111", lw=0.9, label="AutoAttack Ensemble (Ours/All)")
-    ax2.bar(xg + w, sq, width=w, color=C_GREEN, alpha=0.65, edgecolor="#333", lw=0.6, label="Black-Box Square Attack")
+    ax2.bar(xg, aa, width=w, color=C_ORANGE, edgecolor="#111", lw=0.9, label="Reduced AutoAttack Ensemble")
+    ax2.bar(xg + w, sq, width=w, color=C_GREEN, alpha=0.65, edgecolor="#333", lw=0.6, label="Black-Box Square (120 q)")
 
     ax2.axvline(3.5, color="#888", linestyle=":", lw=1.1)
     ax2.axvline(7.5, color="#888", linestyle=":", lw=1.1)
     ax2.set_xticks(xg)
     ax2.set_xticklabels([g[0] for g in groups], fontsize=6.6)
     ax2.set_ylabel("Strict-FP32 Accuracy (%, N=1,000)")
-    ax2.set_title("(b) Complete 12/12 Defended AutoAttack Verification (Zero Gradient Masking)")
+    ax2.set_title("(b) 12/12 Defended Reduced AutoAttack (No Masking Observed)")
     ax2.set_ylim(0, 102)
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
     ax2.legend(loc="upper right", fontsize=8.0)
@@ -400,7 +399,7 @@ def make_fig5(s4_sac):
         if m == "resnet50":
             ax.set_ylabel("Metric Value (0\u20131 Scale)")
         if m == "convnext_tiny":
-            ax.annotate("IoU std drops 66x\n(0.1134 $\\to$ 0.0017)",
+            ax.annotate("IoU SD drops 66\u00d7\n(0.1134 $\\to$ 0.0017)",
                         xy=(0.2, iou_m[-1]), xytext=(0.055, 0.48),
                         arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.3),
                         fontsize=8.0, fontweight="bold", color=C_ORANGE)
@@ -482,8 +481,8 @@ def make_graphical_abstract(s1_train, s4_sac, s5_base, s6_aa, s7_xai, s7_diag, s
     ax.add_patch(header)
     ax.text(7.8, 6.68, "Explainable & Adversarially Robust Deep Scene Recognition",
             ha="center", va="center", color="white", fontsize=15.5, fontweight="bold")
-    ax.text(7.8, 6.36, "6-Architecture Benchmark (Intel & SUN397-100)  |  VG-LayerCAM & 3 Diagnostics  |  SAC-PGD-AT vs. TRADES/MART & AutoAttack",
-            ha="center", va="center", color="#DCE8F8", fontsize=9.8)
+    ax.text(7.8, 6.36, "5-Architecture (6-Config) Benchmark  |  VG-LayerCAM & Diagnostics  |  SAC-PGD-AT vs. PGD-AT, TRADES/MART & Reduced AutoAttack",
+            ha="center", va="center", color="#DCE8F8", fontsize=9.3)
 
     def _card(x0, y0, w, h, title, color, lines):
         box = patches.FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.10",
@@ -502,15 +501,15 @@ def make_graphical_abstract(s1_train, s4_sac, s5_base, s6_aa, s7_xai, s7_diag, s
 
     # Pillar 1: Cross-Paradigm Benchmark
     p1_lines = [
-        ("3 Paradigms, 6 Models (3 Seeds, Strict FP32):", True),
+        ("3 Paradigms, 5 Archs / 6 Configs (3 Seeds, FP32):", True),
         ("• CNNs: ResNet-50, EfficientNet-B0", False),
         ("• Modern ConvNet: ConvNeXt-Tiny (7x7 DW)", False),
         ("• ViT & VLM: Swin-Tiny, CLIP ViT-B/16", False),
         ("Cross-Dataset Paradigm Crossover:", True),
-        (f"• Intel (6 cls): Swin {s1_train['aggregated']['swin_tiny']['test_accuracy']['mean']*100:.2f}% > ConvNeXt {s1_train['aggregated']['convnext_tiny']['test_accuracy']['mean']*100:.2f}%", False),
+        (f"• Intel (6 cls): Swin {s1_train['aggregated']['swin_tiny']['test_accuracy']['mean']*100:.2f}% vs ConvNeXt {s1_train['aggregated']['convnext_tiny']['test_accuracy']['mean']*100:.2f}%", False),
         (f"• SUN397 (100 cls): CLIP-LP {s8_sun['train']['clip_linear']['clean_acc']['mean']*100:.2f}% > ConvNeXt {s8_sun['train']['convnext_tiny']['clean_acc']['mean']*100:.2f}%", False),
-        ("• Undefended AutoAttack: 0.00% across all 6", False),
-        ("• S3: FGSM rebounds even at label_smooth = 0.0", False),
+        ("• Undefended Reduced AA: 0.00% across all 6", False),
+        ("• FGSM rebounds even at label_smooth = 0.0", False),
     ]
     _card(0.25, 1.18, 4.65, 4.75, "1. Cross-Paradigm Benchmark", C_BLUE, p1_lines)
 
@@ -522,37 +521,37 @@ def make_graphical_abstract(s1_train, s4_sac, s5_base, s6_aa, s7_xai, s7_diag, s
     cl_relu = s7_diag["diagnostics"]["clip_layernorm_gating_diagnostic"]["vg_layercam_relu_gate_delta_auc"]["mean"]
     cl_abs = s7_diag["diagnostics"]["clip_layernorm_gating_diagnostic"]["vg_layercam_abs_gate_delta_auc"]["mean"]
     p2_lines = [
-        ("Variance-Gated LayerCAM (N=1,000, 8 Methods):", True),
+        ("VG-LayerCAM (Intel N=1,000, SUN397 N=500):", True),
         (f"• Swin (Intel): #1 dAUC {vg_sw:+.4f} vs Grad-CAM {gc_sw:+.4f}", False),
-        (f"• ConvNeXt (Intel): #1 dAUC {vg_cn:+.4f} (+0.21 vs LCAM)", False),
         (f"• Swin (SUN397): #1 dAUC {vg_sun:+.4f} (p_Holm=0.0005)", False),
-        ("3 Mechanistic Reviewer Diagnostics:", True),
-        ("• Adebayo randomization sanity check: 3/3 PASS", False),
-        ("• Swin Stages 2, 3 & 4: VG-LayerCAM > Grad-CAM", False),
+        (f"• ConvNeXt (Intel): {vg_cn:+.4f} (tied w/ Grad-CAM)", False),
+        ("3 Mechanistic Diagnostics (Seed 0):", True),
+        ("• Adebayo randomization: low rho across 3 archs", False),
+        ("• Swin Stages 2–4 (28x28, 14x14, 7x7): VG > GC", False),
         (f"• CLIP LayerNorm: ReLU ({cl_relu:+.3f}) -> |A| ({cl_abs:+.3f})", False),
-        ("• Scope: HiResCAM leads mobile EfficientNet-B0", False),
+        ("• Scope: HiResCAM leads EffNet; GC leads CLIP", False),
     ]
     _card(5.48, 1.18, 4.65, 4.75, "2. VG-LayerCAM & Diagnostics", C_ORANGE, p2_lines)
 
-    # Pillar 3: SAC-PGD-AT Pareto Frontier & AutoAttack
+    # Pillar 3: SAC-PGD-AT Pareto Frontier & Reduced AutoAttack
     cn_aa_sac = s6_aa["aggregated"]["convnext_tiny"]["sac_b0p2"]["autoattack_ensemble_accuracy"]["mean"] * 100
-    cn_aa_tr = s6_aa["aggregated"]["convnext_tiny"]["trades"]["autoattack_ensemble_accuracy"]["mean"] * 100
-    cn_d_sac = s4_sac["aggregated"]["convnext_tiny"]["beta_0.1"]["vg_delta_auc"]["mean"]
+    cn_aa_pgd = s6_aa["aggregated"]["convnext_tiny"]["pgd_at"]["autoattack_ensemble_accuracy"]["mean"] * 100
+    cn_d_pgd = s4_sac["aggregated"]["convnext_tiny"]["beta_0.0"]["vg_delta_auc"]["mean"]
     cn_d_tr = s5_base["aggregated"]["convnext_tiny"]["trades"]["vg_delta_auc"]["mean"]
     sw_d_sac = s4_sac["aggregated"]["swin_tiny"]["beta_0.2"]["vg_delta_auc"]["mean"]
     sw_d_ma = s5_base["aggregated"]["swin_tiny"]["mart"]["vg_delta_auc"]["mean"]
     p3_lines = [
-        ("SAC-PGD-AT vs. PGD-AT / TRADES / MART:", True),
+        ("SAC-PGD-AT Attribution Stability (3 Seeds):", True),
         ("• Single-pass spatial energy penalty (0 extra fwd)", False),
-        ("• ConvNeXt IoU: 0.672 -> 0.759 (66x lower std)", False),
-        ("• ResNet-50: beats PGD-AT on PGD & all CAM metrics", False),
-        ("Pareto Frontier & S6 AutoAttack (12/12 Cells):", True),
-        (f"• ConvNeXt SAC: {cn_aa_sac:.1f}% AA (vs TRADES {cn_aa_tr:.1f}%)", False),
-        ("• Preserves 1.6x–3.4x higher post-defense XAI:", False),
-        (f"  ConvNeXt {cn_d_sac:+.3f} vs {cn_d_tr:+.3f}; Swin {sw_d_sac:+.3f} vs {sw_d_ma:+.3f}", False),
-        ("• Zero gradient masking (AA << Square, 24/24)", False),
+        ("• ConvNeXt IoU: 0.672 -> 0.759 (66x lower SD)", False),
+        ("• ResNet-50: improves PGD & all CAM metrics", False),
+        ("Post-Defense XAI & Reduced AA (12/12 Cells):", True),
+        (f"• ConvNeXt (n=1): SAC {cn_aa_sac:.1f}% vs PGD-AT {cn_aa_pgd:.1f}%", False),
+        ("• Default TRADES/MART drop dAUC 32%–69% vs PGD-AT:", False),
+        (f"  ConvNeXt {cn_d_pgd:+.3f}->{cn_d_tr:+.3f}; Swin {sw_d_sac:+.3f}->{sw_d_ma:+.3f}", False),
+        ("• No masking observed (Red. AA << Square)", False),
     ]
-    _card(10.70, 1.18, 4.65, 4.75, "3. SAC-PGD-AT & AutoAttack", C_GREEN, p3_lines)
+    _card(10.70, 1.18, 4.65, 4.75, "3. SAC-PGD-AT & Reduced AA", C_GREEN, p3_lines)
 
     # Arrows connecting pillars
     for ax_x in (5.00, 10.22):
@@ -564,11 +563,11 @@ def make_graphical_abstract(s1_train, s4_sac, s5_base, s6_aa, s7_xai, s7_diag, s
                                     facecolor="#EEF2F7", edgecolor="#CBD5E1", linewidth=1.3)
     ax.add_patch(footer)
     ax.text(7.8, 0.66,
-            "Key Takeaway: Evaluating clean accuracy alone obscures a sharp Accuracy–Faithfulness–Robustness trilemma.",
+            "Key Takeaway: Clean top-1 accuracy hides architecture-dependent XAI failure and post-defense faithfulness erosion.",
             ha="center", va="center", color="#0F172A", fontsize=9.4, fontweight="bold")
     ax.text(7.8, 0.36,
-            "ConvNeXt-Tiny + VG-LayerCAM + SAC-PGD-AT achieves the best Pareto balance (92.8% Clean, 67.0% AutoAttack, +0.215 post-defense dAUC).",
-            ha="center", va="center", color="#1E293B", fontsize=8.9)
+            "VG-LayerCAM improves Swin-Tiny attribution across both datasets; SAC-PGD-AT stabilizes spatial attributions without heavy logit-smoothing XAI loss.",
+            ha="center", va="center", color="#1E293B", fontsize=8.6)
 
     plt.savefig(FIG / "graphical_abstract.png")
     plt.close(fig)
@@ -595,30 +594,30 @@ def make_pipeline_overview():
             "• Stratified 85/15 Split, 3 Seeds",
             "  McNemar + Holm–Bonferroni",
         ]),
-        (3.75, "2. Six Vision Backbones", C_YELLOW, "#FFF9EB", [
+        (3.75, "2. Five Archs (Six Configs)", C_YELLOW, "#FFF9EB", [
             "• Classical & Mobile CNNs:",
             "  ResNet-50 (23.5M), EffNet-B0 (4.0M)",
             "• Modernized ConvNet:",
             "  ConvNeXt-Tiny (27.8M, 7×7 DW)",
             "• Hierarchical ViT:",
-            "  Swin-Tiny (27.5M, shifted window)",
+            "  Swin-Tiny (27.5M, hierarchical)",
             "• Contrastive VLM (ViT-B/16):",
             "  CLIP Zero-Shot & Linear Probe",
         ]),
         (7.32, "3. XAI & VG-LayerCAM", C_GREEN, "#ECFDF5", [
-            "• 8 Methods (N=1,000, Strict FP32):",
+            "• 8 Methods (N=1,000, Seed 0):",
             "  Grad-CAM, ++, LayerCAM, HiRes,",
             "  XGrad, Score-CAM, Random",
             "• Proposed: VG-LayerCAM",
             "  2nd-order grad-energy channel gate",
             "• 3 Mechanistic Diagnostics:",
-            "  Adebayo Sanity, Swin Stages 2–4,",
+            "  Adebayo Rand., Swin Stages 2–4,",
             "  CLIP LayerNorm ReLU vs |A| Gate",
         ]),
-        (10.89, "4. AutoAttack & SAC-PGD-AT", C_ORANGE, "#FFF3EC", [
-            "• Strict-FP32 Adaptive Attacks:",
+        (10.89, "4. Reduced AA & SAC-PGD-AT", C_ORANGE, "#FFF3EC", [
+            "• Strict-FP32 Attack Suite:",
             "  FGSM, FGSM_pred, PGD-10,",
-            "  AutoAttack (APGD-CE/DLR, Square)",
+            "  Reduced AA (25-st APGD, 120-q Sq)",
             "• Proposed: SAC-PGD-AT",
             "  L_CE + β ||Ē(x) − Ē(x_PGD)||²_F",
             "• Canonical Baselines (3 Seeds):",

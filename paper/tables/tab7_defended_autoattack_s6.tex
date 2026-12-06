@@ -1,11 +1,11 @@
 \begin{table*}[t!]
 \centering
-\caption{Complete strict-FP32 defended AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$) across all 12 backbone--defense configurations. All units satisfy $\text{AA-Ens} \ll \text{Square}$, confirming zero gradient masking.}
+\caption{Defended strict-FP32 reduced AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$: 25-step APGD-CE, 25-step APGD-DLR, and 120-query Square Attack) across all 12 backbone--defense configurations ($n \in \{1, 2, 3\}$ seeds as indicated). All units satisfy $\text{Red.\ AA} \ll \text{Square}$, showing no evidence of gradient masking under these checks.}
 \label{tab:defended_aa_s6}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
-\textbf{Backbone} & \textbf{Defense (Seeds)} & \textbf{Clean (\%)} & \textbf{PGD-10 (\%)} & \textbf{APGD-CE (\%)} & \textbf{APGD-DLR (\%)} & \textbf{Square (\%)} & \textbf{AA-Ens (\%)} & \textbf{Gap (PGD10$-$AA)} \\
+\textbf{Backbone} & \textbf{Defense (Seeds)} & \textbf{Clean (\%)} & \textbf{PGD-10 (\%)} & \textbf{APGD-CE (\%)} & \textbf{APGD-DLR (\%)} & \textbf{Square (\%)} & \textbf{Red.\ AA (\%)} & \textbf{Gap (PGD10$-$AA)} \\
 \midrule
 \multirow{4}{*}{ConvNeXt-Tiny} & PGD-AT ($\beta=0.0$) ($n=1$) & 92.50 & 68.60 & 67.30 & 68.90 & 88.40 & \textbf{67.10} & 1.50 \\
  & SAC-PGD-AT ($\beta=0.2$) ($n=1$) & 92.80 & 68.30 & 67.20 & 69.20 & 88.30 & \textbf{67.00} & 1.30 \\

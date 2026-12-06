@@ -5,7 +5,7 @@
 \signature{MD Matiur Rahman and Huanjie Tao (Corresponding Author)\\
 School of Artificial Intelligence and Computer Science, Nantong University\\
 School of Computer Science, Northwestern Polytechnical University\\
-E-mail: \texttt{matiurrahman1353@gmail.com}, \texttt{huanjie\_tao@126.com}\\
+E-mail: \texttt{matiurrahman1353@gmail.com}, \texttt{huanjie\_tao@nwpu.edu.cn}\\
 GitHub: \url{https://github.com/matiur-rahman1/explainable-scene-recognition}}
 
 \address{Huanjie Tao (Corresponding Author)\\
@@ -20,21 +20,17 @@ Xi'an 710072, Shaanxi, China}
 
 \opening{Dear Editor-in-Chief,}
 
-Please find enclosed our manuscript entitled \textbf{``Explainable Deep Learning for Scene Classification and Pattern Recognition: A Cross-Paradigm Benchmark and Attribution-Consistent Adversarial Defense''} by MD Matiur Rahman and Huanjie Tao, which we are submitting for consideration for publication as a Regular Paper in \emph{Neurocomputing} (Subscription Mode, \$0 APC).
+Please find enclosed our manuscript entitled \textbf{``Explainable Deep Learning for Scene Classification and Pattern Recognition: A Cross-Paradigm Benchmark and Attribution-Consistent Adversarial Defense''} by MD Matiur Rahman and Huanjie Tao, submitted for consideration as a Regular Paper in \emph{Neurocomputing} (Subscription Mode, \$0 APC).
 
-Deep scene recognition models spanning classical Convolutional Neural Networks (ResNet-50, EfficientNet-B0), modernized ConvNets (ConvNeXt-Tiny), hierarchical Vision Transformers (Swin-Tiny), and contrastive Vision-Language Models (CLIP ViT-B/16) are predominantly evaluated on clean top-1 accuracy, post-hoc visual explainability, or adversarial robustness in isolation. Moreover, standard class activation maps suffer from spatial pooling dilution on shifted-window token grids, while standard adversarial training allows internal spatial attributions to drift under perturbation.
-
-To address these gaps, our manuscript makes four contributions directly aligned with the scope of \emph{Neurocomputing}:
+Evaluating deep scene classifiers solely on clean top-1 accuracy obscures critical failures in spatial attribution faithfulness and adversarial robustness. Across convolutional networks (ResNet-50, EfficientNet-B0), a modernized ConvNet (ConvNeXt-Tiny), a hierarchical Vision Transformer (Swin-Tiny), and a contrastive Vision-Language Model (CLIP ViT-B/16, zero-shot and linear-probe), our manuscript makes four tightly verified contributions aligned with the scope of \emph{Neurocomputing}:
 \begin{enumerate}
-    \item \textbf{Six-Architecture Cross-Paradigm Benchmark:} We evaluate ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, Swin-Tiny, Zero-Shot CLIP ViT-B/16, and Linear-Probe CLIP ViT-B/16 across multiple random seeds on Intel Natural Scenes and a deterministic 100-class SUN397 protocol with paired McNemar statistical significance tests.
-    \item \textbf{Variance-Gated LayerCAM (VG-LayerCAM):} We formulate a novel closed-form gradient attribution method combining second-order gradient-energy channel gating with element-wise spatial gradient weighting, evaluated via Insertion AUC, Deletion AUC, and the unified Faithfulness Gap ($\Delta\text{AUC}$).
-    \item \textbf{Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT):} We propose a single-pass spatial energy consistency regularizer ($\beta \|\bar{E}(x) - \bar{E}(x_{\text{PGD}})\|_F^2$) that suppresses adversarial CAM attention drift while preserving clean and $\text{PGD-}L_\infty$ accuracy, supported by a systematic hyperparameter ablation study on $\beta$.
-    \item \textbf{Single-Step Loss-Surface Overshooting Diagnosis & Open-Source Reproducibility:} We diagnose why single-step FGSM and $\text{FGSM}_{\text{pred}}$ overshoot curved label-smoothed loss surfaces compared to strictly monotonic 10-step $\text{PGD-}L_\infty$, and release our complete PyTorch framework and interactive Gradio diagnostic tool.
+    \item \textbf{Strict-FP32 Cross-Paradigm Benchmark with Full Statistical Control:} Multi-seed evaluation ($s \in \{0,1,2\}$) on Intel Natural Scenes ($N=3{,}000$) and SUN397-100 ($N=5{,}000$) with all 15 pairwise McNemar tests (Holm--Bonferroni adjusted), full-test PGD-10, $N=1{,}000$ AutoAttack ($\text{APGD-CE}$, $\text{APGD-DLR}$, black-box Square Attack), and a label-smoothing ablation ($\alpha_{\text{ls}}=0.0$) resolving single-step FGSM non-monotonicity.
+    \item \textbf{Variance-Gated LayerCAM (VG-LayerCAM) and Three Mechanistic Diagnostics:} Evaluated against seven attribution baselines across $N=1{,}000$ Intel and $N=500$ SUN397-100 images via 10,000-sample paired bootstrap tests, VG-LayerCAM ranks first on Swin-Tiny on both datasets ($p_{\text{Holm}}<10^{-3}$) and ConvNeXt-Tiny on Intel, passes Adebayo parameter-randomization sanity checks, and exposes via a targeted $|A|$ gating test why signed LayerNorm tokens govern CLIP ViT-B/16 attribution.
+    \item \textbf{SAC-PGD-AT and the Post-Defense XAI Pareto Frontier:} Compared against standard PGD-AT, TRADES ($\beta=6.0$), and MART ($\beta=5.0$) under an equal 3-epoch budget and verified across a complete $12/12$ defended AutoAttack matrix with zero gradient masking, TRADES and MART degrade post-defense XAI faithfulness by $32\%$--$70\%$, whereas SAC-PGD-AT preserves $1.6\times$--$3.4\times$ higher faithfulness ($p_{\text{Holm}}<10^{-3}$) while reducing ConvNeXt-Tiny Top-20\% CAM IoU cross-seed variance by $66\times$ and achieving $67.00\%$ AutoAttack accuracy.
+    \item \textbf{Transparent Scope-Boundary Characterization and Reproducibility:} Three-seed SUN397-100 defense experiments document an honest bimodal phase transition under sparse 100-class supervision, and all source code, raw per-seed JSON logs, statistical CSV outputs, and figure scripts are released openly.
 \end{enumerate}
 
-We confirm that this manuscript is original, has not been published elsewhere, is not under consideration by any other journal, and has been approved by all authors.
-
-Thank you very much for your time and consideration.
+We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by all authors. We appreciate your time and consideration.
 
 \closing{Sincerely,}
 

@@ -1,0 +1,17 @@
+\begin{table*}[t!]
+\centering
+\caption{Mechanistic XAI diagnostics on $N=200$ stratified Intel test images in strict FP32: (a) Adebayo cascading parameter-randomization sanity check on VG-LayerCAM; (b) Swin-Tiny multi-stage attribution across Stages 2--4; (c) CLIP ViT-B/16 pre-projection LayerNorm activation gating ($\text{ReLU}(A)$ vs.\ $|A|$).}
+\label{tab:xai_diagnostics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc|lcc|lc}
+\toprule
+\multicolumn{4}{c|}{\textbf{(a) Adebayo Randomization (Spearman $\rho$)}} & \multicolumn{3}{c|}{\textbf{(b) Swin-Tiny Multi-Stage ($\Delta\text{AUC}\uparrow$)}} & \multicolumn{2}{c}{\textbf{(c) CLIP LayerNorm Gate ($\Delta\text{AUC}\uparrow$)}} \\
+\textbf{Backbone} & \textbf{Top-Stage Rand.} & \textbf{Full Rand.} & \textbf{Pass} & \textbf{Stage (Grid)} & \textbf{Grad-CAM} & \textbf{VG-LayerCAM} & \textbf{Attribution Variant} & \textbf{$\Delta\text{AUC}$} \\
+\midrule
+ResNet-50 & $+0.0504$ & $+0.0928$ & Yes & Stage 2 ($14{\times}14$) & $+0.0351$ & \textbf{$+0.1532$} & Grad-CAM (signed) & \textbf{$+0.1059$} \\
+ConvNeXt-Tiny & $+0.2021$ & $-0.1541$ & Yes & Stage 3 ($7{\times}7$) & $+0.0361$ & \textbf{$+0.2104$} & VG-LayerCAM ($\text{ReLU}(A)$) & $-0.0603$ \\
+Swin-Tiny & $+0.1868$ & $-0.1143$ & Yes & Stage 4 ($7{\times}7$) & $-0.1061$ & \textbf{$+0.2058$} & VG-LayerCAM ($|A|$ gate) & \textbf{$+0.1044$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

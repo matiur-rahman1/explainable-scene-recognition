@@ -39,7 +39,7 @@
 \ead{matiurrahman1353@gmail.com}
 
 \author[nwpu]{Huanjie Tao\corref{cor1}}
-\ead{huanjie_tao@126.com}
+\ead{huanjie_tao@nwpu.edu.cn}
 
 \cortext[cor1]{Corresponding author.}
 
@@ -47,178 +47,181 @@
 \address[nwpu]{School of Computer Science, Northwestern Polytechnical University, Xi'an 710072, China}
 
 \begin{abstract}
-Multi-class scene recognition underpins autonomous navigation, robotic perception, and environmental monitoring. Although Convolutional Neural Networks (CNNs), hierarchical Vision Transformers (ViTs), and contrastive Vision-Language Models (VLMs) achieve strong top-1 accuracy, deploying them in safety-critical domains is hindered by opaque spatial attribution and adversarial vulnerability. Moreover, standard class activation maps dilute localized token gradients on shifted-window ViTs, while standard adversarial training permits internal feature attributions to drift under attack. This paper presents a unified, multi-seed benchmark and methodological framework spanning six configurations across three paradigms---classical and mobile CNNs (ResNet-50, EfficientNet-B0), a modernized ConvNet (ConvNeXt-Tiny), a hierarchical ViT (Swin-Tiny), and CLIP ViT-B/16 (zero-shot and linear-probe)---evaluated on Intel Natural Scenes and a deterministic 100-class SUN397 protocol. First, we propose Variance-Gated LayerCAM (VG-LayerCAM), which couples second-order gradient-energy channel gating with element-wise positive spatial gradients, evaluated via Insertion AUC, Deletion AUC, and the unified Faithfulness Gap ($\Delta\text{AUC}$). Second, we propose Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT), which regularizes L2-normalized spatial activation energy maps between clean and adversarial views in a single forward pass. Our results expose an accuracy--faithfulness--robustness trilemma: Swin-Tiny ($94.40 \pm 0.21\%$), ResNet-50 ($94.18 \pm 0.19\%$), and ConvNeXt-Tiny ($93.82 \pm 0.25\%$) lead on Intel Scenes, whereas linear-probe CLIP ($86.02\%$) and ConvNeXt-Tiny ($79.92\%$) lead on 100-class SUN397. VG-LayerCAM achieves the highest faithfulness on Swin-Tiny ($0.8175 \pm 0.0125$ Insertion AUC, $\Delta\text{AUC} = +0.1898$ on Intel; $\Delta\text{AUC} = +0.2547$ on SUN397-100), while SAC-PGD-AT lifts PGD ($\epsilon=0.03$) accuracy to $62.33\%$ on ConvNeXt-Tiny and $37.50\%$ on Swin-Tiny while increasing clean-vs-adversarial CAM similarity up to $0.9872$ and $0.7945$.
+Visual scene recognition is central to autonomous navigation, aerial monitoring, and robotic perception. Although convolutional backbones, hierarchical Vision Transformers (ViTs), and Vision-Language Models (VLMs) reach high clean accuracy, safety-critical deployment exposes two structural failures: gradient-based visual explanations behave inconsistently across architectures, and adversarial perturbations simultaneously corrupt class predictions and spatial attributions. We present a strict-FP32, multi-seed cross-paradigm study spanning six architectures---ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, Swin-Tiny, and CLIP ViT-B/16 (zero-shot and linear-probe)---evaluated on Intel Natural Scenes ($3{,}000$ test images, $6$ classes) and a 100-class SUN397 protocol ($5{,}000$ test images). Alongside this benchmark, we introduce two lightweight methodological modules: (i) Variance-Gated LayerCAM (VG-LayerCAM), which modulates element-wise positive spatial gradients with second-order gradient-energy channel weights; and (ii) Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT), which aligns L2-normalized spatial activation energy maps between clean and adversarial passes without second-order Hessian overhead. Across $N=1{,}000$ Intel and $N=500$ SUN397 test images benchmarked against seven attribution baselines, VG-LayerCAM ranks first on Swin-Tiny ($\Delta\text{AUC}=+0.1984$ vs.\ $-0.0993$ for Grad-CAM on Intel; $+0.2610$ vs.\ $+0.1170$ on SUN397, $p_{\text{Holm}}<10^{-3}$) and ConvNeXt-Tiny ($+0.3158$ on Intel), passes Adebayo randomization sanity checks across all tested backbones, and reveals through a targeted gating diagnostic that signed LayerNorm coordinates explain negative-polarity truncation on CLIP ViT-B/16 (recovering $\Delta\text{AUC}$ from $-0.0603$ to $+0.1044$ via $|A|$ gating). Under strict-FP32 AutoAttack ($\text{APGD-CE}$, $\text{APGD-DLR}$, and black-box Square Attack at $\epsilon=0.03$), all six undefended models collapse to $0.00\%$ ensemble accuracy, while our label-smoothing ablation ($\alpha_{\text{ls}}=0.0$) confirms that single-step FGSM rebounds even without label smoothing. Compared against standard PGD-AT, TRADES ($\beta=6.0$), and MART ($\beta=5.0$) under an equal 3-epoch defense budget, TRADES and MART degrade post-defense XAI faithfulness by $32\%$--$70\%$, whereas SAC-PGD-AT preserves $1.6\times$--$3.4\times$ higher faithfulness ($p_{\text{Holm}}<10^{-3}$ across all three backbones) and near-clean accuracy while reaching $67.00\%$ AutoAttack accuracy and $0.7590 \pm 0.0017$ Top-20\% CAM IoU ($66\times$ lower variance than PGD-AT) on ConvNeXt-Tiny. Finally, 3-seed SUN397-100 experiments reveal an honest scope boundary in which fixed $\beta=0.1$ sits on a bimodal clean-versus-robust phase transition under sparse 100-way supervision.
 \end{abstract}
 
 \begin{keyword}
-Scene recognition \sep Explainable artificial intelligence (XAI) \sep Variance-Gated LayerCAM \sep Vision Transformer \sep CLIP \sep Adversarial robustness \sep Attribution-consistent adversarial training
+Scene recognition \sep Explainable artificial intelligence (XAI) \sep Variance-Gated LayerCAM \sep Adversarial robustness \sep AutoAttack \sep Attribution-consistent adversarial training
 \end{keyword}
 
 \end{frontmatter}
 
 \section{Introduction}
 \label{sec:intro}
-Visual scene recognition---categorizing a complex natural or indoor environment such as a \emph{glacier}, \emph{forest}, \emph{urban street}, or \emph{abbey}---is a fundamental problem in pattern recognition and computer vision \cite{oliva2001modeling,lazebnik2006beyond,xiao2010sun,zhou2017places}. In contrast to object-centric image classification \cite{deng2009imagenet}, where a single salient foreground object typically determines the class label, scene recognition requires integrating multi-scale background textures, structural layouts, and spatially distributed contextual cues \cite{quattoni2009recognizing,xiao2016sun,tao2023smoke}. Over the past decade, scene classification architectures have evolved across three distinct representational paradigms: (i) convolutional networks ranging from classical residual and compound-scaled backbones (ResNet-50 \cite{he2016deep}, EfficientNet-B0 \cite{tan2019efficientnet}) to modernized large-kernel ConvNets (ConvNeXt \cite{liu2022convnet}); (ii) self-attention Vision Transformers \cite{dosovitskiy2021an,touvron2021training} and hierarchical shifted-window transformers (Swin Transformer \cite{liu2021swin}, hierarchical attention networks \cite{tao2024hierarchical}); and (iii) web-scale contrastive Vision-Language Models (VLMs) such as CLIP \cite{radford2021learning,jia2021scaling,cherti2023reproducible}.
 
-Despite high clean classification accuracy, deploying deep scene classifiers in high-stakes cyber-physical systems---such as autonomous vehicles, aerial surveillance, and robotic navigation---faces three interconnected obstacles \cite{antamis2024interpretability,tang2024adversarial}:
+Visual scene recognition requires classifying an entire spatial environment---such as a \emph{glacier}, \emph{forest}, \emph{urban street}, or \emph{abbey}---by integrating distributed background textures, horizon geometry, and multi-object layout rather than isolating a single foreground entity \cite{oliva2001modeling,lazebnik2006beyond,xiao2010sun,zhou2017places}. Compared with object-centric ImageNet classification \cite{deng2009imagenet}, scene categorization depends heavily on contextual cues across multiple spatial scales \cite{quattoni2009recognizing,xiao2016sun,tao2023smoke,datla2024scene}. Modern vision backbones approach this task through three distinct architectural paradigms: (i) convolutional neural networks, from classical residual and mobile compound-scaled models (ResNet-50 \cite{he2016deep}, EfficientNet-B0 \cite{tan2019efficientnet}) to modernized large-kernel ConvNets (ConvNeXt-Tiny \cite{liu2022convnet}); (ii) hierarchical shifted-window Vision Transformers (Swin-Tiny \cite{liu2021swin}, hierarchical attention networks \cite{dosovitskiy2021an,tao2024hierarchical}); and (iii) contrastive Vision-Language Models (VLMs) trained on web-scale image--text corpora (CLIP ViT-B/16 \cite{radford2021learning,jia2021scaling,cherti2023reproducible}).
+
+In high-assurance domains such as autonomous driving, aerial inspection, and robotic navigation, selecting a scene backbone solely by clean top-1 accuracy hides three unresolved engineering failures \cite{antamis2024interpretability,tang2024adversarial}:
 \begin{enumerate}
-    \item \textbf{Fair Cross-Paradigm Benchmarking:} Existing comparisons between CNNs and Vision Transformers often pit legacy 2016-era CNNs (ResNet-50) against modern hierarchical ViTs (Swin-Tiny) without controlling for parameter count and modern architectural design (ConvNeXt-Tiny \cite{liu2022convnet}), or omit zero-shot and linear-probe vision-language baselines (CLIP ViT-B/16 \cite{radford2021learning}).
-    \item \textbf{Attribution Dilution and Channel Noise in CAMs:} Post-hoc gradient attribution methods such as Grad-CAM \cite{selvaraju2017grad}, Grad-CAM++ \cite{chattopadhay2018grad}, and LayerCAM \cite{jiang2021layercam} are widely used to audit model decisions \cite{antamis2024interpretability}. In our prior collaborative work on explainable phishing detection \cite{tulla2025phishing}, pairing predictive models with post-hoc feature attribution proved essential for operational trustworthiness. However, in multi-class natural scenes, standard Grad-CAM relies on uniform global average pooling of gradients, which severely dilutes localized token gradients in shifted-window Swin Transformers and ViT patch grids. Conversely, while LayerCAM \cite{jiang2021layercam} preserves element-wise spatial resolution via $\text{ReLU}(G_{k,i,j}^c) A_{k,i,j}$, it assigns equal unit weight to every feature channel, amplifying noisy background channels in cluttered scenes.
-    \item \textbf{Adversarial Fragility and Spatial Attention Drift:} Deep vision backbones are highly vulnerable to imperceptible $L_\infty$-bounded perturbations generated by FGSM \cite{goodfellow2015explaining} and iterative PGD \cite{madry2018towards,sun2023multiobjective,apedo2025crack}. Crucially, adversarial perturbations not only flip class predictions but also destabilize spatial explanations (\emph{adversarial attention drift} \cite{ghorbani2019interpretation}). Standard PGD adversarial training (PGD-AT) \cite{madry2018towards} constrains only output logits, leaving internal spatial activation maps free to drift away from semantically valid regions.
+    \item \textbf{Uncontrolled Architectural Comparisons and Weak Attack Protocols:} Prior studies often compare legacy CNNs against modern transformers without parameter-matched modern ConvNets (ConvNeXt-Tiny vs.\ Swin-Tiny, both $\approx 28$M parameters) or contrastive VLMs, and frequently assess robustness with single-step FGSM \cite{goodfellow2015explaining} or fixed-step PGD \cite{madry2018towards} without adaptive, parameter-free AutoAttack ensembles \cite{croce2020reliable,andriushchenko2020square} or gradient-masking diagnostics \cite{athalye2018obfuscated}.
+    \item \textbf{Architecture-Dependent Attribution Breakdown:} Class activation mapping methods such as Grad-CAM \cite{selvaraju2017grad}, Grad-CAM++ \cite{chattopadhay2018grad}, LayerCAM \cite{jiang2021layercam}, HiResCAM \cite{draelos2020hirescam}, XGrad-CAM \cite{fu2020axiom}, and Score-CAM \cite{wang2020score} are routinely transferred across backbones without verifying whether their weighting assumptions hold \cite{antamis2024interpretability,tulla2025phishing}. On shifted-window ViTs, global average pooling of gradients cancels opposite-sign token derivatives across windows, driving Grad-CAM below random saliency, whereas unweighted element-wise methods amplify noisy background channels. Conversely, on isotropic ViT encoders such as CLIP ViT-B/16, LayerNorm produces signed pre-projection tokens that interact poorly with half-wave $\text{ReLU}(A)$ rectification.
+    \item \textbf{Post-Defense Explainability Collapse and Attribution Drift:} Adversarial perturbations flip predictions while shifting internal feature attributions away from semantically relevant scene structures (\emph{adversarial attention drift} \cite{ghorbani2019interpretation}). Although canonical defenses such as PGD-AT \cite{madry2018towards}, TRADES \cite{zhang2019theoretically}, and MART \cite{wang2020improving} raise white-box accuracy, our experiments show that strong logit-smoothing objectives (TRADES and MART) severely erode post-defense XAI faithfulness ($\Delta\text{AUC}$ drops by $32\%$--$70\%$) and clean accuracy, whereas explicit second-order attribution regularizers \cite{chen2019robust,boopathy2020proper} incur steep Hessian computational cost.
 \end{enumerate}
 
-To address these challenges within a unified framework, this paper introduces two lightweight, mathematically principled methodological contributions alongside a rigorous six-architecture benchmark:
+To analyze and mitigate these three failures jointly, this paper makes four concrete contributions:
 \begin{itemize}
-    \item \textbf{Comprehensive Six-Architecture, Three-Paradigm Benchmark:} We systematically evaluate ResNet-50 \cite{he2016deep}, EfficientNet-B0 \cite{tan2019efficientnet}, ConvNeXt-Tiny \cite{liu2022convnet}, Swin-Tiny \cite{liu2021swin}, Zero-Shot CLIP ViT-B/16, and Linear-Probe CLIP ViT-B/16 \cite{radford2021learning} across multiple random seeds ($s \in \{0, 1, 2\}$) on Intel Natural Scenes and a deterministic 100-class SUN397 protocol \cite{xiao2010sun}, validated by paired McNemar statistical significance tests \cite{mcnemar1947note}.
-    \item \textbf{Variance-Gated LayerCAM (VG-LayerCAM):} We propose a closed-form gradient attribution formulation that couples second-order gradient-energy channel gating with element-wise positive spatial gradient weighting. We benchmark VG-LayerCAM against Grad-CAM, Grad-CAM++, and LayerCAM using progressive Insertion AUC ($\uparrow$), Deletion AUC ($\downarrow$), and the unified Faithfulness Gap ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) \cite{petsiuk2018rise,samek2016evaluating}.
-    \item \textbf{Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT):} We propose a single-pass spatial energy consistency regularizer ($\beta \|\bar{E}(x) - \bar{E}(x_{\text{PGD}})\|_F^2$) integrated into mixed PGD-AT. Without requiring expensive second-order Hessian backpropagations, SAC-PGD-AT suppresses adversarial attention drift---quantified via clean-vs-adversarial CAM cosine similarity $\text{Sim}(S^c(x), S^c(x_{\text{PGD}})) \uparrow$---while preserving clean and PGD accuracy across a full hyperparameter ablation study on $\beta \in \{0.0, 0.05, 0.1, 0.2\}$.
-    \item \textbf{Single-Step Loss-Surface Overshooting Diagnosis and Reproducible Release:} We diagnose why single-step true-label FGSM and predicted-label $\text{FGSM}_{\text{pred}}$ exhibit non-monotonic overshooting on curved label-smoothed loss surfaces \cite{kurakin2017adversarial} compared to strictly monotonic 10-step $\text{PGD-}L_\infty$, and release our open-source PyTorch codebase and interactive Gradio diagnostic tool.
+    \item \textbf{Strict-FP32 Cross-Paradigm Benchmark with Full Statistical Control:} We benchmark six architectures across three paradigms over three seeds ($s \in \{0, 1, 2\}$) on Intel Natural Scenes ($N=3{,}000$ full test) and SUN397-100 ($N=5{,}000$ full test), applying all 15 pairwise McNemar tests \cite{mcnemar1947note} with Holm--Bonferroni correction \cite{holm1979simple}, strict-FP32 full-test PGD-10 and $N=1{,}000$ AutoAttack suites \cite{croce2020reliable,andriushchenko2020square}, and a dedicated label-smoothing ablation ($\alpha_{\text{ls}} \in \{0.0, 0.05\}$) resolving the root cause of single-step FGSM non-monotonicity \cite{kurakin2017adversarial,muller2019label}.
+    \item \textbf{Variance-Gated LayerCAM (VG-LayerCAM) and Mechanistic Diagnostics:} We formulate VG-LayerCAM, a single-pass gradient attribution method that gates element-wise positive spatial gradients using normalized second-order gradient-energy channel weights. Benchmarked against seven baselines via 10,000-sample paired bootstrap tests \cite{efron1993bootstrap} on $N=1{,}000$ Intel and $N=500$ SUN397-100 images, VG-LayerCAM achieves the highest $\Delta\text{AUC}$ on Swin-Tiny and ConvNeXt-Tiny. Three mechanistic diagnostics---Adebayo parameter randomization \cite{adebayo2018sanity}, Swin multi-stage analysis, and a CLIP LayerNorm $\text{ReLU}(A)$ vs.\ $|A|$ gating test---plus a formal remark on the GAP--Linear equivalence of Grad-CAM, HiResCAM, and XGrad-CAM establish clear architectural scope boundaries.
+    \item \textbf{SAC-PGD-AT and the Post-Defense Accuracy--Faithfulness--Robustness Frontier:} We propose Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT), which penalizes Frobenius divergence between clean and adversarial L2-normalized spatial energy maps during a single forward pass. Across a 3-seed $\beta \in \{0.0, 0.05, 0.1, 0.2\}$ ablation and head-to-head comparisons against TRADES ($\beta=6.0$) and MART ($\beta=5.0$) verified by a complete $12/12$ defended AutoAttack matrix, SAC-PGD-AT anchors spatial attributions (lifting ConvNeXt-Tiny Top-20\% CAM IoU from $0.6717$ to $0.7590$ with $66\times$ lower seed variance) and preserves $1.6\times$--$3.4\times$ higher post-defense XAI faithfulness than TRADES and MART with zero gradient masking.
+    \item \textbf{Transparent High-Cardinality Scope Analysis and Open Artifacts:} Extending 3-seed defense evaluation to 100-class SUN397-100 ($42.5$ training images per class), we document an honest bimodal phase transition on ConvNeXt-Tiny where fixed $\beta=0.1$ does not surpass standard PGD-AT, clarifying when fixed spatial regularization requires adaptive scheduling. All scripts, raw per-seed JSON logs, statistical tables, and visualization code are publicly released.
 \end{itemize}
 
-The remainder of this article is organized as follows. Section~\ref{sec:related_work} reviews related literature. Section~\ref{sec:methodology} formalizes the six backbones, our proposed VG-LayerCAM, quantitative faithfulness metrics, and our proposed SAC-PGD-AT defense. Section~\ref{sec:setup} details the experimental protocols. Section~\ref{sec:results} presents the empirical results and ablation studies. Section~\ref{sec:discussion} analyzes the accuracy--faithfulness--robustness trilemma, and Section~\ref{sec:conclusion} concludes the paper.
+The remainder of the paper is structured as follows. Section~\ref{sec:related_work} reviews scene recognition backbones, visual attribution, and adversarial defenses. Section~\ref{sec:methodology} formalizes the six architectures, VG-LayerCAM, faithfulness and drift metrics, strict-FP32 attack suites, SAC-PGD-AT, and statistical tests. Section~\ref{sec:setup} describes datasets and training configurations. Section~\ref{sec:results} presents all empirical results, diagnostics, and ablations. Section~\ref{sec:discussion} examines architectural mechanisms, practical deployment rules, and limitations, and Section~\ref{sec:conclusion} concludes the study.
 
 \section{Related Work}
 \label{sec:related_work}
 
-\subsection{Natural Scene Recognition Benchmarks}
-Early scene recognition research evolved from holistic spatial envelope descriptors (GIST) \cite{oliva2001modeling} and spatial pyramid matching \cite{lazebnik2006beyond} to indoor layout modeling \cite{quattoni2009recognizing}. Xiao et al.\ \cite{xiao2010sun,xiao2016sun} established the Scene UNderstanding (SUN397) database spanning 397 fine-grained indoor, urban, and natural categories, while Zhou et al.\ \cite{zhou2017places} introduced Places365 to show that scene-level spatial representations differ fundamentally from object-centric ImageNet features \cite{deng2009imagenet,zhou2016learning}. Domain-specific environmental perception tasks, such as pixel-supervised forest smoke recognition \cite{tao2023smoke} and weakly supervised structural scene segmentation \cite{apedo2025crack}, further underscore the necessity of learning discriminative, spatially grounded representations in natural environments.
+\subsection{Scene Recognition Architectures Across Paradigms}
+Scene categorization progressed from global spatial envelope descriptors (GIST) \cite{oliva2001modeling} and spatial pyramid matching \cite{lazebnik2006beyond} to indoor layout models \cite{quattoni2009recognizing} and large-scale deep benchmarks such as SUN397 \cite{xiao2010sun,xiao2016sun} and Places365 \cite{zhou2017places}. Recent work in remote sensing and environmental monitoring likewise shows that discriminative, spatially grounded representations are decisive when visual categories share overlapping background textures \cite{tao2023smoke,datla2024scene,apedo2025crack}. Across supervised vision backbones, classical residual networks (ResNet-50 \cite{he2016deep}) and compound-scaled mobile CNNs (EfficientNet-B0 \cite{tan2019efficientnet}) were challenged by isotropic Vision Transformers (ViT \cite{dosovitskiy2021an}, DeiT \cite{touvron2021training}) and hierarchical shifted-window transformers (Swin Transformer \cite{liu2021swin}, hierarchical attention fusion \cite{tao2024hierarchical}). To separate architectural paradigm effects from training modernization, Liu et al.\ \cite{liu2022convnet} introduced ConvNeXt, pairing $7\times7$ depthwise convolutions with LayerNorm and GELU activations at parameter parity with Swin-Tiny. In parallel, contrastive Vision-Language Models such as CLIP \cite{radford2021learning}, ALIGN \cite{jia2021scaling}, and OpenCLIP \cite{cherti2023reproducible} align image and text embeddings at web scale, enabling strong prompt-based zero-shot recognition \cite{zhou2022learning} and sample-efficient linear probing. Few studies, however, compare all three paradigms jointly across clean accuracy, multi-method XAI faithfulness, and adaptive adversarial robustness.
 
-\subsection{CNNs, Modern ConvNets, ViTs, and Vision-Language Models}
-Classical convolutional networks rely on local receptive fields, translation equivariance, and residual or compound scaling, exemplified by ResNet-50 \cite{he2016deep} and EfficientNet-B0 \cite{tan2019efficientnet}. Inspired by Vision Transformers \cite{dosovitskiy2021an,touvron2021training}, Liu et al.\ \cite{liu2021swin} introduced the Swin Transformer, computing multi-head self-attention within local $7\times7$ windows and shifting window boundaries across layers. To establish a fair generational comparison with Swin-Tiny, Liu et al.\ \cite{liu2022convnet} modernized standard ResNet blocks using $7\times7$ depthwise convolutions, inverted bottlenecks, and GELU activations to create ConvNeXt-Tiny ($\sim$28M parameters, matching Swin-Tiny). Hierarchical attention fusion has also demonstrated strong feature discrimination in fine-grained recognition \cite{tao2024hierarchical}. In parallel, contrastive VLMs such as CLIP \cite{radford2021learning}, ALIGN \cite{jia2021scaling}, and OpenCLIP \cite{cherti2023reproducible} align visual and textual representations over hundreds of millions of web image--text pairs, enabling zero-shot classification via prompt templates \cite{zhou2022learning} and sample-efficient linear probing.
+\subsection{Visual Attribution Methods and Faithfulness Diagnostics}
+Post-hoc attribution explains individual predictions by mapping class scores back to input features or spatial regions \cite{ribeiro2016should,lundberg2017unified,sundararajan2017axiomatic,antamis2024interpretability}. In our earlier study on explainable phishing detection \cite{tulla2025phishing}, pairing predictive classifiers with quantitative attribution proved critical for technical auditing and accountability. In vision models, CAM \cite{zhou2016learning} and Grad-CAM \cite{selvaraju2017grad} weight feature channels by globally averaged gradients, while Grad-CAM++ \cite{chattopadhay2018grad} incorporates higher-order derivatives to capture multi-instance cues. To overcome spatial pooling dilution, LayerCAM \cite{jiang2021layercam} multiplies activations element-wise by positive gradients, HiResCAM \cite{draelos2020hirescam} retains signed element-wise gradient--activation products, XGrad-CAM \cite{fu2020axiom} normalizes channel weights by spatial activation sums to satisfy sensitivity and conservation axioms, and Score-CAM \cite{wang2020score} replaces gradients with forward-pass perturbation scores. For transformer architectures, attention rollout and relevance propagation have also been explored \cite{abnar2020quantifying,chefer2021transformer}. Because qualitative saliency overlays can mislead human observers \cite{adebayo2018sanity}, quantitative faithfulness is evaluated via progressive Insertion and Deletion curves \cite{samek2016evaluating,petsiuk2018rise} alongside cascading parameter-randomization sanity checks \cite{adebayo2018sanity}. Our study benchmarks eight attribution methods at scale ($N=1{,}000$) and diagnoses mathematically why architectural properties govern method rankings.
 
-\subsection{Gradient-Based Visual Attribution and Faithfulness}
-Post-hoc explainability methods seek to attribute model predictions to human-interpretable features or pixel regions \cite{ribeiro2016should,lundberg2017unified,sundararajan2017axiomatic,antamis2024interpretability}. In prior work by the authors \cite{tulla2025phishing}, post-hoc feature attribution was integrated with Decision Tree, XGBoost, and Logistic Regression classifiers on a 10,000-URL dataset to bridge predictive accuracy and accountability in phishing detection. In computer vision, CAM \cite{zhou2016learning} and Grad-CAM \cite{selvaraju2017grad} weight feature channels by global average pooling first-order gradients. Grad-CAM++ \cite{chattopadhay2018grad} incorporates second- and third-order gradient terms to better localize multiple or compact visual cues, while LayerCAM \cite{jiang2021layercam} multiplies activations element-wise by thresholded positive gradients, and Score-CAM \cite{wang2020score} uses gradient-free forward masking. For Transformers, attribution requires reshaping patch tokens into 2D grids or propagating relevance across attention heads \cite{abnar2020quantifying,chefer2021transformer}. Because visual inspection alone can be deceptive \cite{adebayo2018sanity}, Samek et al.\ \cite{samek2016evaluating} and Petsiuk et al.\ \cite{petsiuk2018rise} established progressive pixel Deletion and Insertion AUC metrics to evaluate explanation faithfulness quantitatively.
+\subsection{Adversarial Robustness, Adaptive Attacks, and Attribution Stability}
+Deep vision models remain brittle under $L_\infty$-bounded perturbations \cite{szegedy2014intriguing,goodfellow2015explaining} as well as patch-based and evolutionary attacks \cite{sun2023multiobjective,tang2024adversarial}. Kurakin et al.\ \cite{kurakin2017adversarial} noted that single-step FGSM can suffer from label leaking, while M{\"u}ller et al.\ \cite{muller2019label} analyzed how label smoothing reshapes penultimate representation geometry. Madry et al.\ \cite{madry2018towards} established iterative PGD and min-max PGD adversarial training (PGD-AT), followed by TRADES \cite{zhang2019theoretically}, which regularizes KL divergence between clean and adversarial logits to control the accuracy--robustness trade-off \cite{tsipras2019robustness}, and MART \cite{wang2020improving}, which emphasizes misclassified examples via boosted cross-entropy and confidence-weighted KL divergence. Crucially, Athalye et al.\ \cite{athalye2018obfuscated} demonstrated that fixed-step white-box attacks can be fooled by obfuscated gradients, leading Croce and Hein \cite{croce2020reliable} to introduce AutoAttack---combining step-size-adaptive APGD-CE, scale-invariant APGD-DLR, and query-based black-box Square Attack \cite{andriushchenko2020square}. Comparative studies have examined CNN vs.\ ViT robustness \cite{bhojanapalli2021understanding,bai2021transformers} and adversarial vulnerability of zero-shot CLIP models \cite{mao2023understanding,schlarmann2024robust}.
 
-\subsection{Adversarial Robustness and Attribution Stability}
-Deep neural networks are highly susceptible to gradient-based adversarial perturbations \cite{szegedy2014intriguing,goodfellow2015explaining} as well as evolutionary and patch-based attacks \cite{sun2023multiobjective,tang2024adversarial}. Kurakin et al.\ \cite{kurakin2017adversarial} identified the \emph{label leaking} phenomenon in single-step FGSM attacks, while Madry et al.\ \cite{madry2018towards} formulated multi-step PGD and min-max PGD adversarial training (PGD-AT). Subsequent studies analyzed the theoretical accuracy--robustness trade-off (TRADES) \cite{zhang2019theoretically,tsipras2019robustness}, compared the robustness of ViTs and CNNs \cite{bhojanapalli2021understanding,bai2021transformers}, and combined adversarial learning with transformers for robust segmentation \cite{apedo2025crack}. Crucially, Ghorbani et al.\ \cite{ghorbani2019interpretation} showed that adversarial perturbations severely distort saliency maps, motivating our proposed Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT).
+Beyond label accuracy, Ghorbani et al.\ \cite{ghorbani2019interpretation} showed that adversarial perturbations severely destabilize saliency maps. Subsequent attribution-robust training methods \cite{chen2019robust,boopathy2020proper} penalize input-gradient or saliency divergence directly, but differentiating through attribution gradients requires costly second-order backpropagation. Moreover, prior defense benchmarks rarely measure whether adversarial training destroys post-defense XAI faithfulness on clean inputs. Our SAC-PGD-AT formulation replaces second-order attribution derivatives with a single-pass L2-normalized spatial activation energy penalty, and our benchmark evaluates both attribution stability under attack and post-defense XAI faithfulness against TRADES and MART under AutoAttack.
 
 \section{Methodology}
 \label{sec:methodology}
 
-Fig.~\ref{fig:pipeline_overview} illustrates the overall architecture of our cross-paradigm explainable scene recognition benchmark, including our proposed VG-LayerCAM attribution module and SAC-PGD-AT defense.
+Fig.~\ref{fig:pipeline_overview} outlines the end-to-end experimental and methodological framework spanning six backbones, eight XAI methods (including VG-LayerCAM), three mechanistic diagnostics, strict-FP32 AutoAttack evaluation, and four adversarial defenses (including SAC-PGD-AT).
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/pipeline_overview.png}
-\caption{Overview of the unified explainable and adversarial scene recognition framework across CNNs (ResNet-50, EfficientNet-B0), Modern ConvNet (ConvNeXt-Tiny), Hierarchical ViT (Swin-Tiny), and Vision-Language (CLIP ViT-B/16) paradigms, integrating the proposed VG-LayerCAM and SAC-PGD-AT modules.}
+\includegraphics[width=0.98\textwidth]{figures/pipeline_overview.png}
+\caption{End-to-end cross-paradigm evaluation and defense pipeline covering Intel Natural Scenes and SUN397-100 across six architectures, eight strict-FP32 XAI attribution methods with three mechanistic diagnostics, adaptive AutoAttack verification, and SAC-PGD-AT vs.\ canonical PGD-AT, TRADES, and MART defenses.}
 \label{fig:pipeline_overview}
 \end{figure*}
 
-\subsection{Problem Formulation and Six Architectural Configurations}
-Let $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$ be a multi-class scene dataset where $x_i \in [0, 1]^{3 \times H \times W}$ ($H=W=224$) is an RGB scene image and $y_i \in \{1, \dots, K\}$ is its ground-truth category. Inputs are normalized channel-wise using ImageNet statistics $\mu = (0.485, 0.456, 0.406)$ and $\sigma = (0.229, 0.224, 0.225)$ via $\tilde{x} = (x - \mu) / \sigma$. A classifier $f_\theta: \mathbb{R}^{3 \times H \times W} \to \mathbb{R}^K$ outputs logits $z = f_\theta(\tilde{x})$ and class probabilities $p_c(\tilde{x}) = \text{softmax}(z)_c$. We evaluate six configurations across three paradigms:
+\subsection{Six-Architecture Problem Formulation}
+Let $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$ denote a $K$-class scene dataset with RGB images $x_i \in [0, 1]^{3 \times H \times W}$ ($H=W=224$) and labels $y_i \in \{1, \dots, K\}$. Inputs are normalized via ImageNet channel statistics $\mu=(0.485, 0.456, 0.406)$ and $\sigma=(0.229, 0.224, 0.225)$ as $\tilde{x}=(x-\mu)/\sigma$. A classifier $f_\theta: \mathbb{R}^{3\times H\times W}\to\mathbb{R}^K$ outputs logits $z=f_\theta(\tilde{x})$ and class probabilities $p_c(\tilde{x})=\text{softmax}(z)_c$. We evaluate six configurations spanning three paradigms:
 \begin{enumerate}
-    \item \textbf{ResNet-50 \cite{he2016deep} (Classical Residual CNN, 23.52M params):} Extracts hierarchical representations across four bottleneck stages, yielding a $7\times7\times2048$ activation tensor at \texttt{layer4[-1]}.
-    \item \textbf{EfficientNet-B0 \cite{tan2019efficientnet} (Lightweight Mobile CNN, 4.02M params):} Employs inverted residual MBConv blocks and squeeze-and-excitation attention, outputting a $7\times7\times1280$ tensor at \texttt{conv\_head}.
-    \item \textbf{ConvNeXt-Tiny \cite{liu2022convnet} (Modernized ConvNet, 27.82M params):} Modernizes pure convolutional design with $7\times7$ depthwise convolutions, inverted bottleneck blocks, LayerNorm, and GELU activations, producing a $7\times7\times768$ feature map at \texttt{stages[-1].blocks[-1]} that directly matches the stage topology and parameter scale of Swin-Tiny.
-    \item \textbf{Swin-Tiny \cite{liu2021swin} (Hierarchical Shifted-Window ViT, 27.52M params):} Computes Window and Shifted-Window Multi-Head Self-Attention within $7\times7$ local windows across four hierarchical stages, producing a $7\times7$ token grid ($C=768$) at \texttt{layers[-1].blocks[-1].norm1}.
-    \item \textbf{CLIP ViT-B/16 (Zero-Shot) \cite{radford2021learning} (Contrastive VLM, 86.19M visual params, 0 trainable):} Uses a 12-layer ViT-B/16 image encoder $g_I(\cdot)$ ($14\times14 = 196$ patch tokens plus one \texttt{[CLS]} token, $C=768$) and text encoder $g_T(\cdot)$. For each scene class $c$, we ensemble $M=5$ natural language prompt templates $\{t_{c,m}\}_{m=1}^M$ to form the L2-normalized text prototype:
+    \item \textbf{ResNet-50 \cite{he2016deep} ($23.52$M params):} Classical residual CNN; CAM target layer \texttt{layer4[-1]} ($7\times7\times2048$), followed by global average pooling (GAP) and a linear head.
+    \item \textbf{EfficientNet-B0 \cite{tan2019efficientnet} ($4.02$M params):} Mobile inverted-residual CNN with squeeze-and-excitation blocks; target layer \texttt{conv\_head} ($7\times7\times1280$, followed by BatchNorm+SiLU before GAP and linear head).
+    \item \textbf{ConvNeXt-Tiny \cite{liu2022convnet} ($27.82$M params):} Modernized ConvNet using $7\times7$ depthwise convolutions, LayerNorm, and GELU; target layer \texttt{stages[-1].blocks[-1]} ($7\times7\times768$).
+    \item \textbf{Swin-Tiny \cite{liu2021swin} ($27.52$M params):} Hierarchical shifted-window Vision Transformer; target layer \texttt{layers[-1].blocks[-1].norm1} reshaped to a $7\times7\times768$ spatial grid.
+    \item \textbf{CLIP ViT-B/16 Zero-Shot \cite{radford2021learning} ($86.19$M visual params, $0$ trainable):} Re-normalizes RGB inputs to CLIP statistics and matches L2-normalized image embeddings $\hat{v}=g_I(\tilde{x}_{\text{clip}})/\|g_I(\tilde{x}_{\text{clip}})\|_2$ against a 5-template text-prompt ensemble:
     \begin{equation}
-        \bar{w}_c = \frac{\sum_{m=1}^{M} \hat{g}_T(t_{c,m})}{\left\| \sum_{m=1}^{M} \hat{g}_T(t_{c,m}) \right\|_2}, \quad z_c^{\text{ZS}}(\tilde{x}) = \tau \cdot (\hat{v}^\top \bar{w}_c),
+        \bar{w}_c = \frac{\sum_{m=1}^{5} \hat{g}_T(t_{c,m})}{\left\|\sum_{m=1}^{5} \hat{g}_T(t_{c,m})\right\|_2}, \qquad z_c^{\text{ZS}}(\tilde{x}) = \tau \, (\hat{v}^\top \bar{w}_c),
     \end{equation}
-    where $\hat{v} = g_I(\tilde{x}_{\text{clip}}) / \|g_I(\tilde{x}_{\text{clip}})\|_2$ and $\tau = \exp(\text{logit\_scale})$.
-    \item \textbf{CLIP ViT-B/16 (Linear Probe):} Freezes $g_I(\cdot)$ and trains a linear classification layer $W \in \mathbb{R}^{K \times D}, b \in \mathbb{R}^K$ on top of $\hat{v}$, initialized from the zero-shot text prototypes $W_0 = \tau [\bar{w}_1, \dots, \bar{w}_K]^\top$.
+    where $\tau=\exp(\text{logit\_scale})$ and the five canonical templates are \emph{``a photo of a \{\}.''}, \emph{``a photo of the \{\} scene.''}, \emph{``an image of a \{\}.''}, \emph{``a natural scene showing \{\}.''}, and \emph{``a photograph of a \{\} environment.''}. Patch tokens are extracted from \texttt{visual.transformer.resblocks[-1].ln\_1} (discarding \texttt{[CLS]}) and reshaped to $14\times14\times768$.
+    \item \textbf{CLIP ViT-B/16 Linear Probe ($86.20$M total; $4.6$K--$76.9$K trainable):} Freezes $g_I(\cdot)$ and trains a linear head $(W, b)$ initialized from $\tau[\bar{w}_1, \dots, \bar{w}_K]^\top$.
 \end{enumerate}
 
-Supervised training minimizes label-smoothed cross-entropy ($\varepsilon_{\text{ls}} = 0.05$):
+Supervised models minimize label-smoothed cross-entropy ($\alpha_{\text{ls}} = 0.05$, ablated against $\alpha_{\text{ls}}=0.0$ in Session~S3):
 \begin{equation}
-    \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) = -\sum_{c=1}^{K} \left[ (1 - \varepsilon_{\text{ls}})\mathbb{I}(c = y) + \frac{\varepsilon_{\text{ls}}}{K} \right] \log p_c(\tilde{x}).
+    \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) = -\sum_{c=1}^{K}\left[(1-\alpha_{\text{ls}})\mathbb{I}(c=y) + \frac{\alpha_{\text{ls}}}{K}\right]\log p_c(\tilde{x}).
     \label{eq:ls_ce}
 \end{equation}
 
-\subsection{Baseline CAMs and Proposed Variance-Gated LayerCAM (VG-LayerCAM)}
-Let $A \in \mathbb{R}^{C \times u \times v}$ be the 2D spatial activation tensor at the target layer ($u=v=7$ for ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, and reshaped Swin-Tiny; $u=v=14$ for reshaped CLIP ViT-B/16 patch tokens after removing \texttt{[CLS]}). Let $G_{k,i,j}^c = \frac{\partial z_c}{\partial A_{k,i,j}}$ denote the partial derivative of target logit $z_c$ with respect to $A_{k,i,j}$.
+\subsection{Eight Attribution Methods and Proposed VG-LayerCAM}
+Let $A \in \mathbb{R}^{C \times u \times v}$ denote the reshaped target-layer activation tensor ($u=v=7$ for CNNs, ConvNeXt-Tiny, and Swin-Tiny; $u=v=14$ for CLIP ViT-B/16) and $G_{k,i,j}^c = \partial z_c / \partial A_{k,i,j}$ the spatial gradient for class $c$. Alongside a uniform random saliency baseline, we implement six canonical attribution baselines in strict FP32:
+\begin{itemize}
+    \item \textbf{Grad-CAM \cite{selvaraju2017grad}:} $L^c = \text{ReLU}\!\left(\sum_k \alpha_k^c A_k\right)$ with $\alpha_k^c = \frac{1}{uv}\sum_{i,j} G_{k,i,j}^c$.
+    \item \textbf{Grad-CAM++ \cite{chattopadhay2018grad}:} weights $\text{ReLU}(G_{k,i,j}^c)$ by $\frac{(G_{k,i,j}^c)^2}{2(G_{k,i,j}^c)^2 + \sum_{a,b} A_{k,a,b}(G_{k,a,b}^c)^3 + \varepsilon}$.
+    \item \textbf{LayerCAM \cite{jiang2021layercam}:} $L^c(i,j) = \text{ReLU}\!\left(\sum_k \text{ReLU}(G_{k,i,j}^c)\, A_{k,i,j}\right)$.
+    \item \textbf{HiResCAM \cite{draelos2020hirescam}:} $L^c(i,j) = \text{ReLU}\!\left(\sum_k G_{k,i,j}^c \, A_{k,i,j}\right)$.
+    \item \textbf{XGrad-CAM \cite{fu2020axiom}:} $L^c = \text{ReLU}\!\left(\sum_k \alpha_k^{c,\text{X}} A_k\right)$ with $\alpha_k^{c,\text{X}} = \frac{\sum_{i,j} G_{k,i,j}^c A_{k,i,j}}{\sum_{i,j} A_{k,i,j} + \varepsilon}$.
+    \item \textbf{Score-CAM \cite{wang2020score}:} forward-masks the input using the top-16 activation-energy channels and aggregates upsampled maps by softmax target-class confidence.
+\end{itemize}
 
-Standard \textbf{Grad-CAM} \cite{selvaraju2017grad} computes uniform spatial average pooling of gradients $\alpha_k^c = \frac{1}{u v} \sum_{i,j} G_{k,i,j}^c$, whereas \textbf{Grad-CAM++} \cite{chattopadhay2018grad} weights positive gradients by second- and third-order pixel coefficients $\beta_{k,i,j}^c$:
-\begin{equation}
-    \alpha_k^{c,\text{++}} = \sum_{i=1}^{u} \sum_{j=1}^{v} \frac{(G_{k,i,j}^c)^2}{2(G_{k,i,j}^c)^2 + \sum_{a,b} A_{k,a,b} (G_{k,a,b}^c)^3} \text{ReLU}(G_{k,i,j}^c).
-\end{equation}
-Meanwhile, \textbf{LayerCAM} \cite{jiang2021layercam} preserves fine-grained element-wise spatial localization via $L_{\text{LayerCAM}}^c(i,j) = \text{ReLU}\!\left(\sum_{k=1}^C \text{ReLU}(G_{k,i,j}^c) A_{k,i,j}\right)$, but assigns equal unit weight to all $C$ channels, allowing uninformative background channels to inject clutter into complex scene heatmaps.
+\paragraph{Remark (GAP--Linear Analytical Identity)}
+When a target layer feeds directly into global average pooling followed by a linear classifier $z_c = \sum_k W_{c,k}\left(\frac{1}{uv}\sum_{i,j} A_{k,i,j}\right) + b_c$ without intervening spatial nonlinearities (as in \texttt{ResNet-50} \texttt{layer4[-1]} and \texttt{ConvNeXt-Tiny} \texttt{stages[-1].blocks[-1]} up to scalar LayerNorm scaling), the partial derivative $G_{k,i,j}^c = W_{c,k}/(uv)$ is spatially constant across $(i,j)$. Substituting constant $G_{k,i,j}^c \equiv g_k^c$ immediately yields $\alpha_k^c = \alpha_k^{c,\text{X}} = g_k^c$, so Grad-CAM, HiResCAM, and XGrad-CAM become mathematically identical. Whenever spatial nonlinearities or token-mixing operations sit downstream of the target layer---such as BatchNorm+SiLU in EfficientNet-B0 \texttt{conv\_head}, shifted-window self-attention in Swin-Tiny \texttt{norm1}, or global attention in CLIP ViT-B/16 \texttt{ln\_1}---$G_{k,i,j}^c$ varies spatially and the three methods diverge sharply, as our Section~\ref{sec:results} benchmark confirms.
 
 \subsubsection{Proposed Variance-Gated LayerCAM (VG-LayerCAM)}
-To simultaneously preserve element-wise token/spatial resolution and suppress noisy background channels without extra forward passes, we formulate \textbf{VG-LayerCAM}. We define each channel's second-order gradient-energy gating weight $w_k^c$ by measuring the normalized alignment between squared gradient energy $(G_{k,i,j}^c)^2$ and positive feature activation $\text{ReLU}(A_{k,i,j})$:
+In shifted-window transformers and high-channel ConvNets, vanilla Grad-CAM cancels localized opposite-sign gradients through spatial averaging, whereas LayerCAM preserves element-wise positive gradients but weights all $C$ channels equally, allowing weakly activated background channels to add clutter. \textbf{VG-LayerCAM} resolves both issues in a single backward pass by weighting each channel according to its normalized second-order gradient-energy alignment with positive activations:
 \begin{equation}
-    w_k^c = \frac{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 \cdot \text{ReLU}(A_{k,i,j})}{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 + \varepsilon}, \quad \hat{w}_k^c = \frac{w_k^c}{\frac{1}{C}\sum_{m=1}^{C} w_m^c + \varepsilon},
+    w_k^c = \frac{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 \phi(A_{k,i,j})}{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 + \varepsilon}, \qquad
+    \hat{w}_k^c = \frac{w_k^c}{\frac{1}{C}\sum_{m=1}^{C} w_m^c + \varepsilon},
     \label{eq:vg_weights}
 \end{equation}
-where $\varepsilon = 10^{-7}$ ensures numerical stability. The Variance-Gated LayerCAM attribution map is then obtained by modulating the element-wise positive gradient product with $\hat{w}_k^c$:
+where $\varepsilon = 10^{-7}$ and the standard gating function is $\phi(A) = \text{ReLU}(A)$. The spatial attribution map is then
 \begin{equation}
-    L_{\text{VG-LayerCAM}}^c(i,j) = \text{ReLU}\!\left( \sum_{k=1}^{C} \hat{w}_k^c \, \text{ReLU}\!\left(G_{k,i,j}^c\right) A_{k,i,j} \right).
+    L_{\text{VG-LayerCAM}}^c(i,j) = \text{ReLU}\!\left(\sum_{k=1}^{C} \hat{w}_k^c \, \text{ReLU}\!\left(G_{k,i,j}^c\right) A_{k,i,j}\right).
     \label{eq:vg_layercam}
 \end{equation}
-Each attribution map $L^c \in \mathbb{R}^{u \times v}$ is bilinearly interpolated to $(H, W)$ and min-max normalized to $S^c \in [0, 1]^{H \times W}$.
+To test our mechanistic hypothesis on CLIP ViT-B/16's signed LayerNorm tokens, Section~\ref{sec:results} also evaluates the signed-magnitude variant $\phi(A) = |A|$ (replacing $\text{ReLU}(A)$ and $A_{k,i,j}$ with $|A_{k,i,j}|$ inside Eqs.~\ref{eq:vg_weights}--\ref{eq:vg_layercam}). Every raw map $L^c$ is bilinearly upsampled to $(H, W)$ and min--max normalized to $S^c \in [0, 1]^{H\times W}$.
 
-\subsection{Quantitative Faithfulness Metrics and Adversarial CAM Similarity}
-Using a $21\times 21$ average-pooled blurred baseline $\tilde{x}_{\text{blur}}$ across $S$ uniform pixel-perturbation fractions $\gamma_s = s/S \in [0, 1]$ sorted by $S^c$ \cite{petsiuk2018rise,samek2016evaluating}, we define the progressive insertion image $\tilde{x}_{\text{ins}}(\gamma_s) = M(\gamma_s)\odot\tilde{x} + (1-M(\gamma_s))\odot\tilde{x}_{\text{blur}}$ and deletion image $\tilde{x}_{\text{del}}(\gamma_s) = (1-M(\gamma_s))\odot\tilde{x} + M(\gamma_s)\odot\tilde{x}_{\text{blur}}$. We report three faithfulness metrics:
-\begin{enumerate}
-    \item \textbf{Insertion AUC ($\text{AUC}_{\text{ins}} \uparrow$):} Trapezoidal area under $p_c(\tilde{x}_{\text{ins}}(\gamma_s))$.
-    \item \textbf{Deletion AUC ($\text{AUC}_{\text{del}} \downarrow$):} Trapezoidal area under $p_c(\tilde{x}_{\text{del}}(\gamma_s))$.
-    \item \textbf{Unified Faithfulness Gap ($\Delta\text{AUC} \uparrow$):}
-    \begin{equation}
-        \Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}},
-    \end{equation}
-    which captures the net discriminative power of an attribution map in a single bounded scalar.
-\end{enumerate}
-
-Furthermore, to quantify \emph{adversarial attention drift}, let $S^c(\tilde{x})$ and $S^c(\tilde{x}_{\text{PGD}})$ denote the vectorized attribution maps of a clean test image and its PGD-perturbed counterpart. We define \textbf{Adversarial CAM Cosine Similarity} ($\uparrow$ higher indicates stronger spatial attribution stability):
+\subsection{Faithfulness, Sanity Checks, and Attribution-Drift Metrics}
+Following Petsiuk et al.\ \cite{petsiuk2018rise} and Samek et al.\ \cite{samek2016evaluating}, we construct a $21\times21$ average-pooled blurred baseline $\tilde{x}_{\text{blur}}$ and evaluate $S=20$ uniform pixel-reveal/removal fractions $\gamma_s = s/S \in [0,1]$ ranked by $S^c$ in strict FP32. Defining $\tilde{x}_{\text{ins}}(\gamma_s) = M(\gamma_s)\odot\tilde{x} + (1-M(\gamma_s))\odot\tilde{x}_{\text{blur}}$ and $\tilde{x}_{\text{del}}(\gamma_s) = (1-M(\gamma_s))\odot\tilde{x} + M(\gamma_s)\odot\tilde{x}_{\text{blur}}$, we compute trapezoidal Insertion AUC ($\text{AUC}_{\text{ins}}\uparrow$), Deletion AUC ($\text{AUC}_{\text{del}}\downarrow$), and the unified Faithfulness Gap:
 \begin{equation}
-    \text{Sim}\!\left(S^c(\tilde{x}), S^c(\tilde{x}_{\text{PGD}})\right) = \frac{\langle S^c(\tilde{x}), S^c(\tilde{x}_{\text{PGD}}) \rangle}{\|S^c(\tilde{x})\|_2 \, \|S^c(\tilde{x}_{\text{PGD}})\|_2 + \varepsilon}.
-    \label{eq:cam_sim}
+    \Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \quad (\uparrow).
 \end{equation}
+To verify model sensitivity \cite{adebayo2018sanity}, we measure Spearman rank correlation between trained VG-LayerCAM maps and maps obtained after randomizing (i) the top stage + classification head and (ii) all model parameters. To quantify \emph{adversarial attention drift} between clean attribution $S^c(\tilde{x})$ and PGD-10 perturbed attribution $S^c(\tilde{x}_{\text{PGD}})$ at $\epsilon=0.03$, we record four complementary metrics: \textbf{Cosine Similarity} ($\uparrow$), \textbf{Spearman Rank Correlation $\rho$} ($\uparrow$), \textbf{Top-20\% Spatial IoU} ($\uparrow$) between the highest-salience 20\% pixel sets, and mean \textbf{$L_1$ Drift} ($\downarrow$).
 
-\subsection{Adversarial Attacks and Proposed SAC-PGD-AT Defense}
-For an $L_\infty$ perturbation budget $\epsilon \in \{0.01, 0.03, 0.05\}$ in $[0,1]$ pixel space, the normalized budget and domain bounds are $\tilde{\epsilon} = \epsilon/\sigma$, $\tilde{l} = (0-\mu)/\sigma$, and $\tilde{u} = (1-\mu)/\sigma$. Single-step \textbf{FGSM} \cite{goodfellow2015explaining} computes $\tilde{x}_{\text{FGSM}} = \Pi_{[\tilde{l},\tilde{u}]}(\tilde{x} + \tilde{\epsilon} \cdot \text{sign}(\nabla_{\tilde{x}} \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y)))$, while predicted-label $\text{FGSM}_{\text{pred}}$ \cite{kurakin2017adversarial} replaces $y$ with $\hat{y} = \arg\max_c f_\theta(\tilde{x})_c$. Iterative 10-step $\text{PGD-}L_\infty$ \cite{madry2018towards} starts from $\tilde{x}^{(0)} = \Pi_{[\tilde{l},\tilde{u}]}(\tilde{x} + \delta_0)$ with $\delta_0 \sim \mathcal{U}(-\tilde{\epsilon}, \tilde{\epsilon})$ and updates for $T=10$ steps with step size $\tilde{\alpha} = 2.5\tilde{\epsilon}/T$:
-\begin{equation}
-    \tilde{x}^{(t+1)} = \Pi_{[\tilde{l}, \tilde{u}]}\!\left( \Pi_{\mathcal{B}_\infty(\tilde{x}, \tilde{\epsilon})}\!\left( \tilde{x}^{(t)} + \tilde{\alpha} \cdot \text{sign}\!\left( \nabla_{\tilde{x}^{(t)}} \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}^{(t)}), y) \right) \right) \right).
-\end{equation}
+\subsection{Strict-FP32 Attack Suite and Proposed SAC-PGD-AT Defense}
+All attacks and evaluations execute with automatic mixed precision disabled (\texttt{autocast(enabled=False)}) in strict FP32 to prevent half-precision gradient underflow. Given pixel-space $L_\infty$ radius $\epsilon$, normalized radius $\tilde{\epsilon}=\epsilon/\sigma$, and domain box $[\tilde{l}, \tilde{u}]$, we evaluate:
+\begin{itemize}
+    \item \textbf{Single-step FGSM and $\text{FGSM}_{\text{pred}}$ \cite{goodfellow2015explaining,kurakin2017adversarial}:} one sign-gradient step using ground-truth $y$ or predicted label $\hat{y}=\arg\max_c f_\theta(\tilde{x})_c$ across $\epsilon \in \{0.01, 0.03, 0.05\}$.
+    \item \textbf{10-step $\text{PGD-}L_\infty$ \cite{madry2018towards}:} random uniform start inside $[-\tilde{\epsilon}, \tilde{\epsilon}]$ with step size $\tilde{\alpha} = 2.5\tilde{\epsilon}/10$.
+    \item \textbf{AutoAttack Suite ($\epsilon=0.03$) \cite{croce2020reliable,andriushchenko2020square}:} worst-case intersection of (a) 25-step momentum Auto-PGD on Cross-Entropy (\textbf{APGD-CE}), (b) 25-step scale-invariant Auto-PGD on Difference-of-Logits-Ratio (\textbf{APGD-DLR}), and (c) 120-query gradient-free black-box \textbf{Square Attack}. We additionally log unbounded PGD ($\epsilon=0.50$) accuracy and input-gradient $L_2$ norms as explicit gradient-masking sanity checks \cite{athalye2018obfuscated}.
+\end{itemize}
 
 \subsubsection{Proposed Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT)}
-Standard mixed PGD-AT \cite{madry2018towards,zhang2019theoretically} minimizes $\lambda \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + (1-\lambda)\mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}_{\text{PGD}}), y)$ ($\lambda=0.5$), which penalizes logit divergence but imposes no spatial constraint on internal feature maps $A(\tilde{x}) \in \mathbb{R}^{C \times u \times v}$. Directly differentiating through post-hoc Grad-CAM maps during training requires expensive second-order Hessian-vector products. Instead, we define the differentiable, L2-normalized \textbf{spatial activation energy map} $\bar{E}(\tilde{x}) \in \mathbb{R}^{u \times v}$ at the target layer:
+Standard mixed PGD-AT \cite{madry2018towards} aligns only output predictions, leaving internal spatial activation maps free to shift under perturbation. Rather than backpropagating through Grad-CAM derivatives (which requires costly second-order Hessians \cite{chen2019robust,boopathy2020proper}), we compute a differentiable, L2-normalized \textbf{spatial activation energy map} $\bar{E}(\tilde{x}) \in \mathbb{R}^{u \times v}$ at the CAM target layer during the existing forward pass:
 \begin{equation}
-    E(\tilde{x})_{i,j} = \sqrt{\sum_{k=1}^{C} \left(A(\tilde{x})_{k,i,j}\right)^2 + \varepsilon}, \quad
-    \bar{E}(\tilde{x})_{i,j} = \frac{E(\tilde{x})_{i,j}}{\left\| E(\tilde{x}) \right\|_F}.
+    E(\tilde{x})_{i,j} = \sqrt{\sum_{k=1}^{C} \left(A(\tilde{x})_{k,i,j}\right)^2 + \varepsilon}, \qquad
+    \bar{E}(\tilde{x})_{i,j} = \frac{E(\tilde{x})_{i,j}}{\left\|E(\tilde{x})\right\|_F}.
     \label{eq:spatial_energy}
 \end{equation}
-Our proposed \textbf{SAC-PGD-AT} objective augments mixed adversarial training with a Frobenius spatial attribution consistency penalty weighted by $\beta \ge 0$:
+\textbf{SAC-PGD-AT} augments mixed clean/adversarial cross-entropy ($\lambda=0.5$) with a Frobenius consistency penalty weighted by $\beta \ge 0$:
 \begin{equation}
-    \mathcal{L}_{\text{SAC-AT}} = \lambda \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + (1 - \lambda) \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}_{\text{PGD}}), y) + \beta \left\| \bar{E}(\tilde{x}) - \bar{E}(\tilde{x}_{\text{PGD}}) \right\|_F^2.
+    \mathcal{L}_{\text{SAC-AT}} = \lambda \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + (1-\lambda)\mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}_{\text{PGD}}), y) + \beta \left\|\bar{E}(\tilde{x}) - \bar{E}(\tilde{x}_{\text{PGD}})\right\|_F^2.
     \label{eq:sac_at}
 \end{equation}
-Because $\bar{E}(\tilde{x})$ and $\bar{E}(\tilde{x}_{\text{PGD}})$ are captured via forward hooks during the standard clean and adversarial forward passes, SAC-PGD-AT incurs zero additional forward/backward passes while directly anchoring the spatial focus of the network under adversarial noise. Notice that setting $\beta = 0$ recovers standard PGD-AT as a special case.
+Setting $\beta=0$ recovers standard PGD-AT. Because $\bar{E}(\tilde{x})$ and $\bar{E}(\tilde{x}_{\text{PGD}})$ are captured via lightweight forward hooks during the clean and adversarial passes already required by mixed PGD-AT, SAC-PGD-AT adds zero extra forward passes and negligible wall-clock overhead.
 
-\subsection{Paired McNemar Statistical Significance Testing}
-To test whether top-1 accuracy differences between any two classifiers $A$ and $B$ on the same test set are statistically significant, we compute McNemar's continuity-corrected statistic \cite{mcnemar1947note} $\chi_{\text{cc}}^2 = (|n_{10} - n_{01}| - 1)^2 / (n_{10} + n_{01})$ and the exact two-sided binomial $p$-value on discordant pairs $(n_{10}, n_{01})$.
+\subsubsection{Canonical Defense Baselines (TRADES and MART)}
+Under the exact same 3-epoch fine-tuning budget ($\epsilon=0.03$, 2-step inner PGD, $\text{lr}=10^{-4}$), we compare SAC-PGD-AT against two canonical defenses:
+\begin{itemize}
+    \item \textbf{TRADES ($\beta_{\text{TRADES}}=6.0$) \cite{zhang2019theoretically}:} maximizes KL divergence during the inner attack and minimizes $\mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + 6.0\,\text{KL}(p(\tilde{x}) \,\|\, p(\tilde{x}_{\text{adv}}))$.
+    \item \textbf{MART ($\beta_{\text{MART}}=5.0$) \cite{wang2020improving}:} minimizes boosted adversarial cross-entropy plus misclassification-weighted KL divergence: $\text{BCE}(f_\theta(\tilde{x}_{\text{PGD}}), y) + 5.0\,(1 - p_y(\tilde{x}))\,\text{KL}(p(\tilde{x}) \,\|\, p(\tilde{x}_{\text{PGD}}))$.
+\end{itemize}
+
+\subsection{Statistical Significance Testing Protocol}
+To compare clean classification accuracy across all $\binom{6}{2}=15$ model pairs on the same $N=3{,}000$ Intel test set (and $N=9{,}000$ pooled 3-seed predictions), we apply paired exact two-sided McNemar tests \cite{mcnemar1947note} with Holm--Bonferroni family-wise error correction \cite{holm1979simple}. For continuous per-image faithfulness ($\Delta\text{AUC}$) and adversarial CAM drift metrics, we perform two-sided \textbf{10,000-sample paired bootstrap tests} \cite{efron1993bootstrap} reporting mean differences, 95\% percentile confidence intervals, and Holm-adjusted $p$-values ($p_{\text{Holm}}$).
 
 \section{Experimental Setup}
 \label{sec:setup}
 
 \begin{itemize}
-    \item \textbf{Intel Natural Scenes:} Comprises $\sim$17,000 images across $K=6$ natural scene categories (\emph{buildings}, \emph{forest}, \emph{glacier}, \emph{mountain}, \emph{sea}, \emph{street}). For each random seed $s \in \{0, 1, 2\}$, the 14,034 training images are split 85\%/15\% via class-stratified sampling into training (11,931) and validation (2,103) sets, while the official 3,000-image test set is held out for evaluation.
-    \item \textbf{SUN397-100 Large-Scale Protocol \cite{xiao2010sun}:} Uses the standard 50-train / 50-test per class partition of SUN397 across a deterministic, seeded 100-class subset ($4,250$ train, $750$ validation, and $5,000$ held-out test images; full class manifest stored in \texttt{results/config\_sun397\_100.json}). Classification is evaluated on all $5,000$ test images, while 4-method XAI faithfulness ($S=10$ steps) is evaluated on 200 class-balanced test images and FGSM/PGD robustness on 500 class-balanced test images.
+    \item \textbf{Intel Natural Scenes:} $17{,}034$ RGB images across $K=6$ categories (\emph{buildings}, \emph{forest}, \emph{glacier}, \emph{mountain}, \emph{sea}, \emph{street}). For each seed $s \in \{0, 1, 2\}$, the $14{,}034$ training images are partitioned via class-stratified 85\%/15\% sampling into $11{,}932$ training and $2{,}102$ validation images, while the official $3{,}000$-image test set is held out exclusively for testing.
+    \item \textbf{SUN397-100 Large-Scale Protocol \cite{xiao2010sun}:} A deterministic, seeded 100-class subset of SUN397 using the standard 50 train / 50 test images per class ($4{,}250$ train, $750$ validation, and $5{,}000$ held-out test images across seeds $s \in \{0, 1, 2\}$). Undefended accuracy is measured on all $5{,}000$ test images; 6-method XAI faithfulness ($S=20$ steps) is evaluated on $N=500$ class-stratified test images; and adversarial robustness is evaluated on $N=1{,}000$ stratified test images.
 \end{itemize}
 
-All models are implemented in PyTorch 2.x using \texttt{timm}, \texttt{open\_clip}, and \texttt{pytorch-grad-cam} on NVIDIA Tesla T4 GPUs (16~GB VRAM). Table~\ref{tab:hyperparams} lists all experimental hyperparameters.
+All experiments were executed in PyTorch~2.11.0 with \texttt{timm}~1.0.30 and \texttt{open\_clip}~4.2.2 on dual NVIDIA Tesla T4 GPUs (14.56~GB VRAM each, 2-GPU \texttt{DataParallel} for \texttt{timm} backbones; single-GPU FP32 for CLIP gradient attacks). Table~\ref{tab:hyperparams} summarizes all training and evaluation settings.
 
 \begin{table}[!t]
 \centering
-\caption{Summary of Experimental Hyperparameters.}
+\caption{Experimental hyperparameters and strict-FP32 evaluation protocol.}
 \label{tab:hyperparams}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{ll}
-\hline
-\textbf{Parameter} & \textbf{Value / Configuration} \\
-\hline
-Input Resolution & $224 \times 224$ RGB \\
-Train Augmentations & RandomResizedCrop(0.75--1.0), Flip, ColorJitter(0.15) \\
+\toprule
+\textbf{Configuration} & \textbf{Setting} \\
+\midrule
+Input Resolution & $224 \times 224$ RGB (ImageNet / CLIP norm) \\
+Train Augmentations & RandomResizedCrop(0.75--1.0), HFlip, ColorJitter(0.15) \\
 Optimizer & AdamW ($\beta_1=0.9, \beta_2=0.999$, weight decay $10^{-4}$) \\
-Learning Rate & $2 \times 10^{-4}$ (Backbones), $10^{-3}$ (CLIP Linear), $10^{-4}$ (SAC-PGD-AT) \\
-LR Schedule & CosineAnnealingLR, Mixed Precision (AMP) \\
-Batch Size & 32 \\
-Loss Function & Label-Smoothed Cross-Entropy ($\varepsilon_{\text{ls}}=0.05$) \\
-Random Seeds & $s \in \{0, 1, 2\}$ (Mean $\pm$ Std reported) \\
-XAI Perturbation & $21\times21$ AvgPool blurred baseline, $S=20$ (Intel) / $10$ (SUN397) \\
-PGD-$L_\infty$ Attack & $T=10$ steps, $\alpha = 2.5\epsilon / T$, $\epsilon \in \{0.01, 0.03, 0.05\}$ \\
-SAC-PGD-AT Grid & $\epsilon=0.03$, 2-step inner PGD, $\lambda=0.5$, $\beta \in \{0.0, 0.05, 0.1, 0.2\}$ \\
-\hline
+Clean Training Schedule & 6 epochs (4 CNN/ViT, $\text{lr}=2{\times}10^{-4}$); 5 epochs (CLIP-LP, $\text{lr}=10^{-3}$) \\
+Defense Fine-Tuning & 3 epochs, $\text{lr}=10^{-4}$, 2-step inner PGD ($\epsilon=0.03$), grad clip $2.0$ \\
+Batch Size / Seeds & $64$ (attacks/defenses), $32$ (clean train); seeds $s \in \{0, 1, 2\}$ \\
+Loss Function & Label-smoothed CE ($\alpha_{\text{ls}}=0.05$; S3 ablation at $\alpha_{\text{ls}}=0.0$) \\
+XAI Evaluation & Strict FP32, $21\times21$ AvgPool blur, $S=20$ steps ($N=1{,}000$ Intel / $500$ SUN) \\
+Attack Evaluation & Strict FP32: FGSM, $\text{FGSM}_{\text{pred}}$, PGD-10 ($N=3{,}000$), AutoAttack ($N=1{,}000$) \\
+Defense Grid & SAC-PGD-AT $\beta \in \{0.0, 0.05, 0.1, 0.2\}$; TRADES ($\beta=6$); MART ($\beta=5$) \\
+\bottomrule
 \end{tabular}%
 }
 \end{table}
@@ -226,248 +229,161 @@ SAC-PGD-AT Grid & $\epsilon=0.03$, 2-step inner PGD, $\lambda=0.5$, $\beta \in \
 \section{Experimental Results and Ablation Studies}
 \label{sec:results}
 
-\subsection{Classification Accuracy, Efficiency, and Statistical Significance}
+\subsection{Clean Classification Performance, Efficiency, and Pairwise Significance}
 
-\begin{table*}[t!]
-\centering
-\caption{Baseline Classification Performance, Efficiency, XAI Faithfulness, and PGD Robustness on Intel Natural Scenes (Canonical Run).}
-\label{tab:intel_prelim}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\hline
-\textbf{Architecture} & \textbf{Test Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Weighted-F1 (\%)} & \textbf{Params (M)} & \textbf{Latency (ms)} & \textbf{Grad-CAM (Ins$\uparrow$/Del$\downarrow$)} & \textbf{Grad-CAM++ (Ins$\uparrow$/Del$\downarrow$)} & \textbf{PGD ($\epsilon=0.03$)} \\
-\hline
-Swin-Tiny (ViT) & \textbf{94.60} & \textbf{94.69} & \textbf{94.57} & 27.52 & 11.34 & 0.6031 / 0.6710 & 0.7666 / \textbf{0.4899} & 1.67\% \\
-ResNet-50 (CNN) & 93.97 & 94.11 & 93.94 & 23.52 & \textbf{5.96} & \textbf{0.8405} / 0.5538 & 0.8326 / 0.5664 & \textbf{19.17\%} \\
-EfficientNet-B0 (CNN) & 93.87 & 94.00 & 93.85 & \textbf{4.02} & 8.24 & 0.7441 / 0.6560 & 0.6751 / 0.7441 & 0.00\% \\
-\hline
-\end{tabular}%
-}
-\end{table*}
+\input{tables/tab1_intel_clean.tex}
+\input{tables/tab2_mcnemar_holm.tex}
 
-\begin{table*}[t!]
-\centering
-\caption{Multi-Seed ($s \in \{0, 1, 2\}$) Six-Architecture Benchmark and VG-LayerCAM Ablation on Intel Natural Scenes (Mean $\pm$ Std Across 3 Seeds, Class-Stratified Evaluation; $\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$).}
-\label{tab:intel_multiseed}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccc}
-\hline
-\textbf{Architecture} & \textbf{Paradigm (Params)} & \textbf{Test Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Grad-CAM (Ins$\uparrow$ / Del$\downarrow$)} & \textbf{Grad-CAM++ (Ins$\uparrow$ / Del$\downarrow$)} & \textbf{LayerCAM (Ins$\uparrow$ / Del$\downarrow$)} & \textbf{VG-LayerCAM (Ours) (Ins$\uparrow$ / Del$\downarrow$ / $\Delta\text{AUC}\uparrow$)} \\
-\hline
-Swin-Tiny & Shifted-Window ViT (27.5M) & \textbf{94.40 $\pm$ 0.21} & \textbf{94.51 $\pm$ 0.20} & 0.6854$\pm$.025 / 0.7484$\pm$.018 & 0.7810$\pm$.013 / 0.6563$\pm$.011 & 0.7964$\pm$.023 / 0.6807$\pm$.009 & 0.8175$\pm$.013 / 0.6278$\pm$.010 / \textbf{+0.1898$\pm$.014} \\
-ResNet-50 & Residual CNN (23.5M) & 94.18 $\pm$ 0.19 & 94.30 $\pm$ 0.18 & 0.8015$\pm$.030 / 0.6071$\pm$.011 & \textbf{0.7967$\pm$.029} / \textbf{0.6193$\pm$.010} & 0.7935$\pm$.031 / \textbf{0.6242$\pm$.010} & 0.7523$\pm$.026 / 0.5632$\pm$.012 / +0.1891$\pm$.029 \\
-CLIP ViT-B/16 (Linear) & VLM Linear Head (86.2M) & 93.97 $\pm$ 0.03 & 94.11 $\pm$ 0.03 & 0.7997$\pm$.018 / 0.6954$\pm$.017 & 0.7539$\pm$.015 / 0.7338$\pm$.031 & 0.7081$\pm$.021 / 0.7955$\pm$.018 & 0.7155$\pm$.024 / 0.7829$\pm$.011 / $-0.0674\pm.013$ \\
-ConvNeXt-Tiny & Modern ConvNet (27.8M) & 93.82 $\pm$ 0.25 & 93.96 $\pm$ 0.24 & \textbf{0.8657$\pm$.008} / \textbf{0.5831$\pm$.034} & 0.7589$\pm$.040 / 0.7150$\pm$.042 & \textbf{0.8110$\pm$.022} / 0.7084$\pm$.061 & \textbf{0.8561$\pm$.012} / 0.5742$\pm$.030 / \textbf{+0.2819$\pm$.023} \\
-EfficientNet-B0 & Mobile CNN (\textbf{4.0M}) & 93.31 $\pm$ 0.30 & 93.43 $\pm$ 0.29 & 0.7787$\pm$.023 / 0.6395$\pm$.022 & 0.6760$\pm$.013 / 0.7484$\pm$.024 & 0.7115$\pm$.009 / 0.7093$\pm$.022 & 0.7028$\pm$.047 / \textbf{0.5210$\pm$.037} / +0.1818$\pm$.036 \\
-CLIP ViT-B/16 (Zero-Shot) & VLM Prompt Ens. (86.2M) & 92.70 $\pm$ 0.00 & 92.80 $\pm$ 0.00 & 0.8312$\pm$.000 / 0.7165$\pm$.000 & 0.7937$\pm$.000 / 0.7479$\pm$.000 & 0.7408$\pm$.000 / 0.8183$\pm$.000 & 0.7443$\pm$.000 / 0.7939$\pm$.000 / $-0.0495\pm.000$ \\
-\hline
-\end{tabular}%
-}
-\end{table*}
+Table~\ref{tab:intel_clean} and Fig.~\ref{fig:overview}(a) report 3-seed clean performance and FP32 single-image latency on the full $3{,}000$-image Intel test set. Among the six configurations, Swin-Tiny achieves the highest accuracy ($94.40 \pm 0.19\%$, Macro-F1 $94.50 \pm 0.20\%$), closely followed by ConvNeXt-Tiny ($94.27 \pm 0.09\%$, Macro-F1 $94.40 \pm 0.12\%$), ResNet-50 ($94.19 \pm 0.09\%$), and Linear-Probe CLIP ($94.01 \pm 0.09\%$). Crucially, ConvNeXt-Tiny matches Swin-Tiny within $0.13$ percentage points while running nearly $2\times$ faster in FP32 ($6.30$~ms vs.\ $12.12$~ms), and ResNet-50 attains the lowest latency ($6.02$~ms). EfficientNet-B0 reaches $93.69 \pm 0.28\%$ using only $4.02$M parameters ($6.9\times$ smaller than ConvNeXt-Tiny), whereas canonical 5-prompt Zero-Shot CLIP attains $92.70\%$ without any task-specific gradient updates.
 
-Table~\ref{tab:intel_prelim} summarizes our initial canonical 3-model baseline run on Intel Natural Scenes, while Table~\ref{tab:intel_multiseed} presents the full 3-seed ($s \in \{0, 1, 2\}$) class-stratified benchmark across all six architectures including ConvNeXt-Tiny and CLIP ViT-B/16. Across three random seeds, Swin-Tiny achieves $94.40 \pm 0.21\%$ test accuracy (Macro-F1: $94.51 \pm 0.20\%$), ResNet-50 reaches $94.18 \pm 0.19\%$ with the lowest inference latency ($6.29$~ms), Linear-Probe CLIP achieves $93.97 \pm 0.03\%$, ConvNeXt-Tiny achieves $93.82 \pm 0.25\%$ (Macro-F1: $93.96 \pm 0.24\%$, latency $6.32$~ms---nearly $2\times$ faster than Swin-Tiny at $12.81$~ms), and EfficientNet-B0 achieves $93.31 \pm 0.30\%$ with only $4.02$M parameters. Zero-Shot CLIP attains $92.70\%$ accuracy without task-specific training.
-
-\begin{table}[t!]
-\centering
-\caption{Paired McNemar Statistical Significance Tests Between Architectures on Intel Natural Scenes ($N=3,000$ Test Images).}
-\label{tab:mcnemar_intel}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
-\hline
-\textbf{Model Pair ($A$ vs.\ $B$)} & $n_{10} / n_{01}$ & $\chi^2_{\text{cc}}$ & \textbf{Exact $p$} & \textbf{Sig.\ ($.05$)} \\
-\hline
-CLIP-Linear vs.\ CLIP-ZS & 54 / 15 & 20.9275 & $3.0 \times 10^{-6}$ & \textbf{Yes} \\
-Swin-Tiny vs.\ CLIP-ZS & 126 / 68 & 16.7474 & $3.8 \times 10^{-5}$ & \textbf{Yes} \\
-ResNet-50 vs.\ CLIP-ZS & 122 / 77 & 9.7286 & $0.0017$ & \textbf{Yes} \\
-Swin-Tiny vs.\ EfficientNet-B0 & 78 / 51 & 5.2403 & $0.0217$ & \textbf{Yes} \\
-EfficientNet-B0 vs.\ CLIP-ZS & 124 / 93 & 4.1475 & $0.0414$ & \textbf{Yes} \\
-Swin-Tiny vs.\ CLIP-Linear & 86 / 67 & 2.1176 & $0.1454$ & No \\
-ResNet-50 vs.\ EfficientNet-B0 & 70 / 56 & 1.3413 & $0.2467$ & No \\
-Swin-Tiny vs.\ ResNet-50 & 68 / 55 & 1.1707 & $0.2792$ & No \\
-CLIP-Linear vs.\ EfficientNet-B0 & 89 / 81 & 0.2882 & $0.5915$ & No \\
-ResNet-50 vs.\ CLIP-Linear & 79 / 73 & 0.1645 & $0.6852$ & No \\
-ConvNeXt-Tiny vs.\ Swin-Tiny & 49 / 53 & 0.0882 & $0.7666$ & No \\
-\hline
-\end{tabular}%
-}
-\end{table}
-
-Table~\ref{tab:mcnemar_intel} reports paired McNemar significance tests on the 3,000-image Intel test set. While Linear-Probe CLIP significantly outperforms Zero-Shot CLIP ($\chi_{\text{cc}}^2 = 20.93, p = 3.0 \times 10^{-6}$) and Swin-Tiny significantly outperforms EfficientNet-B0 ($p = 0.0217$), the top supervised backbones---including ConvNeXt-Tiny vs.\ Swin-Tiny ($n_{10}/n_{01} = 49/53, \chi_{\text{cc}}^2 = 0.0882, p = 0.7666$) and Swin-Tiny vs.\ ResNet-50 ($p = 0.2792$)---exhibit statistically indistinguishable top-1 clean accuracy, demonstrating why quantitative XAI faithfulness and adversarial robustness are decisive criteria for backbone selection.
-
-\subsection{Quantitative XAI Faithfulness and VG-LayerCAM Ablation}
+Table~\ref{tab:mcnemar_holm} lists all 15 pairwise McNemar tests with Holm--Bonferroni adjustment. Every supervised and linear-probe architecture significantly outperforms Zero-Shot CLIP on the 3-seed pooled predictions ($p_{\text{Holm}} \le 0.0051$), and Swin-Tiny significantly surpasses EfficientNet-B0 ($p_{\text{Holm}} = 0.0139$). In contrast, the top four architectures---Swin-Tiny, ConvNeXt-Tiny, ResNet-50, and Linear-Probe CLIP---are statistically indistinguishable on clean accuracy (e.g., Swin-Tiny vs.\ ConvNeXt-Tiny: pooled $\chi_{\text{cc}}^2 = 0.41$, $p_{\text{Holm}} = 1.0000$; ConvNeXt-Tiny vs.\ ResNet-50: $p_{\text{Holm}} = 1.0000$). Clean top-1 accuracy therefore fails to separate leading vision paradigms, motivating quantitative explainability and adversarial evaluation.
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.84\textwidth,height=0.25\textheight,keepaspectratio]{figures/clip_cnn_vit_comparison.png}
-\caption{Cross-paradigm comparison across all six architectures on Intel Natural Scenes: 3-seed clean test accuracy (\%), VG-LayerCAM Insertion AUC ($\times 100$), native unprotected 10-step PGD accuracy ($\epsilon=0.03$, \%), and SAC-PGD-AT defended PGD accuracy ($\epsilon=0.03$, \%; marked N/A for backbones evaluated without adversarial training).}
-\label{fig:paradigm_comparison}
+\includegraphics[width=0.98\textwidth]{figures/fig1_cross_paradigm_overview.png}
+\caption{(a) Three-seed clean accuracy (\%) and FP32 inference latency (ms) across all six architectures on Intel Natural Scenes ($N=3{,}000$). (b) Single-step FGSM non-monotonic overshoot---persisting even under predicted labels and unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, Session~S3)---contrasted against strictly monotonic 10-step PGD-$L_\infty$ collapse.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Expanded $N=1{,}000$ Eight-Method XAI Benchmark and Mechanistic Diagnostics}
+
+\input{tables/tab3_xai_intel_n1000.tex}
+\input{tables/tab4_xai_diagnostics.tex}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_xai_benchmark_n1000.png}
+\caption{Strict-FP32 faithfulness gap ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) across six architectures on (a) Intel Natural Scenes ($N=1{,}000$, $S=20$ steps) and (b) SUN397-100 ($N=500$, $S=20$ steps). VG-LayerCAM ranks first on Swin-Tiny on both datasets ($p_{\text{Holm}} < 10^{-3}$) and on ConvNeXt-Tiny on Intel.}
+\label{fig:xai_benchmark}
 \end{figure*}
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.49\textwidth,height=0.22\textheight,keepaspectratio]{figures/xai_grid_resnet50.png}\hfill
-\includegraphics[width=0.49\textwidth,height=0.22\textheight,keepaspectratio]{figures/xai_grid_swin_tiny.png}\\[3pt]
-\includegraphics[width=0.49\textwidth,height=0.22\textheight,keepaspectratio]{figures/xai_grid_clip_zeroshot.png}\hfill
-\includegraphics[width=0.49\textwidth,height=0.22\textheight,keepaspectratio]{figures/xai_grid_clip_linear.png}
-\caption{Five-column qualitative comparison of gradient-based visual explanations (Original, Grad-CAM, Grad-CAM++, LayerCAM, and our proposed VG-LayerCAM) across ResNet-50 (top-left), Swin-Tiny (top-right), Zero-Shot CLIP ViT-B/16 (bottom-left), and Linear-Probe CLIP ViT-B/16 (bottom-right) on Intel Natural Scenes.}
-\label{fig:xai_comparison}
+\includegraphics[width=0.49\textwidth]{figures/xai_grid_swin_tiny.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/xai_grid_convnext_tiny.png}
+\caption{Qualitative 5-column visual explanation grids comparing Original, Grad-CAM, Grad-CAM++, LayerCAM, and proposed VG-LayerCAM on Swin-Tiny (left) and ConvNeXt-Tiny (right). VG-LayerCAM suppresses diffuse background activation while preserving crisp scene structures.}
+\label{fig:xai_qualitative}
 \end{figure*}
 
-As shown in Table~\ref{tab:intel_prelim} (canonical run) and Table~\ref{tab:intel_multiseed} (3-seed class-stratified mean $\pm$ std), quantitative faithfulness evaluation reveals key structural insights across paradigms (visualized in Fig.~\ref{fig:paradigm_comparison} and Fig.~\ref{fig:xai_comparison}):
+Table~\ref{tab:xai_intel_n1000}, Fig.~\ref{fig:xai_benchmark}(a), and Fig.~\ref{fig:xai_qualitative} evaluate all eight attribution methods on $N=1{,}000$ class-stratified Intel test images in strict FP32, backed by 10,000-sample paired bootstrap tests (full CIs in \texttt{results/s9\_bootstrap\_tests.csv}):
 \begin{enumerate}
-    \item \textbf{CNN and Modern ConvNet Spatial Localization Advantage:} In the canonical single-seed evaluation (Table~\ref{tab:intel_prelim}), ResNet-50 achieves 0.8405 Grad-CAM Insertion AUC. Across the 3-seed class-stratified benchmark (Table~\ref{tab:intel_multiseed}), ConvNeXt-Tiny achieves the highest overall Insertion AUC and Faithfulness Gap across all architectures ($0.8657 \pm 0.0084$ Insertion AUC for Grad-CAM and $0.8561 \pm 0.0118$ Insertion AUC / $0.5742 \pm 0.0295$ Deletion AUC / $\Delta\text{AUC} = +0.2819 \pm 0.0226$ for VG-LayerCAM, outperforming standard LayerCAM's $\Delta\text{AUC} = +0.1026$ by $+0.1793$). Its large $7\times7$ depthwise convolutional kernels capture broad spatial context while preserving continuous 2D grid topology.
-    \item \textbf{Dilution of Vanilla Grad-CAM on Swin-Tiny and Efficacy of VG-LayerCAM:} On Swin-Tiny, standard Grad-CAM suffers a severe faithfulness penalty, yielding an Insertion AUC of only $0.6031$ in the canonical run (Table~\ref{tab:intel_prelim}) and $0.6854 \pm 0.0246$ (Deletion AUC: $0.7484 \pm 0.0177$, $\Delta\text{AUC} = -0.0630$) across the 3-seed stratified evaluation (Table~\ref{tab:intel_multiseed}). Because shifted-window self-attention distributes semantic token activations non-uniformly across local window partitions, uniform spatial averaging in Grad-CAM cancels localized token gradients. Switching to second-order Grad-CAM++ ($0.7810 \pm 0.0128$ Insertion AUC, $\Delta\text{AUC} = +0.1247$) or element-wise LayerCAM ($0.7964 \pm 0.0234$ Insertion AUC, $\Delta\text{AUC} = +0.1157$) substantially improves localization. Crucially, our proposed \textbf{VG-LayerCAM} combines second-order channel energy gating with element-wise spatial gradients to suppress background channel noise, achieving the highest Insertion AUC ($0.8175 \pm 0.0125$), the lowest Deletion AUC ($0.6278 \pm 0.0102$), and the highest Faithfulness Gap ($\Delta\text{AUC} = +0.1898 \pm 0.0139$) on Swin-Tiny---an improvement of $+0.2528$ in $\Delta\text{AUC}$ over vanilla Grad-CAM and $+0.0741$ over LayerCAM. Similarly, VG-LayerCAM lowers 3-seed Deletion AUC on ResNet-50 from $0.6071$ to $0.5632$ and on EfficientNet-B0 from $0.6395$ to $0.5210$.
+    \item \textbf{Dominant Gain of VG-LayerCAM on Shifted-Window Swin-Tiny:} Vanilla Grad-CAM collapses below random saliency on Swin-Tiny ($\Delta\text{AUC} = -0.0993$ vs.\ Random $+0.0019$) because global gradient averaging cancels opposite-sign token derivatives across shifted $7\times7$ windows. VG-LayerCAM achieves the highest faithfulness across all eight methods ($\Delta\text{AUC} = +0.1984$; Insertion $0.8391$, Deletion $0.6407$), significantly outperforming Grad-CAM ($+0.2977$, 95\% CI $[+0.2690, +0.3253]$), HiResCAM ($+0.0960$), LayerCAM ($+0.0681$), and gradient-free Score-CAM ($+0.0358$), all at $p_{\text{Holm}} = 0.0007$.
+    \item \textbf{Modernized ConvNeXt-Tiny and the GAP--Linear Identity:} On ConvNeXt-Tiny, VG-LayerCAM achieves the highest point estimate ($\Delta\text{AUC} = +0.3158$, lowest Deletion AUC $0.5406$), beating LayerCAM by $+0.2110$ ($p_{\text{Holm}} = 0.0007$) and Score-CAM by $+0.0458$ ($p_{\text{Holm}} = 0.0007$), while matching Grad-CAM, HiResCAM, and XGrad-CAM ($+0.3099$ identically, diff $+0.0059$, 95\% CI $[-0.0008, +0.0125]$, $p_{\text{Holm}} = 0.232$). Identical scores for Grad-CAM, HiResCAM, and XGrad-CAM on both ConvNeXt-Tiny ($+0.3099$) and ResNet-50 ($+0.1998$/$+0.1997$) empirically confirm our GAP--Linear analytical remark in Section~\ref{sec:methodology}.
+    \item \textbf{Honest Scope Boundaries on Classical/Mobile CNNs and CLIP:} On ResNet-50, VG-LayerCAM ($+0.1776$) significantly improves over LayerCAM ($+0.1709$, $p_{\text{Holm}}=0.0007$) and Score-CAM ($+0.1694$), though first-order Grad-CAM/HiResCAM leads ($+0.1998$). On EfficientNet-B0, downstream BatchNorm+SiLU nonlinearity breaks the GAP--Linear identity, making signed element-wise HiResCAM the clear leader ($+0.2404$ vs.\ Grad-CAM $+0.1281$ and VG-LayerCAM $+0.0737$, $p_{\text{Holm}}=0.0007$). On both Linear-Probe and Zero-Shot CLIP ViT-B/16, vanilla Grad-CAM leads ($+0.1012$ and $+0.1080$), whereas $\text{ReLU}$-gated methods (LayerCAM, VG-LayerCAM, HiResCAM) yield negative $\Delta\text{AUC}$ ($-0.0618$ to $-0.0824$).
 \end{enumerate}
 
-\subsection{Adversarial Robustness and Single-Step Overshooting Diagnosis}
-
-\begin{table*}[t!]
-\centering
-\caption{Multi-Seed ($s \in \{0, 1, 2\}$) Adversarial Robustness (Accuracy \%) Under True-Label FGSM, Predicted-Label $\text{FGSM}_{\text{pred}}$, and 10-Step Scaled $\text{PGD-}L_\infty$ on the Class-Stratified Intel Test Set (600 Images, Mean $\pm$ Std).}
-\label{tab:intel_adv_multiseed}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\hline
-\textbf{Architecture} & \textbf{Clean ($\epsilon=0$)} & \textbf{FGSM (.01)} & \textbf{FGSM (.03)} & \textbf{$\text{FGSM}_{\text{pred}}$ (.01)} & \textbf{$\text{FGSM}_{\text{pred}}$ (.03)} & \textbf{PGD (.01)} & \textbf{PGD (.03)} & \textbf{PGD (.05)} \\
-\hline
-ResNet-50 & 94.17 $\pm$ 0.62 & \textbf{67.89 $\pm$ 2.11} & \textbf{69.44 $\pm$ 1.53} & \textbf{72.72 $\pm$ 2.05} & \textbf{73.61 $\pm$ 1.00} & 6.72 $\pm$ 1.70 & \textbf{2.44 $\pm$ 0.55} & \textbf{1.39 $\pm$ 0.28} \\
-ConvNeXt-Tiny & 93.72 $\pm$ 0.61 & 58.89 $\pm$ 4.34 & 52.67 $\pm$ 6.03 & 63.78 $\pm$ 3.81 & 57.72 $\pm$ 5.62 & \textbf{12.72 $\pm$ 2.04} & 0.11 $\pm$ 0.08 & 0.00 $\pm$ 0.00 \\
-Swin-Tiny & \textbf{94.56 $\pm$ 0.44} & 59.05 $\pm$ 0.88 & 54.45 $\pm$ 1.22 & 63.72 $\pm$ 1.10 & 59.17 $\pm$ 1.21 & 4.11 $\pm$ 0.57 & 0.06 $\pm$ 0.08 & 0.00 $\pm$ 0.00 \\
-CLIP ViT-B/16 (Linear) & 94.44 $\pm$ 0.42 & 46.61 $\pm$ 1.70 & 47.94 $\pm$ 1.63 & 51.06 $\pm$ 2.20 & 52.11 $\pm$ 2.17 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 \\
-CLIP ViT-B/16 (Zero-Shot) & 93.00 $\pm$ 0.00 & 43.67 $\pm$ 0.00 & 43.83 $\pm$ 0.00 & 49.17 $\pm$ 0.00 & 49.17 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 \\
-EfficientNet-B0 & 94.22 $\pm$ 0.95 & 17.00 $\pm$ 1.71 & 43.06 $\pm$ 0.63 & 21.83 $\pm$ 2.33 & 46.39 $\pm$ 0.78 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 \\
-\hline
-\end{tabular}%
-}
-\end{table*}
-
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.82\textwidth,height=0.20\textheight,keepaspectratio]{figures/training_curves.png}\\[3pt]
-\includegraphics[width=0.47\textwidth,height=0.20\textheight,keepaspectratio]{figures/robustness_fgsm.png}\hfill
-\includegraphics[width=0.47\textwidth,height=0.20\textheight,keepaspectratio]{figures/robustness_pgd.png}
-\caption{Validation learning curves across all six architectures with zero-shot CLIP shown as a horizontal dashed reference baseline (top), and classification accuracy degradation under single-step FGSM (bottom-left) and 10-step $\text{PGD-}L_\infty$ (bottom-right) across perturbation budgets $\epsilon \in \{0.0, 0.01, 0.03, 0.05\}$ on Intel Natural Scenes.}
-\label{fig:robustness_curves}
+\includegraphics[width=0.98\textwidth]{figures/fig3_xai_diagnostics.png}
+\caption{Three mechanistic XAI diagnostics ($N=200$ stratified Intel images, strict FP32): (a) Adebayo cascading parameter randomization confirming model sensitivity ($3/3$ pass); (b) Swin-Tiny multi-stage comparison confirming VG-LayerCAM superiority at Stages 2, 3, and 4; (c) CLIP LayerNorm gating proof showing that switching $\text{ReLU}(A)$ to signed magnitude $|A|$ recovers $+0.1647$ $\Delta\text{AUC}$.}
+\label{fig:xai_diagnostics}
 \end{figure*}
 
-Table~\ref{tab:intel_adv_multiseed} and Fig.~\ref{fig:robustness_curves} report 3-seed white-box adversarial robustness across all architectures. In our initial unstratified FGSM evaluation (Table~\ref{tab:intel_prelim}), single-step true-label FGSM exhibited non-monotonic accuracy on ResNet-50 (69.79\% at $\epsilon=0.01$ vs.\ 75.62\% at $\epsilon=0.03$) and EfficientNet-B0 (27.71\% vs.\ 70.63\%). Our code audit identified two compounding causes: (i) evaluating the first 15 unshuffled test batches sampled 91\% \emph{buildings} images (class 0), where rectilinear architectural edges amplify gradient sign correlation, and (ii) training with label smoothing ($\varepsilon_{\text{ls}}=0.05$, Eq.~\ref{eq:ls_ce}) creates a tightly curved loss basin around the smoothed target distribution, inducing the \emph{label leaking} effect \cite{kurakin2017adversarial}.
+Table~\ref{tab:xai_diagnostics} and Fig.~\ref{fig:xai_diagnostics} present three targeted diagnostics ($N=200$, strict FP32) explaining these behaviors:
+\begin{itemize}
+    \item \textbf{Adebayo Cascading Randomization:} Randomizing top stages and full network weights drives VG-LayerCAM Spearman correlation near zero on ResNet-50 ($+0.0504 \to +0.0928$), ConvNeXt-Tiny ($+0.2021 \to -0.1541$), and Swin-Tiny ($+0.1868 \to -0.1143$), passing the model-sensitivity check ($|\rho|<0.25$) on all three backbones.
+    \item \textbf{Swin-Tiny Multi-Stage Localization:} VG-LayerCAM beats Grad-CAM across every deep stage of Swin-Tiny---Stage~2 ($14\times14$: $+0.1532$ vs.\ $+0.0351$), Stage~3 ($7\times7$: $+0.2104$ vs.\ $+0.0361$), and Stage~4 ($7\times7$: $+0.2058$ vs.\ $-0.1061$)---proving the gain is not an artifact of selecting a single layer.
+    \item \textbf{CLIP LayerNorm Signed-Gate Proof:} Replacing $\text{ReLU}(A)$ with signed magnitude $|A|$ inside VG-LayerCAM on CLIP ViT-B/16 \texttt{resblocks[-1].ln\_1} lifts $\Delta\text{AUC}$ from $-0.0603$ to \textbf{$+0.1044$} ($+0.1647$ gain), matching signed Grad-CAM ($+0.1059$). This confirms directly that half-wave rectification of zero-mean LayerNorm patch tokens---not variance gating---caused negative $\Delta\text{AUC}$ on isotropic ViT encoders.
+\end{itemize}
 
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=0.88\textwidth,height=0.17\textheight,keepaspectratio]{figures/adv_drift_swin_tiny.png}\\[3pt]
-\includegraphics[width=0.78\textwidth,height=0.25\textheight,keepaspectratio]{figures/failures_swin_tiny.png}
-\caption{Top: Adversarial attention-drift analysis on unprotected Swin-Tiny comparing clean and FGSM ($\epsilon=0.03$) Grad-CAM maps. Bottom: Natural misclassification failure cases showing semantic confusion between visually ambiguous categories (\emph{buildings} vs.\ \emph{street}).}
-\label{fig:adv_drift_and_failures}
-\end{figure*}
+\subsection{Undefended Full-Test Robustness, AutoAttack, and Label-Smoothing Ablation}
 
-As verified in Table~\ref{tab:intel_adv_multiseed}, evaluating on a class-stratified 600-image subset and replacing true labels with predicted labels ($\text{FGSM}_{\text{pred}}$) partially mitigates true-label leaking, yet single-step sign perturbations still overshoot curved smoothed loss surfaces at larger step sizes $\epsilon=0.03$ (e.g., under $\text{FGSM}_{\text{pred}}$, EfficientNet-B0 rises from $21.83 \pm 2.33\%$ at $\epsilon=0.01$ to $46.39 \pm 0.78\%$ at $\epsilon=0.03$, and ResNet-50 shifts slightly from $72.72 \pm 2.05\%$ to $73.61 \pm 1.00\%$). In contrast, multi-step iterative 10-step $\text{PGD-}L_\infty$ recomputes local gradients at every small step $\alpha = 2.5\epsilon/10$, completely eliminating single-step overshooting and yielding strictly monotonic accuracy degradation across all architectures. Fig.~\ref{fig:adv_drift_and_failures} illustrates adversarial attention drift under perturbation alongside natural boundary misclassifications (\emph{buildings} vs.\ \emph{street}).
+\input{tables/tab5_adv_undefended_aa.tex}
 
-\subsection{SAC-PGD-AT Defense and Attention-Drift Suppression Ablation}
-
-\begin{table*}[t!]
-\centering
-\caption{Ablation Study of Spatial Attribution-Consistent Adversarial Training ($\text{SAC-PGD-AT}, \epsilon=0.03$) Across Consistency Weights $\beta \in \{0.0, 0.05, 0.1, 0.2\}$ on Intel Natural Scenes ($\beta=0.0$ denotes Standard PGD-AT).}
-\label{tab:pgd_at_results}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccccc}
-\hline
-\textbf{Backbone} & \textbf{Defense Configuration} & \textbf{Clean Acc.} & \textbf{PGD (.01)} & \textbf{PGD (.03)} & \textbf{GCAM Ins$\uparrow$} & \textbf{GCAM Del$\downarrow$} & \textbf{VG-LCAM (Ins$\uparrow$ / $\Delta\text{AUC}\uparrow$)} & \textbf{Adv CAM Sim$\uparrow$} \\
-\hline
-\multirow{3}{*}{ResNet-50} & Standard Clean Training & \textbf{94.18\%} & 6.72\% & 2.44\% & \textbf{0.8015} & 0.6071 & \textbf{0.7523} / \textbf{+0.1891} & 0.7500 \\
- & Standard PGD-AT ($\beta=0.0$) & 92.07\% & \textbf{21.33\%} & \textbf{11.50\%} & 0.7017 & 0.5141 & 0.6926 / +0.1736 & 0.8587 \\
- & Proposed SAC-PGD-AT ($\beta=0.1$) & 92.07\% & 20.50\% & \textbf{11.50\%} & 0.7042 & \textbf{0.5071} & 0.6938 / +0.1814 & \textbf{0.8914} \\
-\hline
-\multirow{5}{*}{ConvNeXt-Tiny} & Standard Clean Training & \textbf{93.82\%} & 12.72\% & 0.11\% & \textbf{0.8657} & \textbf{0.5831} & \textbf{0.8561} / \textbf{+0.2819} & 0.7791 \\
- & Standard PGD-AT ($\beta=0.0$) & 90.70\% & 84.83\% & \textbf{62.33\%} & 0.7902 & 0.6056 & 0.7913 / +0.1877 & 0.9865 \\
- & Proposed SAC-PGD-AT ($\beta=0.05$) & 90.70\% & \textbf{85.00\%} & \textbf{62.33\%} & 0.7898 & 0.6060 & 0.7910 / +0.1872 & 0.9867 \\
- & Proposed SAC-PGD-AT ($\beta=0.1$) & 90.77\% & 84.83\% & \textbf{62.33\%} & 0.7895 & 0.6056 & 0.7906 / +0.1869 & 0.9869 \\
- & Proposed SAC-PGD-AT ($\beta=0.2$) & 90.77\% & 84.83\% & \textbf{62.33\%} & 0.7886 & 0.6053 & 0.7898 / +0.1865 & \textbf{0.9872} \\
-\hline
-\multirow{5}{*}{Swin-Tiny} & Standard Clean Training & \textbf{94.40\%} & 4.11\% & 0.06\% & 0.6854 & \textbf{0.7484} & 0.8175 / +0.1898 & 0.6449 \\
- & Standard PGD-AT ($\beta=0.0$) & 93.50\% & 67.50\% & 36.33\% & 0.6950 & 0.7865 & 0.8367 / +0.2079 & 0.7667 \\
- & Proposed SAC-PGD-AT ($\beta=0.05$) & 93.47\% & 67.50\% & 35.33\% & 0.6941 & 0.7800 & 0.8360 / \textbf{+0.2094} & \textbf{0.7945} \\
- & Proposed SAC-PGD-AT ($\beta=0.1$) & 93.37\% & 68.00\% & 36.83\% & \textbf{0.7067} & 0.7740 & \textbf{0.8368} / +0.2069 & 0.7635 \\
- & Proposed SAC-PGD-AT ($\beta=0.2$) & 93.47\% & \textbf{68.50\%} & \textbf{37.50\%} & \textbf{0.7067} & 0.7735 & 0.8344 / +0.2086 & 0.7706 \\
-\hline
-\end{tabular}%
-}
-\end{table*}
-
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=0.88\textwidth,height=0.17\textheight,keepaspectratio]{figures/adv_drift_swin_tiny_sac_pgd_at.png}\\[3pt]
-\includegraphics[width=0.72\textwidth,height=0.27\textheight,keepaspectratio]{figures/xai_grid_convnext_tiny.png}
-\caption{Top: Adversarial attention-drift suppression comparison on Swin-Tiny (Clean Reference vs.\ Unprotected Adv vs.\ Standard PGD-AT $\beta=0$ vs.\ Proposed SAC-PGD-AT $\beta=0.1$, Post-SAC-PGD-AT). Bottom: 5-column visual explanation grid on ConvNeXt-Tiny comparing Original, Grad-CAM, Grad-CAM++, LayerCAM, and our proposed VG-LayerCAM.}
-\label{fig:pgd_at_visual}
-\end{figure*}
-
-Table~\ref{tab:pgd_at_results} and Fig.~\ref{fig:pgd_at_visual} evaluate standard PGD-AT ($\beta=0$) and our proposed Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT, $\beta \in \{0.05, 0.1, 0.2\}$) across ResNet-50, ConvNeXt-Tiny, and Swin-Tiny. Three key findings emerge:
+Table~\ref{tab:adv_undefended} and Fig.~\ref{fig:overview}(b) summarize strict-FP32 undefended robustness on all $3{,}000$ Intel test images (3 seeds) alongside $N=1{,}000$ AutoAttack verification ($\epsilon=0.03$) and our Session~S3 label-smoothing ablation:
 \begin{enumerate}
-    \item \textbf{Superior Adversarial Capacity of Modernized ConvNeXt-Tiny:} Under adversarial defense, ConvNeXt-Tiny achieves the strongest PGD resilience across all architectures, lifting 10-step PGD ($\epsilon=0.01$) accuracy from $12.72\%$ to \textbf{85.00\%} and PGD ($\epsilon=0.03$) accuracy from $0.11\%$ to \textbf{62.33\%} (and PGD $\epsilon=0.05$ from $0.00\%$ to \textbf{36.50\%} at $\beta=0.2$) while retaining $90.77\%$ clean test accuracy.
-    \item \textbf{Monotonic Suppression of Adversarial Attention Drift:} Increasing $\beta > 0$ (Eq.~\ref{eq:sac_at}) directly reduces the Frobenius divergence between clean and adversarial spatial energy maps during training (e.g., on Swin-Tiny, the training SAC loss drops monotonically from $0.0432$ at $\beta=0.0$ to $0.0323$ at $\beta=0.05$, $0.0257$ at $\beta=0.1$, and $0.0191$ at $\beta=0.2$; on ConvNeXt-Tiny, it drops from $0.0040$ to $0.0025$; on ResNet-50, from $0.1412$ to $0.1075$). Consequently, clean-vs-PGD test CAM cosine similarity $\text{Sim}(S^c(x), S^c(x_{\text{PGD}}))$ increases from $0.7500$ (unprotected) and $0.8587$ ($\beta=0$) to \textbf{0.8914} ($\beta=0.1$) on ResNet-50, from $0.7791$ (unprotected) to \textbf{0.9872} ($\beta=0.2$) on ConvNeXt-Tiny, and from $0.6449$ (unprotected) and $0.7667$ ($\beta=0$) to \textbf{0.7945} ($\beta=0.05$) on Swin-Tiny.
-    \item \textbf{Synergy Between SAC-PGD-AT and XAI Faithfulness:} Rather than degrading clean attribution quality, SAC-PGD-AT improves post-defense faithfulness: on Swin-Tiny, $\beta=0.1$ lifts Grad-CAM Insertion AUC to $0.7067$ (vs.\ $0.6854$ clean and $0.6950$ at $\beta=0$), LayerCAM Insertion AUC to $0.8101$, and VG-LayerCAM Insertion AUC to \textbf{0.8368} ($\Delta\text{AUC} = +0.2069$, peaking at $+0.2094$ for $\beta=0.05$), while $\beta=0.2$ achieves the highest PGD accuracy ($68.50\%$ at $\epsilon=0.01$ and $37.50\%$ at $\epsilon=0.03$).
+    \item \textbf{Complete Vulnerability Under Adaptive AutoAttack:} Under full-test 10-step PGD at $\epsilon=0.01$, ConvNeXt-Tiny retains the highest survival ($11.50\%$), followed by ResNet-50 ($5.91\%$) and Swin-Tiny ($4.32\%$), while EfficientNet-B0 and both CLIP models drop to $0.00\%$. At $\epsilon=0.03$, every architecture collapses to $0.00\%$--$1.34\%$ PGD-10 and \textbf{$0.00 \pm 0.00\%$ AutoAttack Ensemble} across all 18 runs ($6$ models $\times 3$ seeds), with black-box Square Attack ($31.80\%$--$77.97\%$) strictly weaker than white-box APGD and unbounded PGD ($\epsilon=0.50$) hitting $0.00\%$ on all 18 runs (zero gradient masking).
+    \item \textbf{Root Cause of Single-Step FGSM Rebound (Session~S3):} On the full test set, single-step FGSM exhibits non-monotonic rebound between $\epsilon=0.01$ and $\epsilon=0.03$ on ResNet-50 ($66.99\% \to 68.51\%$), EfficientNet-B0 ($17.48\% \to 44.36\%$), and canonical Zero-Shot CLIP ($43.47\% \to 45.00\% \to 50.90\%$). Training ResNet-50 and EfficientNet-B0 with unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, bottom rows of Table~\ref{tab:adv_undefended}) demonstrates that FGSM rebound \emph{still occurs} even at $\alpha_{\text{ls}}=0.0$ and under predicted-label $\text{FGSM}_{\text{pred}}$ (ResNet-50: $61.20\% \to 65.05\%$; EfficientNet-B0: $16.58\% \to 41.75\%$), whereas 10-step PGD-10 degrades strictly monotonically across every seed. Thus, single-step overshooting stems primarily from curved multi-class decision-boundary geometry rather than label smoothing or true-label leaking alone, rendering FGSM unreliable for cross-architecture ranking.
 \end{enumerate}
 
-\subsection{Large-Scale Generalization on SUN397-100}
+\subsection{SAC-PGD-AT vs.\ PGD-AT, TRADES, and MART: The Post-Defense Pareto Frontier}
 
-\begin{table*}[t!]
-\centering
-\caption{Large-Scale Benchmark Results on the 100-Class SUN397 Protocol (5,000 Test Images; 200-Image Stratified XAI Faithfulness; 500-Image Stratified FGSM/PGD Robustness). Top Panel: Six-Architecture Clean Training Benchmark. Bottom Panel: Standard PGD-AT ($\beta=0.0$) vs.\ Proposed SAC-PGD-AT ($\beta=0.1$) Defense and Attribution-Consistency Evaluation.}
-\label{tab:sun397_results}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccc}
-\hline
-\textbf{Architecture (Clean Training)} & \textbf{Test Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Grad-CAM (Ins$\uparrow$/Del$\downarrow$)} & \textbf{Grad-CAM++ (Ins$\uparrow$/Del$\downarrow$)} & \textbf{LayerCAM (Ins$\uparrow$/Del$\downarrow$)} & \textbf{VG-LayerCAM (Ins$\uparrow$/Del$\downarrow$/$\Delta\uparrow$)} & \textbf{FGSM (.03)} & \textbf{PGD (.01)} & \textbf{PGD (.03)} \\
-\hline
-CLIP ViT-B/16 (Linear Probe) & \textbf{86.02} & \textbf{85.81} & 0.4751 / 0.3187 & 0.3970 / 0.3702 & 0.3504 / 0.4193 & 0.3554 / 0.4086 / $-0.0532$ & 16.20\% & 0.00\% & 0.00\% \\
-CLIP ViT-B/16 (Zero-Shot) & 82.16 & 81.36 & 0.4520 / 0.3086 & 0.3792 / 0.3639 & 0.3368 / 0.4010 & 0.3403 / 0.3923 / $-0.0520$ & 15.40\% & 0.00\% & 0.00\% \\
-ConvNeXt-Tiny (Modern CNN) & 79.92 & 79.83 & \textbf{0.5565} / 0.1895 & 0.4633 / 0.2673 & 0.4905 / 0.2942 & 0.5430 / 0.1846 / \textbf{+0.3584} & 6.00\% & 0.40\% & 0.00\% \\
-Swin-Tiny (ViT) & 79.44 & 79.35 & 0.5518 / 0.3980 & \textbf{0.4861} / 0.4509 & \textbf{0.5724} / 0.3859 & \textbf{0.5636} / 0.3089 / +0.2547 & 8.00\% & 0.00\% & 0.00\% \\
-EfficientNet-B0 (Mobile CNN) & 73.38 & 73.34 & 0.4436 / 0.1836 & 0.4172 / 0.1996 & 0.4134 / 0.1967 & 0.4008 / 0.1903 / +0.2105 & 7.20\% & 0.00\% & 0.00\% \\
-ResNet-50 (Classical CNN) & 71.14 & 70.28 & 0.3618 / \textbf{0.1293} & 0.3507 / \textbf{0.1340} & 0.3489 / \textbf{0.1359} & 0.2748 / \textbf{0.1107} / +0.1641 & \textbf{22.00\%} & \textbf{1.00\%} & \textbf{0.20\%} \\
-\hline
-\textbf{Adversarial Defense Configuration} & \textbf{Test Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Grad-CAM (Ins$\uparrow$/Del$\downarrow$)} & \textbf{GCAM $\Delta\text{AUC}\uparrow$} & \textbf{Adv CAM $\text{L1}\downarrow$} & \textbf{VG-LayerCAM (Ins$\uparrow$/Del$\downarrow$/$\Delta\uparrow$)} & \textbf{Adv CAM Sim$\uparrow$} & \textbf{PGD (.01)} & \textbf{PGD (.03)} \\
-\hline
-Swin-Tiny + Standard PGD-AT ($\beta=0.0$) & 77.60 & 77.44 & \textbf{0.5604} / 0.3862 & +0.1742 & 0.1828 & \textbf{0.5847} / 0.3173 / \textbf{+0.2674} & 0.5839 & 1.00\% & 0.00\% \\
-Swin-Tiny + Proposed SAC-PGD-AT ($\beta=0.1$) & \textbf{77.74} & \textbf{77.64} & 0.5594 / 0.3754 & +0.1841 & 0.1805 & 0.5726 / 0.3089 / +0.2637 & 0.6092 & 0.80\% & 0.00\% \\
-ConvNeXt-Tiny + Standard PGD-AT ($\beta=0.0$) & 66.86 & 66.82 & 0.4427 / 0.1786 & \textbf{+0.2641} & 0.0821 & 0.4316 / 0.1798 / +0.2518 & 0.9704 & \textbf{48.20\%} & \textbf{10.80\%} \\
-ConvNeXt-Tiny + Proposed SAC-PGD-AT ($\beta=0.1$) & 67.00 & 66.97 & 0.4417 / \textbf{0.1782} & +0.2635 & \textbf{0.0815} & 0.4307 / \textbf{0.1795} / +0.2512 & \textbf{0.9712} & \textbf{48.20\%} & \textbf{10.80\%} \\
-\hline
-\end{tabular}%
-}
-\end{table*}
-
-Table~\ref{tab:sun397_results} and Fig.~\ref{fig:sun397_curves} report the full six-architecture benchmark, VG-LayerCAM faithfulness, and SAC-PGD-AT evaluation on the 100-class SUN397 protocol ($5,000$ test images). Under fine-grained 100-way scene ambiguity, web-scale contrastive pretraining provides a decisive advantage: Linear-Probe CLIP ViT-B/16 achieves \textbf{86.02\%} test accuracy (Macro-F1: \textbf{85.81\%}), and Zero-Shot CLIP achieves \textbf{82.16\%}, outperforming ConvNeXt-Tiny (\textbf{79.92\%}, Macro-F1: 79.83\%, latency 6.59~ms), Swin-Tiny (79.44\%), EfficientNet-B0 (73.38\%), and ResNet-50 (71.14\%). Notably, among supervised vision backbones, modernized ConvNeXt-Tiny slightly surpasses Swin-Tiny ($+0.48\%$) while running nearly twice as fast. Moreover, VG-LayerCAM achieves the highest Faithfulness Gap on Swin-Tiny ($\Delta\text{AUC} = +0.2547$, lowering Deletion AUC from $0.3859$ to $0.3089$) and strong faithfulness on ConvNeXt-Tiny ($\Delta\text{AUC} = +0.3584$, Deletion AUC $0.1846$) and ResNet-50 (lowest Deletion AUC of $0.1107$).
+\input{tables/tab6_defense_s4_s5.tex}
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.57\textwidth,height=0.19\textheight,keepaspectratio]{figures/sun397_training_curves.png}\hfill
-\includegraphics[width=0.39\textwidth,height=0.19\textheight,keepaspectratio]{figures/sun397_robustness_pgd.png}\\[3pt]
-\includegraphics[width=0.72\textwidth,height=0.27\textheight,keepaspectratio]{figures/sun397_xai_grid_clip_linear.png}
-\caption{SUN397-100 benchmark results across all six architectures: validation learning curves with zero-shot CLIP shown as a horizontal dashed reference baseline (top-left), 10-step $\text{PGD-}L_\infty$ robustness degradation (top-right), and 5-column gradient-based visual explanations including our proposed VG-LayerCAM for Linear-Probe CLIP ViT-B/16 (bottom).}
-\label{fig:sun397_curves}
+\includegraphics[width=0.98\textwidth]{figures/fig4_pareto_frontier_defense.png}
+\caption{(a) Clean accuracy vs.\ post-defense VG-LayerCAM faithfulness ($\Delta\text{AUC}$) Pareto frontier across ResNet-50, ConvNeXt-Tiny, and Swin-Tiny: TRADES and MART collapse post-defense XAI by $32\%$--$70\%$, whereas SAC-PGD-AT occupies the upper-right Pareto frontier. (b) Complete $12/12$ strict-FP32 defended AutoAttack matrix ($N=1{,}000$, $\epsilon=0.03$) confirming zero gradient masking across all configurations.}
+\label{fig:pareto_defense}
 \end{figure*}
 
-As detailed in the bottom panel of Table~\ref{tab:sun397_results}, applying 2-step SAC-PGD-AT ($\beta=0.1$) on SUN397-100 reveals distinct architectural trade-offs under 100-way fine-grained supervision ($42.5$ training images per class). On ConvNeXt-Tiny, large $7\times7$ depthwise convolutional filters strongly fit the min-max adversarial boundary ($\lambda=0.5$ at $\epsilon=0.03$), trading clean accuracy ($79.92\% \to 67.00\%$) for a massive gain in multi-step PGD robustness: PGD ($\epsilon=0.01$) jumps from $0.40\%$ to \textbf{48.20\%} and PGD ($\epsilon=0.03$) jumps from $0.00\%$ to \textbf{10.80\%}, accompanied by a clean-vs-PGD CAM cosine similarity of \textbf{0.9712} (up from $0.9704$ at $\beta=0.0$). Conversely, on Swin-Tiny, windowed self-attention preserves higher clean accuracy ($77.74\%$ at $\beta=0.1$ vs.\ $77.60\%$ at $\beta=0.0$) and higher post-defense attribution faithfulness (VG-LayerCAM Insertion AUC \textbf{0.5726}, $\Delta\text{AUC} = \textbf{+0.2637}$), while lifting PGD ($\epsilon=0.01$) survival from $0.00\%$ to $0.80\%$ ($1.00\%$ at $\beta=0.0$) and increasing adversarial CAM cosine similarity from $0.5839$ ($\beta=0.0$) to \textbf{0.6092} ($\beta=0.1$).
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_sac_beta_ablation.png}
+\caption{Three-seed hyperparameter sweep of SAC-PGD-AT across $\beta \in \{0.0, 0.05, 0.1, 0.2\}$ on Intel Natural Scenes ($N=3{,}000$ PGD-10; $N=200$ CAM stability). Regularizing spatial energy boosts attribution consistency on ResNet-50 and dramatically reduces cross-seed Top-20\% IoU variance ($66\times$) on ConvNeXt-Tiny.}
+\label{fig:sac_ablation}
+\end{figure*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/adv_drift_swin_tiny_sac_pgd_at.png}
+\caption{Qualitative adversarial attention-drift suppression on Swin-Tiny comparing Clean Reference CAM, unprotected adversarial perturbation ($\epsilon=0.03$), standard PGD-AT ($\beta=0.0$), and proposed SAC-PGD-AT ($\beta=0.1$).}
+\label{fig:adv_drift_qual}
+\end{figure*}
+
+Table~\ref{tab:defense_s4_s5}, Fig.~\ref{fig:pareto_defense}(a), Fig.~\ref{fig:sac_ablation}, and Fig.~\ref{fig:adv_drift_qual} compare our 3-seed SAC-PGD-AT sweep ($\beta \in \{0.0, 0.05, 0.1, 0.2\}$) against canonical TRADES ($\beta=6.0$) and MART ($\beta=5.0$) under an identical 3-epoch fine-tuning budget. Four central findings emerge:
+\begin{enumerate}
+    \item \textbf{SAC-PGD-AT Suppresses Attribution Drift and Stabilizes Cross-Seed Variance:} On \textbf{ResNet-50}, $\beta=0.2$ outperforms standard PGD-AT ($\beta=0.0$) on every metric simultaneously: PGD-10 ($\epsilon=0.01/0.03/0.05$) rises from $20.96\%/7.87\%/4.15\%$ to $24.24\%/10.29\%/5.97\%$, while CAM Cosine ($0.8586 \to 0.8949$), Spearman $\rho$ ($0.7359 \to 0.8137$), and Top-20\% IoU ($0.4422 \to 0.5056$) all improve significantly ($p_{\text{Holm}}=0.0006$ on $N=400$ paired images). On \textbf{ConvNeXt-Tiny}, $\beta=0.2$ raises PGD-10 ($\epsilon=0.01$) from $83.71\%$ to $87.19\%$, PGD-10 ($\epsilon=0.03$) from $66.39\%$ to $68.06\%$, Spearman $\rho$ from $0.8922$ to $0.9517$ ($+0.0596$, $p_{\text{Holm}}=0.0008$), and Top-20\% IoU from $0.6717 \pm 0.1134$ to \textbf{$0.7590 \pm 0.0017$} ($+0.0873$, $p_{\text{Holm}}=0.0008$)---reducing cross-seed IoU standard deviation by \textbf{$66\times$}, while $\beta=0.1$ yields the highest clean accuracy ($92.57\%$) and post-defense faithfulness ($\Delta\text{AUC}=+0.2151$). On \textbf{Swin-Tiny}, SAC gains are targeted: $\beta=0.2$ significantly improves CAM Cosine ($0.7648 \to 0.7794$, $p_{\text{Holm}}=0.0248$) and raises post-defense $\Delta\text{AUC}$ to $+0.2138$ while keeping $93.73\%$ clean accuracy, whereas Spearman $\rho$ ($p_{\text{Holm}}=0.801$) and Top-20\% IoU ($p_{\text{Holm}}=0.187$) remain statistically tied with PGD-AT.
+    \item \textbf{Post-Defense XAI Faithfulness Collapse Under TRADES and MART:} A striking finding of Table~\ref{tab:defense_s4_s5} and Fig.~\ref{fig:pareto_defense}(a) is that TRADES and MART severely degrade post-defense clean XAI faithfulness ($\Delta\text{AUC}$) alongside clean accuracy:
+    \begin{itemize}
+        \item On \textbf{ResNet-50}, $\Delta\text{AUC}$ drops from $+0.1798$ (SAC $\beta=0.2$) to $+0.0609$ (TRADES, $-66\%$) and $+0.0640$ (MART, $-64\%$; $p_{\text{Holm}}=0.0006$).
+        \item On \textbf{ConvNeXt-Tiny}, $\Delta\text{AUC}$ falls from $+0.2151$ (SAC $\beta=0.1$) to $+0.1350$ (TRADES, $-37\%$) and $+0.1319$ (MART, $-39\%$; $p_{\text{Holm}}=0.0008$), while clean accuracy drops from $92.57\%$ to $87.80\%$ and $84.57\%$.
+        \item On \textbf{Swin-Tiny}, $\Delta\text{AUC}$ collapses from $+0.2138$ (SAC $\beta=0.2$) to $+0.0857$ (TRADES, $-60\%$) and $+0.0635$ (MART, $-70\%$; $p_{\text{Holm}}=0.0006$), accompanied by $9.0$--$13.7$ percentage-point clean accuracy losses ($84.74\%$ and $80.08\%$ vs.\ $93.73\%$).
+    \end{itemize}
+    Thus, although TRADES and MART achieve higher high-$\epsilon$ PGD accuracy and higher raw CAM overlap (because heavily smoothed feature representations respond weakly to both adversarial perturbations \emph{and} semantic pixel deletions), they sacrifice clean discriminative saliency. SAC-PGD-AT occupies the upper-right Pareto frontier, retaining $1.6\times$--$3.4\times$ higher post-defense XAI faithfulness and near-clean accuracy across all three backbones.
+\end{enumerate}
+
+\subsection{Complete $12/12$ Defended AutoAttack Verification (Session~S6)}
+
+\input{tables/tab7_defended_autoattack_s6.tex}
+
+Table~\ref{tab:defended_aa_s6} and Fig.~\ref{fig:pareto_defense}(b) verify all 12 backbone--defense pairs under strict-FP32 AutoAttack ($N=1{,}000$, $\epsilon=0.03$, 24 evaluated units total):
+\begin{itemize}
+    \item \textbf{Zero Gradient Masking Across All 12 Configurations:} On every model and defense, white-box AutoAttack Ensemble accuracy is strictly lower than black-box Square Attack ($74.93\%$--$88.40\%$), ruling out obfuscated gradients \cite{athalye2018obfuscated}.
+    \item \textbf{ConvNeXt-Tiny + SAC-PGD-AT Retains High Certified-Style Robustness:} On ConvNeXt-Tiny, SAC-PGD-AT ($\beta=0.2$) attains \textbf{$67.00\%$ AutoAttack Ensemble} (only $1.30$ percentage points below its $68.30\%$ PGD-10 accuracy), trailing TRADES ($70.47\%$) by just $3.47$ points while preserving $+4.77\%$ higher clean accuracy ($92.80\%$ vs.\ $88.03\%$) and $1.6\times$ higher post-defense XAI faithfulness.
+    \item \textbf{Architecture Dictates Defendability Under Fixed Budgets:} On Swin-Tiny, SAC-PGD-AT preserves $92.90\%$ clean accuracy and $36.90\%$ AutoAttack ($37.80\%$ for PGD-AT), whereas TRADES/MART push AutoAttack to $61.07\%/59.57\%$ at steep clean-accuracy and XAI cost. Most strikingly, on \textbf{ResNet-50}, the apparent $9.00\%$--$12.30\%$ PGD-10 accuracy across all four defenses collapses sharply under scale-invariant APGD-DLR and AutoAttack Ensemble ($0.15\%$ for PGD-AT, $0.70\%$ for SAC-PGD-AT, $1.33\%$ for TRADES, and $3.70\%$ for MART), confirming that modern depthwise-convolutional and hierarchical-attention backbones adapt far more rapidly to adversarial fine-tuning than classical residual bottlenecks.
+\end{itemize}
+
+\subsection{Large-Scale Generalization and Scope Boundary on SUN397-100}
+
+\input{tables/tab8_sun397_full.tex}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig6_sun397_benchmark.png}
+\caption{(a) Paradigm crossover between 6-class Intel Natural Scenes and 100-class SUN397-100 ($N=5{,}000$, 3 seeds): contrastive CLIP ViT-B/16 leads fine-grained 100-way classification while ConvNeXt-Tiny leads supervised vision backbones. (b) Per-seed SUN397-100 defense trajectories exposing a bimodal clean-versus-robust phase transition on ConvNeXt-Tiny under sparse 42.5-image/class supervision.}
+\label{fig:sun397}
+\end{figure*}
+
+Table~\ref{tab:sun397_full} and Fig.~\ref{fig:sun397} report the complete 3-seed SUN397-100 benchmark ($N=5{,}000$ test images; $N=500$ XAI; $N=1{,}000$ robustness):
+\begin{enumerate}
+    \item \textbf{Cross-Dataset Paradigm Crossover:} Under 100-class fine-grained scene ambiguity ($42.5$ training images per class), web-scale vision--language pretraining becomes decisive: \textbf{Linear-Probe CLIP} leads at $85.65 \pm 0.08\%$ (Macro-F1 $85.38\%$), followed by \textbf{ConvNeXt-Tiny} ($84.47 \pm 0.76\%$, leading all supervised vision backbones by $+3.61\%$ over Swin-Tiny), \textbf{Zero-Shot CLIP} ($82.16\%$), \textbf{Swin-Tiny} ($80.86 \pm 0.18\%$), \textbf{EfficientNet-B0} ($71.65 \pm 0.90\%$), and \textbf{ResNet-50} ($67.35 \pm 1.01\%$). Undefended PGD-10 ($\epsilon=0.03$) collapses to $0.00\%$--$0.13\%$ across all six models.
+    \item \textbf{Cross-Dataset Replication of VG-LayerCAM on Swin-Tiny:} On $N=500$ SUN397-100 images (Fig.~\ref{fig:xai_benchmark}(b)), VG-LayerCAM again ranks first on Swin-Tiny ($\Delta\text{AUC}=+0.2610$, Deletion AUC $0.3102$), significantly beating Grad-CAM ($+0.1170$, diff $+0.1440$), Grad-CAM++ ($+0.0184$, diff $+0.2426$), LayerCAM ($+0.1859$, diff $+0.0751$), and HiResCAM ($+0.1888$, diff $+0.0723$), all at $p_{\text{Holm}}=0.0005$. On ConvNeXt-Tiny, VG-LayerCAM achieves the lowest Deletion AUC ($0.2301$ vs.\ $0.2414$ for Grad-CAM) while Grad-CAM/HiResCAM edges ahead in net $\Delta\text{AUC}$ ($+0.3914$ vs.\ $+0.3739$, $p_{\text{Holm}}=0.0026$). On CLIP models, Grad-CAM again leads ($+0.1586$ and $+0.1494$).
+    \item \textbf{Honest Scope Boundary of Fixed-$\beta$ SAC-PGD-AT Under Sparse 100-Class Supervision:} As shown in Table~\ref{tab:sun397_full} (bottom panel) and Fig.~\ref{fig:sun397}(b), 3-seed adversarial fine-tuning on SUN397-100 reveals a sharp operating boundary. On ConvNeXt-Tiny, the 3-epoch, 2-step PGD regime sits directly on a \textbf{bimodal phase transition}: depending on random initialization, individual seeds converge either to a high-clean/low-robust basin ($\approx 81.5\%$ clean, $1.5\%$--$3.7\%$ PGD-10 at $\epsilon=0.03$) or to a robust basin ($\approx 72.0\%$--$72.8\%$ clean, $53\%$ PGD-10 at $\epsilon=0.01$, $16.0\%$--$16.3\%$ at $\epsilon=0.03$), yielding large cross-seed variance ($\pm 6.0\%$--$6.5\%$ PGD-10). Under this sparse 100-way setting, fixed $\beta=0.1$ does not surpass standard PGD-AT on ConvNeXt-Tiny ($7.17\%$ vs.\ $12.03\%$ PGD-10 at $\epsilon=0.03$), while on Swin-Tiny it slightly raises clean accuracy ($79.68\%$ vs.\ $79.47\%$) and post-defense $\Delta\text{AUC}$ ($+0.2947$ vs.\ $+0.2888$) at low absolute PGD-10 survival ($0.73\%$ vs.\ $1.07\%$).
+\end{enumerate}
 
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{The Accuracy--Faithfulness--Robustness Trilemma}
-Our cross-paradigm experiments demonstrate that optimizing a scene recognition backbone solely for top-1 clean accuracy obscures a fundamental three-way operational trade-off among predictive accuracy, spatial attribution faithfulness, and adversarial robustness. Across our six-architecture evaluation, no single paradigm dominates all three axes simultaneously: hierarchical Vision Transformers (Swin-Tiny, $94.40\%$ on Intel) and modernized depthwise ConvNets (ConvNeXt-Tiny, $93.82\%$ on Intel and $79.92\%$ on SUN397-100) excel in clean supervised discrimination, whereas web-scale contrastive Vision-Language Models (Linear-Probe CLIP ViT-B/16, $86.02\%$, and Zero-Shot CLIP, $82.16\%$) provide superior semantic generalization under 100-class fine-grained scene ambiguity. Conversely, classical residual bottlenecks (ResNet-50) achieve the lowest native Deletion AUC ($0.6071$ on Intel; $0.1293$ on SUN397-100) and the highest unprotected PGD survival prior to adversarial training, while lightweight mobile networks (EfficientNet-B0), despite offering a $6.8\times$ parameter reduction ($4.02$M parameters), collapse completely ($0.00\%$) under iterative 10-step $\text{PGD-}L_\infty$ ($\epsilon \ge 0.01$).
-
-A deeper architectural comparison explains why our proposed Variance-Gated LayerCAM (VG-LayerCAM) achieves the highest faithfulness gains on hierarchical local-window and depthwise-convolutional backbones, whereas first-order Grad-CAM scores higher on non-hierarchical global ViT patch grids (CLIP ViT-B/16). In hierarchical backbones such as Swin-Tiny and ConvNeXt-Tiny, the final stage operates on a spatially localized $7\times7$ feature grid ($C=768$) where individual channels specialize in distinct regional textures (e.g., alpine ice ridges, building facades, or forest canopy). When vanilla Grad-CAM applies uniform global average pooling across the $7\times7$ window grid on Swin-Tiny, positive and negative token gradients across shifted windows cancel out ($\Delta\text{AUC} = -0.0630$), whereas standard LayerCAM preserves element-wise positive gradients $\text{ReLU}(G_{k,i,j}^c)A_{k,i,j}$ but weights all 768 channels equally, allowing uninformative background channels to inject spatial noise. By gating element-wise positive spatial gradients with second-order gradient-energy channel weights $\hat{w}_k^c$ (Eq.~\ref{eq:vg_weights}), VG-LayerCAM selectively suppresses noisy background channels and lifts $\Delta\text{AUC}$ to $+0.1898$ on Swin-Tiny and $+0.2819$ on ConvNeXt-Tiny ($+0.2547$ and $+0.3584$ on SUN397-100). In contrast, CLIP ViT-B/16 maintains an isotropic $14\times14$ global patch grid throughout all 12 transformer blocks, where classification logits are computed solely from the global \texttt{[CLS]} token after a shared LayerNorm layer. Because pre-projection patch tokens in \texttt{resblocks[-1].ln\_1} contain both positive and negative signed coordinates that interact globally with the \texttt{[CLS]} attention head rather than encoding non-negative ReLU activations, half-wave rectifying raw token activations via $\text{ReLU}(A_{k,i,j})$ truncates negative-polarity semantic dimensions, making first-order channel-averaged Grad-CAM ($0.8312$ zero-shot and $0.7997$ linear-probe Insertion AUC) more suitable for isotropic global ViT encoders.
-
-Furthermore, comparing ConvNeXt-Tiny and Swin-Tiny under our proposed Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT) highlights how convolutional and self-attention inductive biases respond differently to min-max adversarial regularization across dataset scales. On 6-class Intel Natural Scenes, where each class is supported by nearly $2,000$ training images, both ConvNeXt-Tiny and Swin-Tiny absorb the $\epsilon=0.03$ SAC-PGD-AT constraint with minimal clean accuracy drop ($-3.05\%$ and $-0.93\%$, respectively) while achieving massive PGD ($\epsilon=0.03$) gains ($62.33\%$ on ConvNeXt-Tiny and $37.50\%$ on Swin-Tiny) and strong clean-vs-PGD attribution alignment ($\text{Sim} = 0.9872$ and $0.7945$). On the 100-class SUN397-100 benchmark ($42.5$ training images per class), however, the 100-way decision boundary is much more densely packed \cite{tsipras2019robustness,zhang2019theoretically}. Under 2-step SAC-PGD-AT, ConvNeXt-Tiny's translation-equivariant $7\times7$ depthwise convolutional kernels aggressively smooth local high-frequency texture gradients to enforce $L_\infty$-ball invariance, trading clean accuracy ($79.92\% \to 67.00\%$) for substantial multi-step PGD survival ($48.20\%$ at $\epsilon=0.01$ and $10.80\%$ at $\epsilon=0.03$, with $0.9712$ CAM cosine similarity). Conversely, Swin-Tiny's dynamic content-dependent window attention preserves fine-grained 100-class clean accuracy ($77.74\%$) and high post-defense explanation faithfulness ($\Delta\text{AUC} = +0.2637$, CAM similarity $0.6092$), demonstrating that ConvNeXt-Tiny is preferable when hard $L_\infty$ adversarial survival is paramount, whereas Swin-Tiny + SAC-PGD-AT provides a more balanced clean-accuracy and attribution-faithfulness operating point on fine-grained scene taxonomies.
+\subsection{Architectural Mechanisms Behind the Trilemma}
+Our multi-seed results expose a clear three-way trade-off linking clean generalization, attribution faithfulness, and adversarial robustness:
+\begin{itemize}
+    \item \textbf{Why VG-LayerCAM Excels on Shifted-Window and Depthwise Backbones but Needs $|A|$ Gating on CLIP:} In Swin-Tiny, shifted-window self-attention routes discriminative gradients through localized $7\times7$ token clusters with mixed signs across windows; uniform spatial averaging in Grad-CAM cancels these signals ($\Delta\text{AUC}=-0.0993$ on Intel), whereas VG-LayerCAM retains element-wise positive gradients and filters noisy channels via squared gradient energy ($+0.1984$ Intel, $+0.2610$ SUN397). In contrast, CLIP ViT-B/16 processes an isotropic $14\times14$ token grid where pre-projection LayerNorm activations are zero-mean and signed; applying $\text{ReLU}(A)$ discards half of the semantic signal, whereas replacing $\text{ReLU}(A)$ with $|A|$ immediately recovers $+0.1647$ $\Delta\text{AUC}$ (Table~\ref{tab:xai_diagnostics}(c)).
+    \item \textbf{Why TRADES and MART Erode Post-Defense XAI Faithfulness:} Heavy KL-divergence logit matching ($\beta_{\text{TRADES}}=6.0$, $\beta_{\text{MART}}=5.0$) flattens the input--output sensitivity landscape globally. While flattening resists $L_\infty$ noise and increases clean-vs-adversarial CAM overlap, it also dulls probability drop under progressive Deletion of truly salient regions, driving post-defense $\Delta\text{AUC}$ down by $32\%$--$70\%$. SAC-PGD-AT instead keeps cross-entropy supervision sharp while explicitly anchoring spatial energy maps, preserving both clean decision confidence and localized faithfulness.
+    \item \textbf{Why Architecture Controls Adversarial Adaptability:} Under identical 3-epoch budgets, ConvNeXt-Tiny's large $7\times7$ depthwise kernels and LayerNorm structure absorb $L_\infty$ regularization rapidly ($67.00\%$--$70.47\%$ AutoAttack), whereas ResNet-50's BatchNorm-coupled $3\times3$ bottlenecks collapse to $0.15\%$--$3.70\%$ AutoAttack, confirming that architectural choice outweighs defense loss tuning under constrained compute.
+\end{itemize}
 
 \subsection{Practical Deployment Guidelines and Limitations}
-Based on our empirical findings, we formulate three practical guidelines: (1) avoid standard Grad-CAM on shifted-window ViTs; use \textbf{VG-LayerCAM}, \textbf{LayerCAM}, or \textbf{Grad-CAM++} to prevent spatial pooling dilution; (2) audit label-smoothed classifiers with multi-step \textbf{$\text{PGD-}L_\infty$} on class-stratified subsets rather than single-step FGSM or $\text{FGSM}_{\text{pred}}$, which suffer from curved loss-surface overshooting; and (3) employ \textbf{SAC-PGD-AT} ($\beta \in [0.05, 0.2]$) to jointly harden classification accuracy and spatial attribution stability. As a compute-constrained limitation, our SUN397 evaluation uses a deterministic 100-class subset ($5,000$ test images) with 200 stratified test images for XAI faithfulness and 500 for adversarial robustness, and evaluates CLIP via zero-shot and linear probing rather than full end-to-end multimodal contrastive fine-tuning.
+From these empirical patterns, we distill four actionable rules for practitioners: (1) choose \textbf{ConvNeXt-Tiny} when balancing speed ($6.30$~ms), clean accuracy, XAI faithfulness, and adversarial resilience, and \textbf{Linear-Probe CLIP} when 100-class semantic breadth outweighs white-box robustness; (2) pair \textbf{Swin-Tiny} and \textbf{ConvNeXt-Tiny} with \textbf{VG-LayerCAM}, \textbf{EfficientNet-B0} with \textbf{HiResCAM}, and \textbf{CLIP ViT-B/16} with signed \textbf{Grad-CAM} or $|A|$-gated VG-LayerCAM; (3) never rely on single-step FGSM or $\text{FGSM}_{\text{pred}}$ for robustness benchmarking---audit defenses with strict-FP32 \textbf{AutoAttack}; and (4) prefer \textbf{SAC-PGD-AT} ($\beta \in [0.1, 0.2]$) when post-defense explainability and clean accuracy must remain high alongside strong robustness, reserving TRADES/MART for settings that tolerate substantial clean-accuracy and XAI faithfulness losses.
+
+Three limitations frame the scope of this work honestly: (i) in Session~S6, all 12 backbone--defense pairs are verified under strict-FP32 AutoAttack, with 3-seed averages on ConvNeXt/Swin TRADES/MART and ResNet-50 TRADES, 2 seeds on ResNet-50 PGD-AT/MART, and 1 seed (Seed~0) on the remaining SAC/PGD-AT cells due to GPU quota budgets; (ii) our CLIP evaluation focuses on zero-shot prompting and linear probing rather than end-to-end unsupervised adversarial fine-tuning \cite{schlarmann2024robust}; and (iii) on sparse 100-class SUN397-100, fixed $\beta=0.1$ under 3 epochs does not consistently outperform PGD-AT, indicating that warm-up or curriculum scheduling of $\beta$ is needed for high-cardinality, low-shot taxonomies.
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
-This paper presented a unified benchmark and methodological framework comparing classical CNNs (ResNet-50, EfficientNet-B0), a modernized ConvNet (ConvNeXt-Tiny), a hierarchical Vision Transformer (Swin-Tiny), and a Vision-Language Model (CLIP ViT-B/16) across Intel Natural Scenes and SUN397-100. We proposed \textbf{Variance-Gated LayerCAM (VG-LayerCAM)} to suppress channel noise while preserving fine-grained token attribution, and \textbf{Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT)} to curb adversarial attention drift in a single forward pass.
 
-In future work, we will extend VG-LayerCAM and SAC-PGD-AT from holistic scene categorization to \textbf{natural language-driven, open-vocabulary object detection and visual grounding} using architectures such as Grounding DINO \cite{liu2024grounding}, enabling text-conditioned spatial attribution and adversarial defense against patch and multi-objective attacks \cite{tang2024adversarial,sun2023multiobjective}.
+We presented a strict-FP32, multi-seed cross-paradigm study of explainable and adversarially robust scene recognition across CNNs, ConvNeXt-Tiny, Swin-Tiny, and CLIP ViT-B/16 on Intel Natural Scenes and SUN397-100. Our proposed \textbf{VG-LayerCAM} resolves spatial pooling dilution and channel clutter on hierarchical backbones, ranking first on Swin-Tiny across both datasets ($p_{\text{Holm}}<10^{-3}$) and passing Adebayo parameter-randomization sanity checks, while our CLIP gating diagnostic identifies and fixes signed LayerNorm truncation. Our proposed \textbf{SAC-PGD-AT} suppresses adversarial attention drift in a single forward pass, reduces cross-seed Top-20\% CAM IoU variance by $66\times$ on ConvNeXt-Tiny, achieves $67.00\%$ verified AutoAttack accuracy with zero gradient masking, and preserves $1.6\times$--$3.4\times$ higher post-defense XAI faithfulness than TRADES and MART.
+
+Future work will explore curriculum-scheduled $\beta(t)$ regularization to stabilize SAC-PGD-AT on high-cardinality benchmarks such as full 397-class SUN397 and Places365, integrate $|A|$-gated VG-LayerCAM with unsupervised adversarial CLIP fine-tuning \cite{schlarmann2024robust}, and extend attribution-consistent defenses to open-vocabulary visual grounding and detection architectures \cite{liu2024grounding,tang2024adversarial,sun2023multiobjective}.
 
 \FloatBarrier
 
@@ -477,11 +393,14 @@ In future work, we will extend VG-LayerCAM and SAC-PGD-AT from holistic scene ca
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this manuscript, the authors used AI-assisted language and coding tools to improve readability, verify LaTeX formatting, and automate statistical table generation from logged experimental outputs. After using these tools, the authors reviewed and verified all experimental numbers, derivations, citations, and text, and take full responsibility for the content of the published article.
+
 \section*{Data availability}
-All source code, dataset split manifests, logged JSON results, automated LaTeX table generators, and interactive Gradio demo files are openly available at \url{https://github.com/matiur-rahman1/explainable-scene-recognition}.
+All PyTorch training and evaluation scripts, dataset split manifests, raw per-seed JSON logs, statistical bootstrap CSV files, and LaTeX table/figure generation scripts are publicly available at \url{https://github.com/matiur-rahman1/explainable-scene-recognition}.
 
 \section*{Acknowledgments}
-The authors thank the anonymous reviewers for their constructive comments and acknowledge the cloud GPU computing resources provided by Kaggle and Google Colab.
+The authors thank the anonymous reviewers for their constructive feedback and acknowledge the cloud GPU computing resources provided by Kaggle.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

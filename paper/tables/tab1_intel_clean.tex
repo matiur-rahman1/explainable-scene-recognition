@@ -1,0 +1,19 @@
+\begin{table*}[t!]
+\centering
+\caption{Multi-seed ($s \in \{0, 1, 2\}$) clean classification performance and FP32 inference efficiency across six architectural configurations on the full Intel Natural Scenes test set ($N=3{,}000$; Mean $\pm$ Std).}
+\label{tab:intel_clean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Architecture} & \textbf{Paradigm} & \textbf{Test Acc. (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Weighted-F1 (\%)} & \textbf{Params (M)} & \textbf{FP32 Latency (ms)} \\
+\midrule
+Swin-Tiny & Hierarchical Shifted-Window ViT & \textbf{94.40 $\pm$ 0.19} & \textbf{94.50 $\pm$ 0.20} & \textbf{94.38 $\pm$ 0.20} & 27.52 & 12.12 \\
+ConvNeXt-Tiny & Modernized ConvNet ($7{\times}7$ DW) & 94.27 $\pm$ 0.09 & 94.40 $\pm$ 0.12 & 94.26 $\pm$ 0.10 & 27.82 & 6.30 \\
+ResNet-50 & Classical Residual CNN & 94.19 $\pm$ 0.09 & 94.31 $\pm$ 0.09 & 94.16 $\pm$ 0.09 & 23.52 & \textbf{6.02} \\
+CLIP ViT-B/16 (Linear) & Contrastive VLM (Linear Probe) & 94.01 $\pm$ 0.09 & 94.15 $\pm$ 0.08 & 93.99 $\pm$ 0.09 & 86.20 & 16.68 \\
+EfficientNet-B0 & Mobile Inverted-Residual CNN & 93.69 $\pm$ 0.28 & 93.81 $\pm$ 0.27 & 93.66 $\pm$ 0.29 & \textbf{4.02} & 8.40 \\
+CLIP ViT-B/16 (Zero-Shot) & Contrastive VLM (5-Prompt Zero-Shot) & 92.70 $\pm$ 0.00 & 92.80 $\pm$ 0.00 & 92.65 $\pm$ 0.00 & 86.19 & 16.68 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

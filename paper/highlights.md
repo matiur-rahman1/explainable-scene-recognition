@@ -1,7 +1,7 @@
-# Research Highlights (Neurocomputing — Strictly <= 85 Characters Each)
+# Research Highlights (Elsevier Neurocomputing — Strictly <= 85 Characters Each)
 
-- Unified scene benchmark of CNNs, ConvNeXt, Swin-Tiny, and CLIP ViT-B/16.
-- Variance-Gated LayerCAM suppresses channel noise in ViT and VLM heatmaps.
-- Spatial Attribution-Consistent PGD-AT curbs adversarial attention drift.
-- Diagnoses single-step FGSM overshooting vs. monotonic 10-step PGD-Linf.
-- Reproducible multi-seed evaluation on Intel Scenes and 100-class SUN397.
+- Six-architecture strict-FP32 scene benchmark on Intel Scenes and SUN397-100.
+- VG-LayerCAM ranks first on Swin-Tiny and passes Adebayo sanity checks.
+- Signed |A| gating resolves LayerNorm truncation on CLIP ViT-B/16 heatmaps.
+- SAC-PGD-AT preserves 1.6x–3.4x higher XAI faithfulness than TRADES and MART.
+- Complete 12/12 defended AutoAttack matrix verifies zero gradient masking.

@@ -1,0 +1,59 @@
+claim_metric,json_value,source_json,status
+S1-train Intel Swin-Tiny Clean Acc,94.40,s1_train_full_intel_6models_summary.json,PASS
+S1-train Intel ConvNeXt-Tiny Clean Acc,94.27,s1_train_full_intel_6models_summary.json,PASS
+S1-train Intel ResNet-50 Clean Acc,94.19,s1_train_full_intel_6models_summary.json,PASS
+S1-train Intel CLIP-Linear Clean Acc,94.01,s1_train_full_intel_6models_summary.json,PASS
+S1-train Intel EfficientNet-B0 Clean Acc,93.69,s1_train_full_intel_6models_summary.json,PASS
+S1-train Intel CLIP-ZS Clean Acc,92.70,s1_train_full_intel_6models_summary.json,PASS
+S1-train ConvNeXt Latency ms,6.30,s1_train_full_intel_6models_summary.json,PASS
+S1-train Swin Latency ms,12.12,s1_train_full_intel_6models_summary.json,PASS
+S1-train ResNet-50 Latency ms,6.02,s1_train_full_intel_6models_summary.json,PASS
+S1a ConvNeXt PGD-10(.01),11.50,s1_pgd_full_intel_6models_summary.json,PASS
+S1a ResNet-50 PGD-10(.01),5.91,s1_pgd_full_intel_6models_summary.json,PASS
+S1a ResNet-50 PGD-10(.03),1.34,s1_pgd_full_intel_6models_summary.json,PASS
+S1b Swin PGD-10(.01),4.32,s1_pgd_full_intel_6models_summary.json,PASS
+S1b Canonical CLIP-ZS Clean,92.70,s1_pgd_full_intel_6models_summary.json,PASS
+S1b Canonical CLIP-ZS FGSM(.05),50.90,s1_pgd_full_intel_6models_summary.json,PASS
+S2 Undefended AutoAttack All-6,0.00,s2_autoattack_summary.json,PASS
+S2 Swin Square Attack,77.97,s2_autoattack_summary.json,PASS
+S2 EffNet Square Attack,31.80,s2_autoattack_summary.json,PASS
+S3 ResNet LS=0 FGSM_pred(.01),61.20,s3_ls_ablation_summary.json,PASS
+S3 ResNet LS=0 FGSM_pred(.03),65.05,s3_ls_ablation_summary.json,PASS
+S3 EffNet LS=0 FGSM_pred(.01),16.58,s3_ls_ablation_summary.json,PASS
+S3 EffNet LS=0 FGSM_pred(.03),41.75,s3_ls_ablation_summary.json,PASS
+S4 ResNet SAC b0.2 PGD(.03),10.29,s4_sac_summary.json,PASS
+S4 ResNet SAC b0.2 CAM Cos,0.8949,s4_sac_summary.json,PASS
+S4 ResNet SAC b0.2 Top20 IoU,0.5056,s4_sac_summary.json,PASS
+S4 ConvNeXt PGD-AT Top20 IoU,0.6717,s4_sac_summary.json,PASS
+S4 ConvNeXt SAC b0.2 Top20 IoU,0.7590,s4_sac_summary.json,PASS
+S4 ConvNeXt SAC b0.2 PGD(.01),87.19,s4_sac_summary.json,PASS
+S4 ConvNeXt SAC b0.1 dAUC,+0.2151,s4_sac_summary.json,PASS
+S4 Swin SAC b0.2 dAUC,+0.2138,s4_sac_summary.json,PASS
+S5 ResNet TRADES dAUC,+0.0609,s5_baselines_summary.json,PASS
+S5 ResNet MART dAUC,+0.0640,s5_baselines_summary.json,PASS
+S5 ConvNeXt TRADES dAUC,+0.1350,s5_baselines_summary.json,PASS
+S5 ConvNeXt MART dAUC,+0.1319,s5_baselines_summary.json,PASS
+S5 Swin TRADES dAUC,+0.0857,s5_baselines_summary.json,PASS
+S5 Swin MART dAUC,+0.0635,s5_baselines_summary.json,PASS
+S6 ConvNeXt PGD-AT AA,67.10,s6_defended_autoattack_summary.json,PASS
+S6 ConvNeXt SAC b0.2 AA,67.00,s6_defended_autoattack_summary.json,PASS
+S6 ConvNeXt TRADES AA,70.47,s6_defended_autoattack_summary.json,PASS
+S6 ConvNeXt MART AA,68.90,s6_defended_autoattack_summary.json,PASS
+S6 Swin SAC b0.2 AA,36.90,s6_defended_autoattack_summary.json,PASS
+S6 Swin TRADES AA,61.07,s6_defended_autoattack_summary.json,PASS
+S6 ResNet PGD-AT AA,0.15,s6_defended_autoattack_summary.json,PASS
+S6 ResNet SAC b0.2 AA,0.70,s6_defended_autoattack_summary.json,PASS
+S6 ResNet MART AA,3.70,s6_defended_autoattack_summary.json,PASS
+S7 Swin VG-LayerCAM dAUC,+0.1984,s7_xai_summary.json,PASS
+S7 Swin Grad-CAM dAUC,-0.0993,s7_xai_summary.json,PASS
+S7 ConvNeXt VG-LayerCAM dAUC,+0.3158,s7_xai_summary.json,PASS
+S7 EffNet HiResCAM dAUC,+0.2404,s7_xai_summary.json,PASS
+S7 CLIP-ZS Grad-CAM dAUC,+0.1080,s7_xai_summary.json,PASS
+S7 Diag CLIP ReLU Gate dAUC,-0.0603,s7_xai_diagnostics_intel_seed0.json,PASS
+S7 Diag CLIP |A| Gate dAUC,+0.1044,s7_xai_diagnostics_intel_seed0.json,PASS
+S8 SUN397 CLIP-Linear Clean,85.65,s8_sun397_summary.json,PASS
+S8 SUN397 ConvNeXt Clean,84.47,s8_sun397_summary.json,PASS
+S8 SUN397 Swin Clean,80.86,s8_sun397_summary.json,PASS
+S8 SUN397 Swin VG-LayerCAM dAUC,+0.2610,s8_sun397_summary.json,PASS
+S8 SUN397 ConvNeXt PGD-AT PGD(.03),12.03,s8_sun397_summary.json,PASS
+S8 SUN397 ConvNeXt SAC b0.1 PGD(.03),7.17,s8_sun397_summary.json,PASS

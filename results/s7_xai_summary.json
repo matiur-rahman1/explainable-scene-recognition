@@ -1,5 +1,6 @@
 {
   "session_id": "S7",
+  "clip_zeroshot_canonical_prompts_v2": true,
   "completed_units": [
     "s7_xai_intel_resnet50_seed0",
     "s7_xai_intel_efficientnet_b0_seed0",
@@ -582,114 +583,114 @@
     "clip_zeroshot": {
       "gradcam": {
         "insertion_auc": {
-          "mean": 0.7913,
-          "std": 0.1604
+          "mean": 0.7974,
+          "std": 0.1506
         },
         "deletion_auc": {
-          "mean": 0.6841,
-          "std": 0.2151
+          "mean": 0.6894,
+          "std": 0.2086
         },
         "delta_auc": {
-          "mean": 0.1072,
-          "std": 0.147
+          "mean": 0.108,
+          "std": 0.1426
         }
       },
       "gradcam++": {
         "insertion_auc": {
-          "mean": 0.7454,
-          "std": 0.1806
+          "mean": 0.751,
+          "std": 0.1709
         },
         "deletion_auc": {
-          "mean": 0.7257,
-          "std": 0.1965
+          "mean": 0.7352,
+          "std": 0.1905
         },
         "delta_auc": {
-          "mean": 0.0197,
-          "std": 0.1286
+          "mean": 0.0157,
+          "std": 0.1198
         }
       },
       "layercam": {
         "insertion_auc": {
-          "mean": 0.7133,
-          "std": 0.2033
+          "mean": 0.7123,
+          "std": 0.197
         },
         "deletion_auc": {
-          "mean": 0.7695,
-          "std": 0.1796
+          "mean": 0.7773,
+          "std": 0.1668
         },
         "delta_auc": {
-          "mean": -0.0562,
-          "std": 0.1276
+          "mean": -0.065,
+          "std": 0.1239
         }
       },
       "vg_layercam": {
         "insertion_auc": {
-          "mean": 0.7077,
-          "std": 0.2039
+          "mean": 0.7121,
+          "std": 0.1978
         },
         "deletion_auc": {
-          "mean": 0.7675,
-          "std": 0.1748
+          "mean": 0.7739,
+          "std": 0.1641
         },
         "delta_auc": {
-          "mean": -0.0598,
-          "std": 0.1383
+          "mean": -0.0618,
+          "std": 0.1382
         }
       },
       "hirescam": {
         "insertion_auc": {
-          "mean": 0.7063,
-          "std": 0.2078
+          "mean": 0.7058,
+          "std": 0.2017
         },
         "deletion_auc": {
-          "mean": 0.7708,
-          "std": 0.1774
+          "mean": 0.7801,
+          "std": 0.164
         },
         "delta_auc": {
-          "mean": -0.0645,
-          "std": 0.1377
+          "mean": -0.0743,
+          "std": 0.1329
         }
       },
       "xgradcam": {
         "insertion_auc": {
-          "mean": 0.7325,
-          "std": 0.1899
+          "mean": 0.739,
+          "std": 0.1814
         },
         "deletion_auc": {
-          "mean": 0.7373,
-          "std": 0.1894
+          "mean": 0.7447,
+          "std": 0.1806
         },
         "delta_auc": {
-          "mean": -0.0048,
-          "std": 0.1315
+          "mean": -0.0057,
+          "std": 0.126
         }
       },
       "scorecam": {
         "insertion_auc": {
-          "mean": 0.7186,
-          "std": 0.1981
+          "mean": 0.7247,
+          "std": 0.1882
         },
         "deletion_auc": {
-          "mean": 0.7474,
-          "std": 0.1781
+          "mean": 0.7533,
+          "std": 0.1713
         },
         "delta_auc": {
-          "mean": -0.0288,
-          "std": 0.1373
+          "mean": -0.0285,
+          "std": 0.1349
         }
       },
       "random": {
         "insertion_auc": {
-          "mean": 0.716,
-          "std": 0.1853
+          "mean": 0.7207,
+          "std": 0.1772
         },
         "deletion_auc": {
-          "mean": 0.7172,
-          "std": 0.1822
+          "mean": 0.7229,
+          "std": 0.1732
         },
         "delta_auc": {
-          "mean": -0.0013,
-          "std": 0.082
+          "mean": -0.0022,
+          "std": 0.0811
         }
       }
     }

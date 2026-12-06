@@ -5,12 +5,20 @@
   "model": "clip_zeroshot",
   "backbone_id": "open_clip:ViT-B-16/openai",
   "seed": 1,
-  "checkpoint_source": "open_clip_ViT-B-16_openai_5prompt_zeroshot",
+  "canonical_prompts_v2": true,
+  "prompt_templates": [
+    "a photo of a {}.",
+    "a photo of the {} scene.",
+    "an image of a {}.",
+    "a natural scene showing {}.",
+    "a photograph of a {} environment."
+  ],
+  "checkpoint_source": "open_clip_ViT-B-16_openai_canonical_5prompt_s1_train_b",
   "environment": {
-    "session_id": "Wave1_BatchB_S1bCLIP_S2_S7",
+    "session_id": "Wave2_OptionB_Polish_clip_and_r50_s6",
     "environment": "kaggle",
-    "git_commit": "919c08f",
-    "timestamp_utc": "2026-11-22T08:27:43.841275+00:00",
+    "git_commit": "4015ec1",
+    "timestamp_utc": "2026-12-05T08:10:32.754350+00:00",
     "python_version": "3.13.16",
     "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
     "torch_version": "2.11.0+cu130",
@@ -23,27 +31,27 @@
     "gpu_vram_gb": 14.56
   },
   "num_test_images": 3000,
-  "clean_accuracy": 0.9133,
+  "clean_accuracy": 0.927,
   "fgsm_accuracy": {
-    "0.0": 0.9133,
-    "0.01": 0.417,
-    "0.03": 0.4303,
-    "0.05": 0.4883
+    "0.0": 0.927,
+    "0.01": 0.4347,
+    "0.03": 0.45,
+    "0.05": 0.509
   },
   "fgsm_pred_accuracy": {
-    "0.0": 0.9133,
-    "0.01": 0.4887,
-    "0.03": 0.5013,
-    "0.05": 0.554
+    "0.0": 0.927,
+    "0.01": 0.4953,
+    "0.03": 0.5097,
+    "0.05": 0.5637
   },
   "pgd_accuracy": {
-    "0.0": 0.9133,
+    "0.0": 0.927,
     "0.01": 0.0,
     "0.03": 0.0,
     "0.05": 0.0
   },
   "pgd_correct_counts": {
-    "0.0": 2740,
+    "0.0": 2781,
     "0.01": 0,
     "0.03": 0,
     "0.05": 0

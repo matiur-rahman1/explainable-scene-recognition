@@ -1,12 +1,26 @@
 {
   "session_id": "S6",
+  "total_cells_covered": 12,
+  "total_cells_target": 12,
   "completed_units": [
+    "s6_aa_intel_resnet50_pgd_at_seed0",
+    "s6_aa_intel_resnet50_pgd_at_seed1",
+    "s6_aa_intel_resnet50_sac_b0p2_seed0",
+    "s6_aa_intel_resnet50_trades_seed0",
+    "s6_aa_intel_resnet50_trades_seed1",
+    "s6_aa_intel_resnet50_trades_seed2",
+    "s6_aa_intel_resnet50_mart_seed0",
+    "s6_aa_intel_resnet50_mart_seed1",
+    "s6_aa_intel_convnext_tiny_pgd_at_seed0",
+    "s6_aa_intel_convnext_tiny_sac_b0p2_seed0",
     "s6_aa_intel_convnext_tiny_trades_seed0",
     "s6_aa_intel_convnext_tiny_trades_seed1",
     "s6_aa_intel_convnext_tiny_trades_seed2",
     "s6_aa_intel_convnext_tiny_mart_seed0",
     "s6_aa_intel_convnext_tiny_mart_seed1",
     "s6_aa_intel_convnext_tiny_mart_seed2",
+    "s6_aa_intel_swin_tiny_pgd_at_seed0",
+    "s6_aa_intel_swin_tiny_sac_b0p2_seed0",
     "s6_aa_intel_swin_tiny_trades_seed0",
     "s6_aa_intel_swin_tiny_trades_seed1",
     "s6_aa_intel_swin_tiny_trades_seed2",
@@ -15,13 +29,231 @@
     "s6_aa_intel_swin_tiny_mart_seed2"
   ],
   "aggregated": {
-    "resnet50": {},
-    "convnext_tiny": {
+    "resnet50": {
+      "pgd_at": {
+        "num_seeds": 2,
+        "seeds": [
+          0,
+          1
+        ],
+        "clean_accuracy": {
+          "mean": 0.9375,
+          "std": 0.0005
+        },
+        "fgsm_accuracy": {
+          "mean": 0.7505,
+          "std": 0.0055
+        },
+        "pgd10_accuracy": {
+          "mean": 0.09,
+          "std": 0.006
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.0325,
+          "std": 0.0065
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.0065,
+          "std": 0.0025
+        },
+        "square_accuracy": {
+          "mean": 0.7855,
+          "std": 0.0195
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.0015,
+          "std": 0.0005
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 1,
+        "seeds": [
+          0
+        ],
+        "clean_accuracy": {
+          "mean": 0.927,
+          "std": 0.0
+        },
+        "fgsm_accuracy": {
+          "mean": 0.771,
+          "std": 0.0
+        },
+        "pgd10_accuracy": {
+          "mean": 0.123,
+          "std": 0.0
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.039,
+          "std": 0.0
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.02,
+          "std": 0.0
+        },
+        "square_accuracy": {
+          "mean": 0.78,
+          "std": 0.0
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.007,
+          "std": 0.0
+        }
+      },
       "trades": {
         "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "clean_accuracy": {
+          "mean": 0.9257,
+          "std": 0.0017
+        },
+        "fgsm_accuracy": {
+          "mean": 0.744,
+          "std": 0.0073
+        },
+        "pgd10_accuracy": {
+          "mean": 0.0977,
+          "std": 0.0017
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.037,
+          "std": 0.0022
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.0183,
+          "std": 0.0038
+        },
+        "square_accuracy": {
+          "mean": 0.758,
+          "std": 0.0149
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.0133,
+          "std": 0.0033
+        }
+      },
+      "mart": {
+        "num_seeds": 2,
+        "seeds": [
+          0,
+          1
+        ],
+        "clean_accuracy": {
+          "mean": 0.911,
+          "std": 0.002
+        },
+        "fgsm_accuracy": {
+          "mean": 0.7535,
+          "std": 0.0065
+        },
+        "pgd10_accuracy": {
+          "mean": 0.1115,
+          "std": 0.0045
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.0505,
+          "std": 0.0065
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.0535,
+          "std": 0.0045
+        },
+        "square_accuracy": {
+          "mean": 0.7505,
+          "std": 0.0185
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.037,
+          "std": 0.006
+        }
+      }
+    },
+    "convnext_tiny": {
+      "pgd_at": {
+        "num_seeds": 1,
+        "seeds": [
+          0
+        ],
+        "clean_accuracy": {
+          "mean": 0.925,
+          "std": 0.0
+        },
+        "fgsm_accuracy": {
+          "mean": 0.735,
+          "std": 0.0
+        },
+        "pgd10_accuracy": {
+          "mean": 0.686,
+          "std": 0.0
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.673,
+          "std": 0.0
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.689,
+          "std": 0.0
+        },
+        "square_accuracy": {
+          "mean": 0.884,
+          "std": 0.0
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.671,
+          "std": 0.0
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 1,
+        "seeds": [
+          0
+        ],
+        "clean_accuracy": {
+          "mean": 0.928,
+          "std": 0.0
+        },
+        "fgsm_accuracy": {
+          "mean": 0.734,
+          "std": 0.0
+        },
+        "pgd10_accuracy": {
+          "mean": 0.683,
+          "std": 0.0
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.672,
+          "std": 0.0
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.692,
+          "std": 0.0
+        },
+        "square_accuracy": {
+          "mean": 0.883,
+          "std": 0.0
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.67,
+          "std": 0.0
+        }
+      },
+      "trades": {
+        "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
         "clean_accuracy": {
           "mean": 0.8803,
           "std": 0.0017
+        },
+        "fgsm_accuracy": {
+          "mean": 0.7403,
+          "std": 0.0062
         },
         "pgd10_accuracy": {
           "mean": 0.7163,
@@ -46,9 +278,18 @@
       },
       "mart": {
         "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
         "clean_accuracy": {
           "mean": 0.845,
           "std": 0.0131
+        },
+        "fgsm_accuracy": {
+          "mean": 0.719,
+          "std": 0.0155
         },
         "pgd10_accuracy": {
           "mean": 0.7027,
@@ -73,11 +314,88 @@
       }
     },
     "swin_tiny": {
+      "pgd_at": {
+        "num_seeds": 1,
+        "seeds": [
+          0
+        ],
+        "clean_accuracy": {
+          "mean": 0.93,
+          "std": 0.0
+        },
+        "fgsm_accuracy": {
+          "mean": 0.833,
+          "std": 0.0
+        },
+        "pgd10_accuracy": {
+          "mean": 0.505,
+          "std": 0.0
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.427,
+          "std": 0.0
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.434,
+          "std": 0.0
+        },
+        "square_accuracy": {
+          "mean": 0.842,
+          "std": 0.0
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.378,
+          "std": 0.0
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 1,
+        "seeds": [
+          0
+        ],
+        "clean_accuracy": {
+          "mean": 0.929,
+          "std": 0.0
+        },
+        "fgsm_accuracy": {
+          "mean": 0.841,
+          "std": 0.0
+        },
+        "pgd10_accuracy": {
+          "mean": 0.492,
+          "std": 0.0
+        },
+        "apgd_ce_accuracy": {
+          "mean": 0.411,
+          "std": 0.0
+        },
+        "apgd_dlr_accuracy": {
+          "mean": 0.428,
+          "std": 0.0
+        },
+        "square_accuracy": {
+          "mean": 0.838,
+          "std": 0.0
+        },
+        "autoattack_ensemble_accuracy": {
+          "mean": 0.369,
+          "std": 0.0
+        }
+      },
       "trades": {
         "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
         "clean_accuracy": {
           "mean": 0.8483,
           "std": 0.0069
+        },
+        "fgsm_accuracy": {
+          "mean": 0.6537,
+          "std": 0.0046
         },
         "pgd10_accuracy": {
           "mean": 0.629,
@@ -102,9 +420,18 @@
       },
       "mart": {
         "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
         "clean_accuracy": {
           "mean": 0.8073,
           "std": 0.0034
+        },
+        "fgsm_accuracy": {
+          "mean": 0.648,
+          "std": 0.0062
         },
         "pgd10_accuracy": {
           "mean": 0.6233,

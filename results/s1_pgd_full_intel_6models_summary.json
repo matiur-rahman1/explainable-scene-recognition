@@ -3,6 +3,7 @@
   "dataset": "intel",
   "num_test_images": 3000,
   "attack_precision": "FP32 (no AMP)",
+  "clip_zeroshot_canonical_prompts_v2": true,
   "completed_units": [
     "s1a_pgd_full_intel_resnet50_seed0",
     "s1a_pgd_full_intel_resnet50_seed1",
@@ -364,43 +365,43 @@
       "num_test_images": 3000,
       "fgsm_accuracy": {
         "0.0": {
-          "mean": 0.9133,
+          "mean": 0.927,
           "std": 0.0
         },
         "0.01": {
-          "mean": 0.417,
+          "mean": 0.4347,
           "std": 0.0
         },
         "0.03": {
-          "mean": 0.4303,
+          "mean": 0.45,
           "std": 0.0
         },
         "0.05": {
-          "mean": 0.4883,
+          "mean": 0.509,
           "std": 0.0
         }
       },
       "fgsm_pred_accuracy": {
         "0.0": {
-          "mean": 0.9133,
+          "mean": 0.927,
           "std": 0.0
         },
         "0.01": {
-          "mean": 0.4887,
+          "mean": 0.4953,
           "std": 0.0
         },
         "0.03": {
-          "mean": 0.5013,
+          "mean": 0.5097,
           "std": 0.0
         },
         "0.05": {
-          "mean": 0.554,
+          "mean": 0.5637,
           "std": 0.0
         }
       },
       "pgd_accuracy": {
         "0.0": {
-          "mean": 0.9133,
+          "mean": 0.927,
           "std": 0.0
         },
         "0.01": {

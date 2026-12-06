@@ -122,6 +122,7 @@ def make_fig1(s1_train, s1_pgd, s3_ls):
 
     plt.tight_layout()
     plt.savefig(FIG / "fig1_cross_paradigm_overview.png")
+    plt.savefig(FIG / "fig1_cross_paradigm_overview.pdf")
     plt.close(fig)
 
 
@@ -184,6 +185,7 @@ def make_fig2(s7_xai, s8_sun):
 
     plt.tight_layout()
     plt.savefig(FIG / "fig2_xai_benchmark_n1000.png")
+    plt.savefig(FIG / "fig2_xai_benchmark_n1000.pdf")
     plt.close(fig)
 
 
@@ -261,6 +263,7 @@ def make_fig3(s7_diag):
 
     plt.tight_layout()
     plt.savefig(FIG / "fig3_xai_diagnostics.png")
+    plt.savefig(FIG / "fig3_xai_diagnostics.pdf")
     plt.close(fig)
 
 
@@ -362,6 +365,7 @@ def make_fig4(s4_sac, s5_base, s6_aa):
 
     plt.tight_layout()
     plt.savefig(FIG / "fig4_pareto_frontier_defense.png")
+    plt.savefig(FIG / "fig4_pareto_frontier_defense.pdf")
     plt.close(fig)
 
 
@@ -404,6 +408,7 @@ def make_fig5(s4_sac):
     axes[2].legend(loc="lower right", fontsize=7.8)
     plt.tight_layout()
     plt.savefig(FIG / "fig5_sac_beta_ablation.png")
+    plt.savefig(FIG / "fig5_sac_beta_ablation.pdf")
     plt.close(fig)
 
 
@@ -458,6 +463,7 @@ def make_fig6(s1_train, s8_sun):
 
     plt.tight_layout()
     plt.savefig(FIG / "fig6_sun397_benchmark.png")
+    plt.savefig(FIG / "fig6_sun397_benchmark.pdf")
     plt.close(fig)
 
 
@@ -639,7 +645,25 @@ def make_pipeline_overview():
                     arrowprops=dict(arrowstyle="->,head_width=0.3,head_length=0.25", color="#334155", lw=2.2))
 
     plt.savefig(FIG / "pipeline_overview.png")
+    plt.savefig(FIG / "pipeline_overview.pdf")
     plt.close(fig)
+
+
+def convert_qualitative_pngs_to_fast_jpg():
+    """Convert qualitative CAM PNG grids into high-quality RGB JPEGs for instant pdfLaTeX passthrough."""
+    from PIL import Image
+
+    for stem in ("xai_grid_swin_tiny", "xai_grid_convnext_tiny", "adv_drift_swin_tiny_sac_pgd_at"):
+        src = FIG / f"{stem}.png"
+        dst = FIG / f"{stem}.jpg"
+        if src.is_file():
+            img = Image.open(src).convert("RGB")
+            max_w = 1800
+            if img.width > max_w:
+                new_h = int(round(img.height * (max_w / img.width)))
+                img = img.resize((max_w, new_h), Image.Resampling.LANCZOS)
+            img.save(dst, format="JPEG", quality=92, optimize=True)
+            print(f"CONVERTED: {dst.name} ({dst.stat().st_size / 1024:.1f} KB, {img.width}x{img.height})")
 
 
 def main():
@@ -661,16 +685,17 @@ def main():
     make_fig6(s1_train, s8_sun)
     make_graphical_abstract(s1_train, s4_sac, s5_base, s6_aa, s7_xai, s7_diag, s8_sun)
     make_pipeline_overview()
+    convert_qualitative_pngs_to_fast_jpg()
 
     for fn in [
-        "fig1_cross_paradigm_overview.png",
-        "fig2_xai_benchmark_n1000.png",
-        "fig3_xai_diagnostics.png",
-        "fig4_pareto_frontier_defense.png",
-        "fig5_sac_beta_ablation.png",
-        "fig6_sun397_benchmark.png",
+        "fig1_cross_paradigm_overview.pdf",
+        "fig2_xai_benchmark_n1000.pdf",
+        "fig3_xai_diagnostics.pdf",
+        "fig4_pareto_frontier_defense.pdf",
+        "fig5_sac_beta_ablation.pdf",
+        "fig6_sun397_benchmark.pdf",
+        "pipeline_overview.pdf",
         "graphical_abstract.png",
-        "pipeline_overview.png",
     ]:
         p = FIG / fn
         print(f"GENERATED: {p.name} ({p.stat().st_size / 1024:.1f} KB)")

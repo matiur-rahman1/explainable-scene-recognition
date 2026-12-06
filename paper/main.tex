@@ -24,8 +24,22 @@
     colorlinks=true,
     linkcolor=blue!70!black,
     citecolor=blue!70!black,
-    urlcolor=blue!70!black
+    urlcolor=blue!70!black,
+    pdftitle={Explainable Deep Learning for Scene Classification and Pattern Recognition},
+    pdfauthor={MD Matiur Rahman, Huanjie Tao},
+    bookmarks=false
 }
+
+\makeatletter
+\pdfstringdefDisableCommands{%
+    \def\corref#1{}%
+    \def\cnotenum{}%
+    \def\@corref#1{}%
+    \def\cnoteref#1{}%
+    \def\fnref#1{}%
+    \def\tnoteref#1{}%
+}
+\makeatother
 
 \journal{Neurocomputing}
 
@@ -99,7 +113,7 @@ Fig.~\ref{fig:pipeline_overview} outlines the end-to-end experimental and method
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/pipeline_overview.png}
+\includegraphics[width=0.98\textwidth]{figures/pipeline_overview.pdf}
 \caption{End-to-end cross-paradigm evaluation and defense pipeline covering Intel Natural Scenes and SUN397-100 across six architectures, eight strict-FP32 XAI attribution methods with three mechanistic diagnostics, adaptive AutoAttack verification, and SAC-PGD-AT vs.\ canonical PGD-AT, TRADES, and MART defenses.}
 \label{fig:pipeline_overview}
 \end{figure*}
@@ -240,7 +254,7 @@ Table~\ref{tab:mcnemar_holm} lists all 15 pairwise McNemar tests with Holm--Bonf
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig1_cross_paradigm_overview.png}
+\includegraphics[width=0.98\textwidth]{figures/fig1_cross_paradigm_overview.pdf}
 \caption{(a) Three-seed clean accuracy (\%) and FP32 inference latency (ms) across all six architectures on Intel Natural Scenes ($N=3{,}000$). (b) Single-step FGSM non-monotonic overshoot---persisting even under predicted labels and unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, Session~S3)---contrasted against strictly monotonic 10-step PGD-$L_\infty$ collapse.}
 \label{fig:overview}
 \end{figure*}
@@ -252,15 +266,15 @@ Table~\ref{tab:mcnemar_holm} lists all 15 pairwise McNemar tests with Holm--Bonf
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig2_xai_benchmark_n1000.png}
+\includegraphics[width=0.98\textwidth]{figures/fig2_xai_benchmark_n1000.pdf}
 \caption{Strict-FP32 faithfulness gap ($\Delta\text{AUC} = \text{AUC}_{\text{ins}} - \text{AUC}_{\text{del}} \uparrow$) across six architectures on (a) Intel Natural Scenes ($N=1{,}000$, $S=20$ steps) and (b) SUN397-100 ($N=500$, $S=20$ steps). VG-LayerCAM ranks first on Swin-Tiny on both datasets ($p_{\text{Holm}} < 10^{-3}$) and on ConvNeXt-Tiny on Intel.}
 \label{fig:xai_benchmark}
 \end{figure*}
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.49\textwidth]{figures/xai_grid_swin_tiny.png}\hfill
-\includegraphics[width=0.49\textwidth]{figures/xai_grid_convnext_tiny.png}
+\includegraphics[width=0.49\textwidth]{figures/xai_grid_swin_tiny.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{figures/xai_grid_convnext_tiny.jpg}
 \caption{Qualitative 5-column visual explanation grids comparing Original, Grad-CAM, Grad-CAM++, LayerCAM, and proposed VG-LayerCAM on Swin-Tiny (left) and ConvNeXt-Tiny (right). VG-LayerCAM suppresses diffuse background activation while preserving crisp scene structures.}
 \label{fig:xai_qualitative}
 \end{figure*}
@@ -274,7 +288,7 @@ Table~\ref{tab:xai_intel_n1000}, Fig.~\ref{fig:xai_benchmark}(a), and Fig.~\ref{
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig3_xai_diagnostics.png}
+\includegraphics[width=0.98\textwidth]{figures/fig3_xai_diagnostics.pdf}
 \caption{Three mechanistic XAI diagnostics ($N=200$ stratified Intel images, strict FP32): (a) Adebayo cascading parameter randomization confirming model sensitivity ($3/3$ pass); (b) Swin-Tiny multi-stage comparison confirming VG-LayerCAM superiority at Stages 2, 3, and 4; (c) CLIP LayerNorm gating proof showing that switching $\text{ReLU}(A)$ to signed magnitude $|A|$ recovers $+0.1647$ $\Delta\text{AUC}$.}
 \label{fig:xai_diagnostics}
 \end{figure*}
@@ -302,21 +316,21 @@ Table~\ref{tab:adv_undefended} and Fig.~\ref{fig:overview}(b) summarize strict-F
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig4_pareto_frontier_defense.png}
+\includegraphics[width=0.98\textwidth]{figures/fig4_pareto_frontier_defense.pdf}
 \caption{(a) Clean accuracy vs.\ post-defense VG-LayerCAM faithfulness ($\Delta\text{AUC}$) Pareto frontier across ResNet-50, ConvNeXt-Tiny, and Swin-Tiny: TRADES and MART collapse post-defense XAI by $32\%$--$70\%$, whereas SAC-PGD-AT occupies the upper-right Pareto frontier. (b) Complete $12/12$ strict-FP32 defended AutoAttack matrix ($N=1{,}000$, $\epsilon=0.03$) confirming zero gradient masking across all configurations.}
 \label{fig:pareto_defense}
 \end{figure*}
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig5_sac_beta_ablation.png}
+\includegraphics[width=0.98\textwidth]{figures/fig5_sac_beta_ablation.pdf}
 \caption{Three-seed hyperparameter sweep of SAC-PGD-AT across $\beta \in \{0.0, 0.05, 0.1, 0.2\}$ on Intel Natural Scenes ($N=3{,}000$ PGD-10; $N=200$ CAM stability). Regularizing spatial energy boosts attribution consistency on ResNet-50 and dramatically reduces cross-seed Top-20\% IoU variance ($66\times$) on ConvNeXt-Tiny.}
 \label{fig:sac_ablation}
 \end{figure*}
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/adv_drift_swin_tiny_sac_pgd_at.png}
+\includegraphics[width=0.90\textwidth]{figures/adv_drift_swin_tiny_sac_pgd_at.jpg}
 \caption{Qualitative adversarial attention-drift suppression on Swin-Tiny comparing Clean Reference CAM, unprotected adversarial perturbation ($\epsilon=0.03$), standard PGD-AT ($\beta=0.0$), and proposed SAC-PGD-AT ($\beta=0.1$).}
 \label{fig:adv_drift_qual}
 \end{figure*}
@@ -350,7 +364,7 @@ Table~\ref{tab:defended_aa_s6} and Fig.~\ref{fig:pareto_defense}(b) verify all 1
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig6_sun397_benchmark.png}
+\includegraphics[width=0.98\textwidth]{figures/fig6_sun397_benchmark.pdf}
 \caption{(a) Paradigm crossover between 6-class Intel Natural Scenes and 100-class SUN397-100 ($N=5{,}000$, 3 seeds): contrastive CLIP ViT-B/16 leads fine-grained 100-way classification while ConvNeXt-Tiny leads supervised vision backbones. (b) Per-seed SUN397-100 defense trajectories exposing a bimodal clean-versus-robust phase transition on ConvNeXt-Tiny under sparse 42.5-image/class supervision.}
 \label{fig:sun397}
 \end{figure*}

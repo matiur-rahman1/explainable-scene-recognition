@@ -73,15 +73,15 @@ def make_fig1(s1_train, s1_pgd, s3_ls):
     x = np.arange(len(models))
     bar_colors = [C_BLUE, C_GREEN, C_ORANGE, C_PURPLE, C_SKY, C_GREY]
     bars = ax1.bar(x, accs, yerr=stds, capsize=4, width=0.58, color=bar_colors, edgecolor="#333333", linewidth=0.7, alpha=0.92)
-    ax1.set_ylim(91.5, 95.4)
+    ax1.set_ylim(91.5, 95.55)
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, rotation=22, ha="right")
     ax1.set_ylabel("3-Seed Test Accuracy (%)")
     ax1.set_title("(a) Intel Natural Scenes Clean Accuracy & Latency (N=3,000)")
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
 
-    for b, acc, lat in zip(bars, accs, lats):
-        ax1.text(b.get_x() + b.get_width() / 2, acc + 0.25, f"{acc:.2f}%\n({lat:.1f} ms)",
+    for b, acc, std, lat in zip(bars, accs, stds, lats):
+        ax1.text(b.get_x() + b.get_width() / 2, acc + std + 0.14, f"{acc:.2f}%\n({lat:.1f} ms)",
                  ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#222222")
 
     # Panel (b): FGSM rebound vs PGD-10 monotonic collapse (incl. S3 alpha_ls=0.0!)
@@ -96,7 +96,7 @@ def make_fig1(s1_train, s1_pgd, s3_ls):
     ax2.plot(eps, _curve(s1_pgd["aggregated"], "efficientnet_b0", "fgsm_accuracy"),
              "-s", color=C_SKY, lw=2.0, label="EffNet-B0 FGSM ($\\alpha_{ls}=0.05$)")
     ax2.plot(eps, _curve(s3_ls["aggregated_ls0"], "efficientnet_b0", "fgsm_pred_accuracy"),
-             "--^", color=C_PURPLE, lw=2.0, label="EffNet-B0 FGSM$_{pred}$ ($\\alpha_{ls}=0.0$, S3)")
+             "--^", color=C_PURPLE, lw=2.0, label="EffNet-B0 FGSM$_{pred}$ ($\\alpha_{ls}=0.0$, LS Abl.)")
     ax2.plot(eps, _curve(s1_pgd["aggregated"], "clip_zeroshot", "fgsm_accuracy"),
              ":D", color=C_GREY, lw=1.9, label="CLIP-ZS FGSM (Canonical)")
 
@@ -351,7 +351,7 @@ def make_fig4(s4_sac, s5_base, s6_aa):
     ax2.axvline(3.5, color="#888", linestyle=":", lw=1.1)
     ax2.axvline(7.5, color="#888", linestyle=":", lw=1.1)
     ax2.set_xticks(xg)
-    ax2.set_xticklabels([g[0] for g in groups], fontsize=7.6)
+    ax2.set_xticklabels([g[0] for g in groups], fontsize=6.6)
     ax2.set_ylabel("Strict-FP32 Accuracy (%, N=1,000)")
     ax2.set_title("(b) Complete 12/12 Defended AutoAttack Verification (Zero Gradient Masking)")
     ax2.set_ylim(0, 102)
@@ -398,7 +398,7 @@ def make_fig5(s4_sac):
         ax.set_ylim(0.0, 1.05)
         ax.grid(True, linestyle="--", alpha=0.35)
         if m == "resnet50":
-            ax.set_ylabel("Metric Value (0--1 Scale)")
+            ax.set_ylabel("Metric Value (0\u20131 Scale)")
         if m == "convnext_tiny":
             ax.annotate("IoU std drops 66x\n(0.1134 $\\to$ 0.0017)",
                         xy=(0.2, iou_m[-1]), xytext=(0.055, 0.48),
@@ -426,8 +426,10 @@ def make_fig6(s1_train, s8_sun):
     w = 0.36
     ax1.bar(x - w / 2, intel_a, width=w, color=C_SKY, edgecolor="#333", label="Intel Scenes (6 classes, N=3,000)")
     bars2 = ax1.bar(x + w / 2, sun_a, yerr=sun_s, capsize=3, width=w, color=C_BLUE, edgecolor="#111", label="SUN397-100 (100 classes, N=5,000)")
-    for b, v in zip(bars2, sun_a):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", fontsize=8.0, fontweight="bold", color=C_BLUE)
+    for b, v, s in zip(bars2, sun_a, sun_s):
+        ax1.text(b.get_x() + b.get_width() * 0.56, v + s + 0.9, f"{v:.1f}%",
+                 ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=C_BLUE,
+                 bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.82))
     ax1.set_xticks(x)
     ax1.set_xticklabels(mlbls)
     ax1.set_ylim(55, 102)

@@ -133,7 +133,7 @@ Let $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$ denote a $K$-class scene dataset wi
     \item \textbf{CLIP ViT-B/16 Linear Probe ($86.20$M total; $4.6$K--$76.9$K trainable):} Freezes $g_I(\cdot)$ and trains a linear head $(W, b)$ initialized from $\tau[\bar{w}_1, \dots, \bar{w}_K]^\top$.
 \end{enumerate}
 
-Supervised models minimize label-smoothed cross-entropy ($\alpha_{\text{ls}} = 0.05$, ablated against $\alpha_{\text{ls}}=0.0$ in Session~S3):
+Supervised models minimize label-smoothed cross-entropy ($\alpha_{\text{ls}} = 0.05$, ablated against $\alpha_{\text{ls}}=0.0$ in Section~\ref{sec:results}):
 \begin{equation}
     \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) = -\sum_{c=1}^{K}\left[(1-\alpha_{\text{ls}})\mathbb{I}(c=y) + \frac{\alpha_{\text{ls}}}{K}\right]\log p_c(\tilde{x}).
     \label{eq:ls_ce}
@@ -156,8 +156,10 @@ When a target layer feeds directly into global average pooling followed by a lin
 \subsubsection{Proposed Variance-Gated LayerCAM (VG-LayerCAM)}
 In shifted-window transformers and high-channel ConvNets, vanilla Grad-CAM cancels localized opposite-sign gradients through spatial averaging, whereas LayerCAM preserves element-wise positive gradients but weights all $C$ channels equally, allowing weakly activated background channels to add clutter. \textbf{VG-LayerCAM} resolves both issues in a single backward pass by weighting each channel according to its normalized second-order gradient-energy alignment with positive activations:
 \begin{equation}
-    w_k^c = \frac{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 \phi(A_{k,i,j})}{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 + \varepsilon}, \qquad
-    \hat{w}_k^c = \frac{w_k^c}{\frac{1}{C}\sum_{m=1}^{C} w_m^c + \varepsilon},
+\begin{aligned}
+    w_k^c &= \frac{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 \phi(A_{k,i,j})}{\sum_{i=1}^{u}\sum_{j=1}^{v} \left(G_{k,i,j}^c\right)^2 + \varepsilon}, \\
+    \hat{w}_k^c &= \frac{w_k^c}{\frac{1}{C}\sum_{m=1}^{C} w_m^c + \varepsilon},
+\end{aligned}
     \label{eq:vg_weights}
 \end{equation}
 where $\varepsilon = 10^{-7}$ and the standard gating function is $\phi(A) = \text{ReLU}(A)$. The spatial attribution map is then
@@ -191,7 +193,10 @@ Standard mixed PGD-AT \cite{madry2018towards} aligns only output predictions, le
 \end{equation}
 \textbf{SAC-PGD-AT} augments mixed clean/adversarial cross-entropy ($\lambda=0.5$) with a Frobenius consistency penalty weighted by $\beta \ge 0$:
 \begin{equation}
-    \mathcal{L}_{\text{SAC-AT}} = \lambda \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + (1-\lambda)\mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}_{\text{PGD}}), y) + \beta \left\|\bar{E}(\tilde{x}) - \bar{E}(\tilde{x}_{\text{PGD}})\right\|_F^2.
+\begin{aligned}
+    \mathcal{L}_{\text{SAC-AT}} &= \lambda \mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}), y) + (1-\lambda)\mathcal{L}_{\text{CE}}(f_\theta(\tilde{x}_{\text{PGD}}), y) \\
+    &\quad + \beta \left\|\bar{E}(\tilde{x}) - \bar{E}(\tilde{x}_{\text{PGD}})\right\|_F^2.
+\end{aligned}
     \label{eq:sac_at}
 \end{equation}
 Setting $\beta=0$ recovers standard PGD-AT. Because $\bar{E}(\tilde{x})$ and $\bar{E}(\tilde{x}_{\text{PGD}})$ are captured via lightweight forward hooks during the clean and adversarial passes already required by mixed PGD-AT, SAC-PGD-AT adds zero extra forward passes and negligible wall-clock overhead.
@@ -231,7 +236,7 @@ Optimizer & AdamW ($\beta_1=0.9, \beta_2=0.999$, weight decay $10^{-4}$) \\
 Clean Training Schedule & 6 epochs (4 CNN/ViT, $\text{lr}=2{\times}10^{-4}$); 5 epochs (CLIP-LP, $\text{lr}=10^{-3}$) \\
 Defense Fine-Tuning & 3 epochs, $\text{lr}=10^{-4}$, 2-step inner PGD ($\epsilon=0.03$), grad clip $2.0$ \\
 Batch Size / Seeds & $64$ (attacks/defenses), $32$ (clean train); seeds $s \in \{0, 1, 2\}$ \\
-Loss Function & Label-smoothed CE ($\alpha_{\text{ls}}=0.05$; S3 ablation at $\alpha_{\text{ls}}=0.0$) \\
+Loss Function & Label-smoothed CE ($\alpha_{\text{ls}}=0.05$; ablated at $\alpha_{\text{ls}}=0.0$) \\
 XAI Evaluation & Strict FP32, $21\times21$ AvgPool blur, $S=20$ steps ($N=1{,}000$ Intel / $500$ SUN) \\
 Attack Evaluation & Strict FP32: FGSM, $\text{FGSM}_{\text{pred}}$, PGD-10 ($N=3{,}000$), AutoAttack ($N=1{,}000$) \\
 Defense Grid & SAC-PGD-AT $\beta \in \{0.0, 0.05, 0.1, 0.2\}$; TRADES ($\beta=6$); MART ($\beta=5$) \\
@@ -255,7 +260,7 @@ Table~\ref{tab:mcnemar_holm} lists all 15 pairwise McNemar tests with Holm--Bonf
 \begin{figure*}[t!]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig1_cross_paradigm_overview.pdf}
-\caption{(a) Three-seed clean accuracy (\%) and FP32 inference latency (ms) across all six architectures on Intel Natural Scenes ($N=3{,}000$). (b) Single-step FGSM non-monotonic overshoot---persisting even under predicted labels and unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, Session~S3)---contrasted against strictly monotonic 10-step PGD-$L_\infty$ collapse.}
+\caption{(a) Three-seed clean accuracy (\%) and FP32 inference latency (ms) across all six architectures on Intel Natural Scenes ($N=3{,}000$). (b) Single-step FGSM non-monotonic overshoot---persisting even under predicted labels and unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, label-smoothing ablation)---contrasted against strictly monotonic 10-step PGD-$L_\infty$ collapse.}
 \label{fig:overview}
 \end{figure*}
 
@@ -304,10 +309,10 @@ Table~\ref{tab:xai_diagnostics} and Fig.~\ref{fig:xai_diagnostics} present three
 
 \input{tables/tab5_adv_undefended_aa.tex}
 
-Table~\ref{tab:adv_undefended} and Fig.~\ref{fig:overview}(b) summarize strict-FP32 undefended robustness on all $3{,}000$ Intel test images (3 seeds) alongside $N=1{,}000$ AutoAttack verification ($\epsilon=0.03$) and our Session~S3 label-smoothing ablation:
+Table~\ref{tab:adv_undefended} and Fig.~\ref{fig:overview}(b) summarize strict-FP32 undefended robustness on all $3{,}000$ Intel test images (3 seeds) alongside $N=1{,}000$ AutoAttack verification ($\epsilon=0.03$) and our unsmoothed ($\alpha_{\text{ls}}=0.0$) label-smoothing ablation:
 \begin{enumerate}
     \item \textbf{Complete Vulnerability Under Adaptive AutoAttack:} Under full-test 10-step PGD at $\epsilon=0.01$, ConvNeXt-Tiny retains the highest survival ($11.50\%$), followed by ResNet-50 ($5.91\%$) and Swin-Tiny ($4.32\%$), while EfficientNet-B0 and both CLIP models drop to $0.00\%$. At $\epsilon=0.03$, every architecture collapses to $0.00\%$--$1.34\%$ PGD-10 and \textbf{$0.00 \pm 0.00\%$ AutoAttack Ensemble} across all 18 runs ($6$ models $\times 3$ seeds), with black-box Square Attack ($31.80\%$--$77.97\%$) strictly weaker than white-box APGD and unbounded PGD ($\epsilon=0.50$) hitting $0.00\%$ on all 18 runs (zero gradient masking).
-    \item \textbf{Root Cause of Single-Step FGSM Rebound (Session~S3):} On the full test set, single-step FGSM exhibits non-monotonic rebound between $\epsilon=0.01$ and $\epsilon=0.03$ on ResNet-50 ($66.99\% \to 68.51\%$), EfficientNet-B0 ($17.48\% \to 44.36\%$), and canonical Zero-Shot CLIP ($43.47\% \to 45.00\% \to 50.90\%$). Training ResNet-50 and EfficientNet-B0 with unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, bottom rows of Table~\ref{tab:adv_undefended}) demonstrates that FGSM rebound \emph{still occurs} even at $\alpha_{\text{ls}}=0.0$ and under predicted-label $\text{FGSM}_{\text{pred}}$ (ResNet-50: $61.20\% \to 65.05\%$; EfficientNet-B0: $16.58\% \to 41.75\%$), whereas 10-step PGD-10 degrades strictly monotonically across every seed. Thus, single-step overshooting stems primarily from curved multi-class decision-boundary geometry rather than label smoothing or true-label leaking alone, rendering FGSM unreliable for cross-architecture ranking.
+    \item \textbf{Root Cause of Single-Step FGSM Rebound:} On the full test set, single-step FGSM exhibits non-monotonic rebound between $\epsilon=0.01$ and $\epsilon=0.03$ on ResNet-50 ($66.99\% \to 68.51\%$), EfficientNet-B0 ($17.57\% \to 44.38\%$), and canonical Zero-Shot CLIP ($43.47\% \to 45.00\% \to 50.90\%$). Training ResNet-50 and EfficientNet-B0 with unsmoothed cross-entropy ($\alpha_{\text{ls}}=0.0$, bottom rows of Table~\ref{tab:adv_undefended}) demonstrates that FGSM rebound \emph{still occurs} even at $\alpha_{\text{ls}}=0.0$ and under predicted-label $\text{FGSM}_{\text{pred}}$ (ResNet-50: $61.20\% \to 65.05\%$; EfficientNet-B0: $16.58\% \to 41.75\%$), whereas 10-step PGD-10 degrades strictly monotonically across every seed. Thus, single-step overshooting stems primarily from curved multi-class decision-boundary geometry rather than label smoothing or true-label leaking alone, rendering FGSM unreliable for cross-architecture ranking.
 \end{enumerate}
 
 \subsection{SAC-PGD-AT vs.\ PGD-AT, TRADES, and MART: The Post-Defense Pareto Frontier}
@@ -335,7 +340,7 @@ Table~\ref{tab:adv_undefended} and Fig.~\ref{fig:overview}(b) summarize strict-F
 \label{fig:adv_drift_qual}
 \end{figure*}
 
-Table~\ref{tab:defense_s4_s5}, Fig.~\ref{fig:pareto_defense}(a), Fig.~\ref{fig:sac_ablation}, and Fig.~\ref{fig:adv_drift_qual} compare our 3-seed SAC-PGD-AT sweep ($\beta \in \{0.0, 0.05, 0.1, 0.2\}$) against canonical TRADES ($\beta=6.0$) and MART ($\beta=5.0$) under an identical 3-epoch fine-tuning budget. Four central findings emerge:
+Table~\ref{tab:defense_s4_s5}, Fig.~\ref{fig:pareto_defense}(a), Fig.~\ref{fig:sac_ablation}, and Fig.~\ref{fig:adv_drift_qual} compare our 3-seed SAC-PGD-AT sweep ($\beta \in \{0.0, 0.05, 0.1, 0.2\}$) against canonical TRADES ($\beta=6.0$) and MART ($\beta=5.0$) under an identical 3-epoch fine-tuning budget. Two central findings emerge:
 \begin{enumerate}
     \item \textbf{SAC-PGD-AT Suppresses Attribution Drift and Stabilizes Cross-Seed Variance:} On \textbf{ResNet-50}, $\beta=0.2$ outperforms standard PGD-AT ($\beta=0.0$) on every metric simultaneously: PGD-10 ($\epsilon=0.01/0.03/0.05$) rises from $20.96\%/7.87\%/4.15\%$ to $24.24\%/10.29\%/5.97\%$, while CAM Cosine ($0.8586 \to 0.8949$), Spearman $\rho$ ($0.7359 \to 0.8137$), and Top-20\% IoU ($0.4422 \to 0.5056$) all improve significantly ($p_{\text{Holm}}=0.0006$ on $N=400$ paired images). On \textbf{ConvNeXt-Tiny}, $\beta=0.2$ raises PGD-10 ($\epsilon=0.01$) from $83.71\%$ to $87.19\%$, PGD-10 ($\epsilon=0.03$) from $66.39\%$ to $68.06\%$, Spearman $\rho$ from $0.8922$ to $0.9517$ ($+0.0596$, $p_{\text{Holm}}=0.0008$), and Top-20\% IoU from $0.6717 \pm 0.1134$ to \textbf{$0.7590 \pm 0.0017$} ($+0.0873$, $p_{\text{Holm}}=0.0008$)---reducing cross-seed IoU standard deviation by \textbf{$66\times$}, while $\beta=0.1$ yields the highest clean accuracy ($92.57\%$) and post-defense faithfulness ($\Delta\text{AUC}=+0.2151$). On \textbf{Swin-Tiny}, SAC gains are targeted: $\beta=0.2$ significantly improves CAM Cosine ($0.7648 \to 0.7794$, $p_{\text{Holm}}=0.0248$) and raises post-defense $\Delta\text{AUC}$ to $+0.2138$ while keeping $93.73\%$ clean accuracy, whereas Spearman $\rho$ ($p_{\text{Holm}}=0.801$) and Top-20\% IoU ($p_{\text{Holm}}=0.187$) remain statistically tied with PGD-AT.
     \item \textbf{Post-Defense XAI Faithfulness Collapse Under TRADES and MART:} A striking finding of Table~\ref{tab:defense_s4_s5} and Fig.~\ref{fig:pareto_defense}(a) is that TRADES and MART severely degrade post-defense clean XAI faithfulness ($\Delta\text{AUC}$) alongside clean accuracy:
@@ -347,7 +352,7 @@ Table~\ref{tab:defense_s4_s5}, Fig.~\ref{fig:pareto_defense}(a), Fig.~\ref{fig:s
     Thus, although TRADES and MART achieve higher high-$\epsilon$ PGD accuracy and higher raw CAM overlap (because heavily smoothed feature representations respond weakly to both adversarial perturbations \emph{and} semantic pixel deletions), they sacrifice clean discriminative saliency. SAC-PGD-AT occupies the upper-right Pareto frontier, retaining $1.6\times$--$3.4\times$ higher post-defense XAI faithfulness and near-clean accuracy across all three backbones.
 \end{enumerate}
 
-\subsection{Complete $12/12$ Defended AutoAttack Verification (Session~S6)}
+\subsection{Complete $12/12$ Defended AutoAttack Verification}
 
 \input{tables/tab7_defended_autoattack_s6.tex}
 
@@ -390,7 +395,7 @@ Our multi-seed results expose a clear three-way trade-off linking clean generali
 \subsection{Practical Deployment Guidelines and Limitations}
 From these empirical patterns, we distill four actionable rules for practitioners: (1) choose \textbf{ConvNeXt-Tiny} when balancing speed ($6.30$~ms), clean accuracy, XAI faithfulness, and adversarial resilience, and \textbf{Linear-Probe CLIP} when 100-class semantic breadth outweighs white-box robustness; (2) pair \textbf{Swin-Tiny} and \textbf{ConvNeXt-Tiny} with \textbf{VG-LayerCAM}, \textbf{EfficientNet-B0} with \textbf{HiResCAM}, and \textbf{CLIP ViT-B/16} with signed \textbf{Grad-CAM} or $|A|$-gated VG-LayerCAM; (3) never rely on single-step FGSM or $\text{FGSM}_{\text{pred}}$ for robustness benchmarking---audit defenses with strict-FP32 \textbf{AutoAttack}; and (4) prefer \textbf{SAC-PGD-AT} ($\beta \in [0.1, 0.2]$) when post-defense explainability and clean accuracy must remain high alongside strong robustness, reserving TRADES/MART for settings that tolerate substantial clean-accuracy and XAI faithfulness losses.
 
-Three limitations frame the scope of this work honestly: (i) in Session~S6, all 12 backbone--defense pairs are verified under strict-FP32 AutoAttack, with 3-seed averages on ConvNeXt/Swin TRADES/MART and ResNet-50 TRADES, 2 seeds on ResNet-50 PGD-AT/MART, and 1 seed (Seed~0) on the remaining SAC/PGD-AT cells due to GPU quota budgets; (ii) our CLIP evaluation focuses on zero-shot prompting and linear probing rather than end-to-end unsupervised adversarial fine-tuning \cite{schlarmann2024robust}; and (iii) on sparse 100-class SUN397-100, fixed $\beta=0.1$ under 3 epochs does not consistently outperform PGD-AT, indicating that warm-up or curriculum scheduling of $\beta$ is needed for high-cardinality, low-shot taxonomies.
+Three limitations frame the scope of this work honestly: (i) in our defended AutoAttack verification (Table~\ref{tab:defended_aa_s6}), all 12 backbone--defense pairs are verified under strict-FP32 AutoAttack, with 3-seed averages on ConvNeXt/Swin TRADES/MART and ResNet-50 TRADES, 2 seeds on ResNet-50 PGD-AT/MART, and 1 seed (Seed~0) on the remaining SAC/PGD-AT cells due to GPU quota budgets; (ii) our CLIP evaluation focuses on zero-shot prompting and linear probing rather than end-to-end unsupervised adversarial fine-tuning \cite{schlarmann2024robust}; and (iii) on sparse 100-class SUN397-100, fixed $\beta=0.1$ under 3 epochs does not consistently outperform PGD-AT, indicating that warm-up or curriculum scheduling of $\beta$ is needed for high-cardinality, low-shot taxonomies.
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}

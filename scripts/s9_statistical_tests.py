@@ -338,9 +338,10 @@ def main() -> None:
         )
         for k in methods_8:
             v = vals[k]
-            s = f"{v:+.4f}"
             if k == "vg_layercam" and vg_beats_both:
-                s = f"{s}$^\\dagger$"
+                s = f"${v:+.4f}^\\dagger$"
+            else:
+                s = f"${v:+.4f}$"
             if abs(v - best_v) < 1e-4:
                 s = f"\\textbf{{{s}}}"
             row_cells.append(s)
@@ -401,7 +402,8 @@ def main() -> None:
             p05 = f"\\textbf{{{p05}}}"
         sq = f"{a['square_accuracy']['mean']*100:.2f}"
         aa = f"{a['autoattack_ensemble_accuracy']['mean']*100:.2f}"
-        t5_lines.append(f"{NICE_MODEL[m]} ($0.05$) & {clean_s} & {fg_s} & {fp_s} & {p01} & {p03} & {p05} & {sq} & {aa} \\\\")
+        ls_tag = "n/a" if m == "clip_zeroshot" else "$0.05$"
+        t5_lines.append(f"{NICE_MODEL[m]} ({ls_tag}) & {clean_s} & {fg_s} & {fp_s} & {p01} & {p03} & {p05} & {sq} & {aa} \\\\")
     t5_lines.append(r"\midrule")
     for m in ["resnet50", "efficientnet_b0"]:
         ls = s3_ls["aggregated_ls0"][m]
@@ -411,7 +413,7 @@ def main() -> None:
         p01 = f"{ls['pgd_accuracy']['0.01']['mean']*100:.2f}"
         p03 = f"{ls['pgd_accuracy']['0.03']['mean']*100:.2f}"
         p05 = f"{ls['pgd_accuracy']['0.05']['mean']*100:.2f}"
-        t5_lines.append(f"{NICE_MODEL[m]} ($0.00$, S3 Abl.) & {clean_s} & {fg_s} & {fp_s} & {p01} & {p03} & {p05} & --- & --- \\\\")
+        t5_lines.append(f"{NICE_MODEL[m]} ($0.00$, LS Abl.) & {clean_s} & {fg_s} & {fp_s} & {p01} & {p03} & {p05} & --- & --- \\\\")
     t5_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])
     (TAB_DIR / "tab5_adv_undefended_aa.tex").write_text("\n".join(t5_lines), encoding="utf-8")
 
@@ -522,7 +524,7 @@ def main() -> None:
         bv = max(m_vals.values())
         cs = []
         for k in ("gradcam", "gradcam++", "layercam", "hirescam", "vg_layercam"):
-            s = f"{m_vals[k]:+.4f}"
+            s = f"${m_vals[k]:+.4f}$"
             if abs(m_vals[k] - bv) < 1e-4:
                 s = f"\\textbf{{{s}}}"
             cs.append(s)
@@ -545,7 +547,7 @@ def main() -> None:
                 f"{d['pgd10_001']['mean']*100:.2f}$\\pm${d['pgd10_001']['std']*100:.2f} & "
                 f"{d['pgd10_003']['mean']*100:.2f}$\\pm${d['pgd10_003']['std']*100:.2f} & "
                 f"{d['vg_cam_cosine']['mean']:.4f} & {d['vg_cam_spearman']['mean']:.4f} & "
-                f"{d['vg_cam_top20_iou']['mean']:.4f} & {d['vg_delta_auc']['mean']:+.4f} & "
+                f"{d['vg_cam_top20_iou']['mean']:.4f} & ${d['vg_delta_auc']['mean']:+.4f}$ & "
                 f"{d['fgsm_003']['mean']*100:.2f} \\\\"
             )
     t8_lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"])

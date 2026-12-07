@@ -1,0 +1,20 @@
+{
+  "unit_id": "s6_aa_intel_swin_tiny_pgd_at_seed2",
+  "session_id": "S6_rev1_job2",
+  "dataset": "intel",
+  "model": "swin_tiny",
+  "defense": "pgd_at",
+  "seed": 2,
+  "checkpoint_source": "retrained_fp32_from_best_swin_tiny_intel_seed2.pth",
+  "num_eval_images": 1000,
+  "epsilon": 0.03,
+  "attack_suite": "reduced_autoattack_25step_120q",
+  "clean_accuracy": 0.939,
+  "pgd10_accuracy": 0.488,
+  "apgd_ce_accuracy": 0.433,
+  "apgd_dlr_accuracy": 0.497,
+  "square_accuracy": 0.812,
+  "autoattack_ensemble_accuracy": 0.405,
+  "unbounded_pgd_050_accuracy": 0.0,
+  "elapsed_seconds": 1456.07
+}

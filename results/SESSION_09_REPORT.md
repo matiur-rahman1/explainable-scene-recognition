@@ -59,10 +59,10 @@
 
 ### 3. Defended CAM Stability & Post-Defense XAI Faithfulness (`SAC-PGD-AT` vs. `PGD-AT`, `TRADES`, `MART`)
 - **ResNet-50:**
-  - `sac_b0p2` vs `pgd_at` (`cosine_sim`, N=400): diff = `+0.0398` (95% CI `[+0.0308, +0.0485]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
-  - `sac_b0p2` vs `pgd_at` (`spearman_rho`, N=400): diff = `+0.0824` (95% CI `[+0.0683, +0.0966]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
-  - `sac_b0p2` vs `pgd_at` (`top20_iou`, N=400): diff = `+0.0663` (95% CI `[+0.0503, +0.0820]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
-  - `sac_b0p2` vs `pgd_at` (`delta_auc`, N=400): diff = `+0.0008` (95% CI `[-0.0054, +0.0069]`, $p_{\text{Holm}} = 0.814119$, sig=`False`)
+  - `sac_b0p2` vs `pgd_at` (`cosine_sim`, N=600): diff = `+0.0435` (95% CI `[+0.0355, +0.0514]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
+  - `sac_b0p2` vs `pgd_at` (`spearman_rho`, N=600): diff = `+0.0872` (95% CI `[+0.0745, +0.0997]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
+  - `sac_b0p2` vs `pgd_at` (`top20_iou`, N=600): diff = `+0.0776` (95% CI `[+0.0643, +0.0906]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
+  - `sac_b0p2` vs `pgd_at` (`delta_auc`, N=600): diff = `+0.0020` (95% CI `[-0.0032, +0.0070]`, $p_{\text{Holm}} = 0.448455$, sig=`False`)
   - `sac_b0p2` vs `trades` (`delta_auc`, N=600): diff = `+0.1188` (95% CI `[+0.1117, +0.1260]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
   - `sac_b0p2` vs `mart` (`delta_auc`, N=600): diff = `+0.1158` (95% CI `[+0.1074, +0.1242]`, $p_{\text{Holm}} = 0.000600$, sig=`True`)
 - **ConvNeXt-Tiny:**

@@ -1,0 +1,71 @@
+{
+  "job_id": "rev1_job2_complete_s6_and_val_beta",
+  "environment": {
+    "job_id": "rev1_job2_complete_s6_and_val_beta",
+    "timestamp_utc": "2026-12-06T22:28:41.079866+00:00",
+    "torch_version": "2.11.0+cu130",
+    "timm_version": "1.0.30",
+    "gpu_count": 2,
+    "gpu_name": "Tesla T4"
+  },
+  "total_wall_minutes": 469.47,
+  "selection": {
+    "convnext_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "val_clean": 0.9377,
+        "val_pgd10_003": 0.6782,
+        "val_top20_iou": 0.6278,
+        "val_delta_auc": 0.2483,
+        "val_composite": 0.623
+      },
+      "beta_0.2": {
+        "num_seeds": 3,
+        "val_clean": 0.9291,
+        "val_pgd10_003": 0.6614,
+        "val_top20_iou": 0.7224,
+        "val_delta_auc": 0.2082,
+        "val_composite": 0.6303
+      },
+      "selected_sac_beta_on_val": 0.2
+    },
+    "swin_tiny": {
+      "beta_0.0": {
+        "num_seeds": 3,
+        "val_clean": 0.9463,
+        "val_pgd10_003": 0.5065,
+        "val_top20_iou": 0.4186,
+        "val_delta_auc": 0.2088,
+        "val_composite": 0.52
+      },
+      "beta_0.2": {
+        "num_seeds": 3,
+        "val_clean": 0.9485,
+        "val_pgd10_003": 0.508,
+        "val_top20_iou": 0.4097,
+        "val_delta_auc": 0.2112,
+        "val_composite": 0.5193
+      },
+      "selected_sac_beta_on_val": 0.2
+    },
+    "resnet50": {
+      "beta_0.0": {
+        "num_seeds": 1,
+        "val_clean": 0.9353,
+        "val_pgd10_003": 0.0723,
+        "val_top20_iou": 0.3843,
+        "val_delta_auc": 0.1691,
+        "val_composite": 0.3903
+      },
+      "beta_0.2": {
+        "num_seeds": 2,
+        "val_clean": 0.9382,
+        "val_pgd10_003": 0.0783,
+        "val_top20_iou": 0.4726,
+        "val_delta_auc": 0.1844,
+        "val_composite": 0.4183
+      },
+      "selected_sac_beta_on_val": 0.2
+    }
+  }
+}

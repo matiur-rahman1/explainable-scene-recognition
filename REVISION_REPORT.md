@@ -75,10 +75,10 @@
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **Job 1** | `job1_eval_diagnostics.ipynb` | 2× Tesla T4 | 2.0–3.0 h | **`2.65 h`** (`158.93 min`) | **Ingested (31/43 units; GPU1 OOM on `pytorch_grad_cam` ResNet-50)** |
 | **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | `0.53 h` (`31.9 min`, retry ready) | **Fixed `model_state_dict` + CLIP shape bug; re-run ready (`~40 min`)** |
-| **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 3.5–4.5 h | `0.0 h` | **Upgraded & ready (0 duplicate training; completes 36/36 S6 + 12/12 ROAD/Logit/Mean + val β + saves 4 FP32 ckpts for Job 4)** |
-| **Job 3** | `job3_trades_mart_frontier.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Queued |
-| **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.5–3.5 h | `0.0 h` | Queued (will load Job 2 FP32 ckpts directly) |
+| **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 3.5–4.5 h | **`7.82 h`** (`469.47 min`) | **Ingested! 36/36 S6 complete (`n=3` all 12 cells), `ResNet-50` `N=600` backfill done, 8/8 ConvNeXt & Swin ROAD/Logit/Mean done, val-only `β ∈ {0.0, 0.2}` done, 4 FP32 Seed-0 ckpts saved for Job 4** *(stopped gracefully at 450m guard before `β ∈ {0.05, 0.1}` val-only and ResNet-50 ROAD)* |
+| **Job 3** | `job3_trades_mart_frontier.ipynb` | 2× Tesla T4 | 4.0–5.0 h | `0.0 h` | **Optimized & ready (reuses `wave-1-batch-a`/`b` for TRADES `β=6` & MART `β=5`, saving ~2.5 h!)** |
+| **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.0–3.0 h | `0.0 h` | **Ready right now! Loads all 8 ConvNeXt & Swin Seed-0 ckpts directly from `job2_complete_s6_and_val` + `wave-1-batch-a`/`b` (zero retraining!)** |
 | **Job 5** | `job5_extra_dataset_and_alp.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Lowest priority (quota permitting) |
-| **Total (Rev 1)** | — | **2× Tesla T4** | **15.3–19.0 h (Jobs 1–4)** | **`2.65 h` spent so far** | **Job 1 ingested; Job 1B / Job 2 next** |
+| **Total (Rev 1)** | — | **2× Tesla T4** | **~19–20 h (Jobs 1–4)** | **`11.00 h` completed (+ Job 1B retry running)** | **Job 2 ingested; Job 4 & Job 3 next!** |
 
 *(Note: Kaggle bills wall-clock session time on `GPU T4 x2` against the ~30 h/week GPU quota. Actual hours will be recorded from each job's `elapsed_seconds` JSON field as outputs are ingested.)*

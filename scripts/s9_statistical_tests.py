@@ -186,8 +186,8 @@ def main() -> None:
 
     for m_idx, model in enumerate(["resnet50", "convnext_tiny", "swin_tiny"]):
         recs: List[Dict[str, Any]] = []
-        # A. SAC (beta=0.2) vs PGD-AT (beta=0.0) on Cosine, Spearman, Top20-IoU, Delta-AUC
-        pgd_seeds = [0, 1] if model == "resnet50" else [0, 1, 2]
+        # A. SAC (beta=0.2) vs PGD-AT (beta=0.0) on Cosine, Spearman, Top20-IoU, Delta-AUC (all 3 seeds, N=600)
+        pgd_seeds = [0, 1, 2]
         for k_idx, metric in enumerate(["cosine_sim", "spearman_rho", "top20_iou", "delta_auc"]):
             a = _collect_per_image(model, "sac_b0p2", pgd_seeds, metric)
             b = _collect_per_image(model, "pgd_at", pgd_seeds, metric)
@@ -482,7 +482,7 @@ def main() -> None:
     t7_lines = [
         r"\begin{table*}[t!]",
         r"\centering",
-        r"\caption{Defended strict-FP32 reduced AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$: 25-step APGD-CE, 25-step APGD-DLR, and 120-query Square Attack) across all 12 backbone--defense configurations ($n \in \{1, 2, 3\}$ seeds as indicated). All units satisfy $\text{Red.\ AA} \ll \text{Square}$, showing no evidence of gradient masking under these checks.}",
+        r"\caption{Defended strict-FP32 reduced AutoAttack evaluation ($N=1{,}000$ stratified Intel test images, $\epsilon=0.03$: 25-step APGD-CE, 25-step APGD-DLR, and 120-query Square Attack) across all 12 backbone--defense configurations ($n=3$ seeds each; $36/36$ units complete). All units satisfy $\text{Red.\ AA} \ll \text{Square}$, showing no evidence of gradient masking under these checks.}",
         r"\label{tab:defended_aa_s6}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llccccccc}",

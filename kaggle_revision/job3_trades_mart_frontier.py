@@ -326,69 +326,83 @@ def square_fp32(model: nn.Module, images: torch.Tensor, labels: torch.Tensor, ep
 def train_and_eval_unit(
     model_name: str, defense: str, beta_val: float, seed: int, clean_ckpt: Path,
     train_ds: Dataset, val_ds: Dataset, test_ds: Dataset, device: torch.device,
-    dry_run: bool = False,
+    dry_run: bool = False, predef_ckpt: Optional[Path] = None,
 ) -> Dict[str, Any]:
     set_seed(seed + int(round(beta_val * 1000)) + (100 if defense == "mart" else 0))
     model = timm.create_model(TIMM_REGISTRY[model_name], pretrained=False, num_classes=6, drop_rate=0.2).float()
-    sd = torch.load(clean_ckpt, map_location="cpu", weights_only=False)
-    if isinstance(sd, dict) and "model_state_dict" in sd:
-        sd = sd["model_state_dict"]
-    model.load_state_dict({k.replace("module.", ""): (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in sd.items()}, strict=False)
-    model = model.to(device).float()
-
-    epochs = 1 if dry_run else 3
     max_b = 2 if dry_run else None
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
-    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
-    ce = nn.CrossEntropyLoss(label_smoothing=0.05)
-    tr_loader = DataLoader(train_ds, batch_size=64, shuffle=True, num_workers=2, pin_memory=True)
-    val_sub = DataLoader(Subset(val_ds, get_stratified_indices(getattr(val_ds, "targets", []), 300, seed=seed)), batch_size=64, shuffle=False)
+    if predef_ckpt is not None and predef_ckpt.is_file():
+        print(f"  [REUSE PRE-DEFENDED CKPT] {predef_ckpt.name} (skips 3-epoch retraining!)")
+        sd = torch.load(predef_ckpt, map_location="cpu", weights_only=False)
+        if isinstance(sd, dict) and "model_state_dict" in sd:
+            sd = sd["model_state_dict"]
+        elif isinstance(sd, dict) and "state_dict" in sd:
+            sd = sd["state_dict"]
+        model.load_state_dict({k.replace("module.", ""): (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in sd.items()}, strict=False)
+        model = model.to(device).float().eval()
+        ckpt_src = f"reused_defended:{predef_ckpt.name}"
+    else:
+        sd = torch.load(clean_ckpt, map_location="cpu", weights_only=False)
+        if isinstance(sd, dict) and "model_state_dict" in sd:
+            sd = sd["model_state_dict"]
+        elif isinstance(sd, dict) and "state_dict" in sd:
+            sd = sd["state_dict"]
+        model.load_state_dict({k.replace("module.", ""): (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in sd.items()}, strict=False)
+        model = model.to(device).float()
 
-    best_score, best_sd = -1.0, None
-    for ep in range(epochs):
-        model.train()
-        for bi_i, (imgs, lbls) in enumerate(tr_loader):
-            if max_b is not None and bi_i >= max_b:
-                break
-            imgs, lbls = imgs.to(device).float(), lbls.to(device)
-            adv = trades_inner_pgd_fp32(model, imgs, 0.03, 2) if defense == "trades" else pgd_fp32(model, imgs, lbls, 0.03, 2)
+        epochs = 1 if dry_run else 3
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+        sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
+        ce = nn.CrossEntropyLoss(label_smoothing=0.05)
+        tr_loader = DataLoader(train_ds, batch_size=64, shuffle=True, num_workers=2, pin_memory=True)
+        val_sub = DataLoader(Subset(val_ds, get_stratified_indices(getattr(val_ds, "targets", []), 300, seed=seed)), batch_size=64, shuffle=False)
+
+        best_score, best_sd = -1.0, None
+        for ep in range(epochs):
             model.train()
-            opt.zero_grad(set_to_none=True)
-            with torch.amp.autocast(device_type=device.type, enabled=False):
-                lc, la = model(imgs), model(adv)
-                if defense == "trades":
-                    loss = ce(lc, lbls) + beta_val * F.kl_div(F.log_softmax(la, dim=1), F.softmax(lc, dim=1), reduction="batchmean")
-                else:
-                    pc, pa = F.softmax(lc, dim=1), F.softmax(la, dim=1)
-                    b_r = torch.arange(imgs.size(0), device=device)
-                    _, top2_i = torch.topk(pa, 2, dim=1)
-                    ru = torch.where(top2_i[:, 0] == lbls, top2_i[:, 1], top2_i[:, 0])
-                    bce = torch.mean(F.cross_entropy(la, lbls, reduction="none") - torch.log(1.0 - pa[b_r, ru].clamp(1e-7, 1 - 1e-7)))
-                    kl = torch.sum(pc * (torch.log(pc.clamp(1e-7)) - torch.log(pa.clamp(1e-7))), dim=1)
-                    loss = bce + beta_val * torch.mean((1.0 - pc[b_r, lbls].detach()) * kl)
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
-                opt.step()
-        sch.step()
-        model.eval()
-        cc = pc_n = tot = 0
-        for b_i, (vi, vl) in enumerate(val_sub):
-            if max_b is not None and b_i >= max_b:
-                break
-            vi, vl = vi.to(device).float(), vl.to(device)
-            va = pgd_fp32(model, vi, vl, 0.03, 5)
-            with torch.no_grad():
-                cc += int((model(vi).argmax(dim=1) == vl).sum().item())
-                pc_n += int((model(va).argmax(dim=1) == vl).sum().item())
-            tot += vi.size(0)
-        sc = 0.5 * (cc / tot) + 0.5 * (pc_n / tot)
-        if sc > best_score:
-            best_score = sc
-            best_sd = {k: v.detach().cpu().float().clone() for k, v in model.state_dict().items()}
+            for bi_i, (imgs, lbls) in enumerate(tr_loader):
+                if max_b is not None and bi_i >= max_b:
+                    break
+                imgs, lbls = imgs.to(device).float(), lbls.to(device)
+                adv = trades_inner_pgd_fp32(model, imgs, 0.03, 2) if defense == "trades" else pgd_fp32(model, imgs, lbls, 0.03, 2)
+                model.train()
+                opt.zero_grad(set_to_none=True)
+                with torch.amp.autocast(device_type=device.type, enabled=False):
+                    lc, la = model(imgs), model(adv)
+                    if defense == "trades":
+                        loss = ce(lc, lbls) + beta_val * F.kl_div(F.log_softmax(la, dim=1), F.softmax(lc, dim=1), reduction="batchmean")
+                    else:
+                        pc, pa = F.softmax(lc, dim=1), F.softmax(la, dim=1)
+                        b_r = torch.arange(imgs.size(0), device=device)
+                        _, top2_i = torch.topk(pa, 2, dim=1)
+                        ru = torch.where(top2_i[:, 0] == lbls, top2_i[:, 1], top2_i[:, 0])
+                        bce = torch.mean(F.cross_entropy(la, lbls, reduction="none") - torch.log(1.0 - pa[b_r, ru].clamp(1e-7, 1 - 1e-7)))
+                        kl = torch.sum(pc * (torch.log(pc.clamp(1e-7)) - torch.log(pa.clamp(1e-7))), dim=1)
+                        loss = bce + beta_val * torch.mean((1.0 - pc[b_r, lbls].detach()) * kl)
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                    opt.step()
+            sch.step()
+            model.eval()
+            cc = pc_n = tot = 0
+            for b_i, (vi, vl) in enumerate(val_sub):
+                if max_b is not None and b_i >= max_b:
+                    break
+                vi, vl = vi.to(device).float(), vl.to(device)
+                va = pgd_fp32(model, vi, vl, 0.03, 5)
+                with torch.no_grad():
+                    cc += int((model(vi).argmax(dim=1) == vl).sum().item())
+                    pc_n += int((model(va).argmax(dim=1) == vl).sum().item())
+                tot += vi.size(0)
+            sc = 0.5 * (cc / tot) + 0.5 * (pc_n / tot)
+            if sc > best_score:
+                best_score = sc
+                best_sd = {k: v.detach().cpu().float().clone() for k, v in model.state_dict().items()}
 
-    if best_sd is not None:
-        model.load_state_dict(best_sd)
-    model.to(device).float().eval()
+        if best_sd is not None:
+            model.load_state_dict(best_sd)
+        model.to(device).float().eval()
+        ckpt_src = f"trained_fp32_from:{clean_ckpt.name}"
 
     # 1. Full test Clean & PGD-10 (0.01, 0.03, 0.05)
     test_loader = DataLoader(test_ds, batch_size=64, shuffle=False)
@@ -508,6 +522,7 @@ def train_and_eval_unit(
         "defense": defense,
         "beta": beta_val,
         "seed": seed,
+        "checkpoint_source": ckpt_src,
         "clean_accuracy": clean_acc,
         "pgd10_accuracy": pgd_res,
         "reduced_autoattack": {
@@ -558,7 +573,10 @@ def worker_loop(gpu_id: int, units: List[Dict[str, Any]], found: Dict[str, Path]
             tr_idx, va_idx = stratified_split(base_tr.targets, 0.15, seed=s)
             train_ds = TransformSubset(base_tr, tr_idx, tr_tf, base_tr.targets)
             val_ds = TransformSubset(base_tr, va_idx, ev_tf, base_tr.targets)
-            res = train_and_eval_unit(m_name, df, bv, s, found[ck], train_ds, val_ds, test_ds, device, dry_run=dry_run)
+            predef = None
+            if (df == "trades" and abs(bv - 6.0) < 1e-6) or (df == "mart" and abs(bv - 5.0) < 1e-6):
+                predef = found.get(f"best_{m_name}_{df}_intel_seed{s}.pth")
+            res = train_and_eval_unit(m_name, df, bv, s, found[ck], train_ds, val_ds, test_ds, device, dry_run=dry_run, predef_ckpt=predef)
             res["unit_id"] = uid
             res["status"] = "ok"
             res["elapsed_seconds"] = round(time.perf_counter() - t0, 2)
@@ -589,11 +607,16 @@ def main():
     train_dir, test_dir = find_intel_dirs(args.data_dir)
 
     queue: List[Dict[str, Any]] = []
-    # Priority 1: ConvNeXt-Tiny & Swin-Tiny (TRADES b={1,2,6}, MART b={2,5} x 3 seeds = 30 units)
-    # Ordered seed-by-seed so Seed 0 completes across the full frontier first!
+    # Priority 1: New lower-beta frontier points FIRST (TRADES b={1,2}, MART b=2 x ConvNeXt & Swin x 3 seeds = 18 new trainings!)
+    # Then default TRADES b=6 & MART b=5 (12 fast eval-only units reusing wave-1-batch-a/b checkpoints!)
     for s in (0, 1, 2):
         for m in ("convnext_tiny", "swin_tiny"):
-            for df, bv in [("trades", 1.0), ("trades", 2.0), ("mart", 2.0), ("trades", 6.0), ("mart", 5.0)]:
+            for df, bv in [("trades", 1.0), ("trades", 2.0), ("mart", 2.0)]:
+                b_tag = str(bv).replace(".", "p")
+                queue.append({"unit_id": f"rev1_job3_{df}_b{b_tag}_{m}_seed{s}", "model": m, "defense": df, "beta": bv, "seed": s})
+    for s in (0, 1, 2):
+        for m in ("convnext_tiny", "swin_tiny"):
+            for df, bv in [("trades", 6.0), ("mart", 5.0)]:
                 b_tag = str(bv).replace(".", "p")
                 queue.append({"unit_id": f"rev1_job3_{df}_b{b_tag}_{m}_seed{s}", "model": m, "defense": df, "beta": bv, "seed": s})
     # Priority 2: ResNet-50 frontier points only if time remains

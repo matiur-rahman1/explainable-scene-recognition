@@ -71,10 +71,10 @@ sun397_100,clip_zeroshot,vg_layercam,gradcam++,delta_auc,500,-0.0608,0.0439,-0.1
 sun397_100,clip_zeroshot,vg_layercam,layercam,delta_auc,500,-0.0608,-0.0608,0.0,-0.0164,0.0169,0.9962,0.9962,False
 sun397_100,clip_zeroshot,vg_layercam,hirescam,delta_auc,500,-0.0608,-0.0723,0.0115,-0.0029,0.0258,0.116388,0.232776,False
 sun397_100,clip_zeroshot,vg_layercam,random,delta_auc,500,-0.0608,0.0013,-0.062,-0.0812,-0.0429,0.0001,0.0005,True
-intel_defended,resnet50,sac_b0p2,pgd_at,cosine_sim,400,0.8989,0.8591,0.0398,0.0308,0.0485,0.0001,0.0006,True
-intel_defended,resnet50,sac_b0p2,pgd_at,spearman_rho,400,0.8199,0.7375,0.0824,0.0683,0.0966,0.0001,0.0006,True
-intel_defended,resnet50,sac_b0p2,pgd_at,top20_iou,400,0.5163,0.4499,0.0663,0.0503,0.082,0.0001,0.0006,True
-intel_defended,resnet50,sac_b0p2,pgd_at,delta_auc,400,0.1737,0.173,0.0008,-0.0054,0.0069,0.814119,0.814119,False
+intel_defended,resnet50,sac_b0p2,pgd_at,cosine_sim,600,0.8949,0.8514,0.0435,0.0355,0.0514,0.0001,0.0006,True
+intel_defended,resnet50,sac_b0p2,pgd_at,spearman_rho,600,0.8137,0.7266,0.0872,0.0745,0.0997,0.0001,0.0006,True
+intel_defended,resnet50,sac_b0p2,pgd_at,top20_iou,600,0.5056,0.428,0.0776,0.0643,0.0906,0.0001,0.0006,True
+intel_defended,resnet50,sac_b0p2,pgd_at,delta_auc,600,0.1798,0.1778,0.002,-0.0032,0.007,0.448455,0.448455,False
 intel_defended,resnet50,sac_b0p2,trades,delta_auc,600,0.1798,0.0609,0.1188,0.1117,0.126,0.0001,0.0006,True
 intel_defended,resnet50,sac_b0p2,mart,delta_auc,600,0.1798,0.064,0.1158,0.1074,0.1242,0.0001,0.0006,True
 intel_defended,convnext_tiny,sac_b0p2,pgd_at,cosine_sim,600,0.9865,0.9668,0.0197,0.0163,0.0234,0.0001,0.0008,True

@@ -213,9 +213,22 @@ def worker_loop(gpu_id: int, units: List[Dict[str, Any]], found: Dict[str, Path]
                 log_path=str(log_file),
             )
             adversary.seed = 42 + s
-            # Run official standard evaluation (APGD-CE, APGD-T, FAB-T, Square 5000 queries)
+            # Intel Natural Scenes has K=6 classes -> at most K-1=5 non-true target classes!
+            adversary.apgd_targeted.n_target_classes = 5
+            adversary.fab.n_target_classes = 5
+            # Run official standard evaluation (APGD-CE, APGD-T [5 targets], FAB-T [5 targets], Square 5000 queries)
             bs = 32 if m_name == "swin_tiny" else 50
             x_adv = adversary.run_standard_evaluation(x_all, y_all, bs=bs)
+
+            # Parse per-attack progressive robust accuracies from official AutoAttack log
+            stage_accs: Dict[str, float] = {}
+            if log_file.is_file():
+                import re as _re
+                log_txt = log_file.read_text(encoding="utf-8", errors="ignore")
+                for st_name in ("APGD-CE", "APGD-T", "FAB-T", "SQUARE"):
+                    mm = _re.search(rf"robust accuracy after {st_name}:\s*([0-9.]+)%", log_txt, flags=_re.IGNORECASE)
+                    if mm:
+                        stage_accs[st_name.lower()] = round(float(mm.group(1)) / 100.0, 4)
 
             adv_preds = []
             with torch.no_grad():
@@ -238,6 +251,7 @@ def worker_loop(gpu_id: int, units: List[Dict[str, Any]], found: Dict[str, Path]
                 "epsilon": 0.03,
                 "max_linf_verified": round(max_linf, 5),
                 "clean_accuracy": round(clean_acc, 4),
+                "stage_accuracies": stage_accs,
                 "official_autoattack_accuracy": round(robust_acc, 4),
                 "elapsed_seconds": round(time.perf_counter() - t0, 2),
             }
@@ -270,14 +284,13 @@ def main():
 
     n_img = 16 if args.dry_run else 500
     queue: List[Dict[str, Any]] = []
-    # Seed 0 FIRST across all 8 ConvNeXt & Swin cells (guaranteed core result), then Seeds 1 & 2 if budget allows
-    for s in (0, 1, 2):
-        for m in ("convnext_tiny", "swin_tiny"):
-            for df in ("pgd_at", "sac_b0p2", "trades", "mart"):
-                queue.append({"unit_id": f"rev1_job4_official_aa_{m}_{df}_seed{s}", "model": m, "defense": df, "seed": s, "n_img": n_img})
+    # Core 8 Seed-0 ConvNeXt & Swin cells (4 defenses x 2 backbones) -> finishes cleanly in ~1.2-1.7 h on 2x T4!
+    for m in ("convnext_tiny", "swin_tiny"):
+        for df in ("pgd_at", "sac_b0p2", "trades", "mart"):
+            queue.append({"unit_id": f"rev1_job4_official_aa_{m}_{df}_seed0", "model": m, "defense": df, "seed": 0, "n_img": n_img})
 
     pending = [u for u in queue if not (res_dir / f"{u['unit_id']}.json").is_file()]
-    print(f"[ESTIMATE] Pending units: {len(pending)}/{len(queue)} | Seed-0 core = 8 units (~25-35 min each -> ~2.0-2.5 h on 2x T4)")
+    print(f"[ESTIMATE] Pending units: {len(pending)}/{len(queue)} | Seed-0 core = 8 units (~18-25 min each -> ~1.3-1.7 h on 2x T4)")
 
     n_gpus = min(2, torch.cuda.device_count()) if torch.cuda.is_available() else 0
     budget_sec = args.budget_minutes * 60.0
@@ -290,9 +303,10 @@ def main():
         worker_loop(0, pending, found, test_dir, res_dir, budget_sec, job_t0)
 
     done = sorted(f.name for f in res_dir.glob("rev1_job4_*.json"))
-    (res_dir / "rev1_job4_manifest.json").write_text(json.dumps({"job_id": JOB_ID, "environment": env_meta, "completed": len(done), "files": done}, indent=2), encoding="utf-8")
+    wall_min = round((time.perf_counter() - job_t0) / 60.0, 2)
+    (res_dir / "rev1_job4_manifest.json").write_text(json.dumps({"job_id": JOB_ID, "environment": env_meta, "completed": len(done), "total_wall_minutes": wall_min, "files": done}, indent=2), encoding="utf-8")
     zip_out = shutil.make_archive(str(root / "rev1_job4_results"), "zip", str(res_dir))
-    print(f"\n[COMPLETE] Job 4 finished in {(time.perf_counter()-job_t0)/60:.1f} min -> {zip_out} ({len(done)} files)")
+    print(f"\n[COMPLETE] Job 4 finished in {wall_min:.1f} min -> {zip_out} ({len(done)} files)")
 
 
 if __name__ == "__main__":

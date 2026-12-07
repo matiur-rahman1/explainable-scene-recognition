@@ -74,11 +74,11 @@
 | Job | Notebook (`kaggle_revision/`) | Target Hardware | Projected Wall Time (2× T4) | Actual GPU Hours Used | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **Job 1** | `job1_eval_diagnostics.ipynb` | 2× Tesla T4 | 2.0–3.0 h | **`2.65 h`** (`158.93 min`) | **Ingested (31/43 units; GPU1 OOM on `pytorch_grad_cam` ResNet-50)** |
-| **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | `0.53 h` (`31.9 min`, retry ready) | **Fixed `model_state_dict` + CLIP shape bug; re-run ready (`~40 min`)** |
+| **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | **`2.24 h`** (`0.53 h` aborted + `1.71 h` [`102.5m`] complete) | **Ingested! 15/15 units OK (`0` errors): 3/3-seed XAI all 6 configs, all 6 extra XAI baselines (`Eigen-CAM`, `Ablation-CAM`, `FullGrad`, 12-layer `CLIP Rollout`/`Chefer`), & exact prefix-matched 4-depth Adebayo (`Eigen-CAM = +1.000` at `head_only` on all 3 models!)** |
 | **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 3.5–4.5 h | **`7.82 h`** (`469.47 min`) | **Ingested! 36/36 S6 complete (`n=3` all 12 cells), `ResNet-50` `N=600` backfill done, 8/8 ConvNeXt & Swin ROAD/Logit/Mean done, val-only `β ∈ {0.0, 0.2}` done, 4 FP32 Seed-0 ckpts saved for Job 4** *(stopped gracefully at 450m guard before `β ∈ {0.05, 0.1}` val-only and ResNet-50 ROAD)* |
 | **Job 3** | `job3_trades_mart_frontier.ipynb` | 2× Tesla T4 | 4.0–5.0 h | `0.0 h` | **Optimized & ready (reuses `wave-1-batch-a`/`b` for TRADES `β=6` & MART `β=5`, saving ~2.5 h!)** |
 | **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.0–3.0 h | `0.0 h` | **Ready right now! Loads all 8 ConvNeXt & Swin Seed-0 ckpts directly from `job2_complete_s6_and_val` + `wave-1-batch-a`/`b` (zero retraining!)** |
-| **Job 5** | `job5_extra_dataset_and_alp.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Lowest priority (quota permitting) |
-| **Total (Rev 1)** | — | **2× Tesla T4** | **~19–20 h (Jobs 1–4)** | **`11.00 h` completed (+ Job 1B retry running)** | **Job 2 ingested; Job 4 & Job 3 next!** |
+| **Job 5** | `job5_extra_dataset_and_alp.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Lowest priority (skip if staying under `<=20 h` total budget) |
+| **Total (Rev 1)** | — | **2× Tesla T4** | **~18.5–20.5 h (Jobs 1–4)** | **`12.71 h` completed** | **Jobs 1, 1B, and 2 COMPLETE! Job 4 & Job 3 running next!** |
 
 *(Note: Kaggle bills wall-clock session time on `GPU T4 x2` against the ~30 h/week GPU quota. Actual hours will be recorded from each job's `elapsed_seconds` JSON field as outputs are ingested.)*

@@ -74,7 +74,7 @@
 | Job | Notebook (`kaggle_revision/`) | Target Hardware | Projected Wall Time (2× T4) | Actual GPU Hours Used | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **Job 1** | `job1_eval_diagnostics.ipynb` | 2× Tesla T4 | 2.0–3.0 h | **`2.65 h`** (`158.93 min`) | **Ingested (31/43 units; GPU1 OOM on `pytorch_grad_cam` ResNet-50)** |
-| **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | `0.0 h` | **Ready (completes remaining 13 XAI units in pure PyTorch, zero OOM)** |
+| **Job 1B** | `job1b_complete_xai.ipynb` | 2× Tesla T4 | 0.6–0.8 h | `0.53 h` (`31.9 min`, retry ready) | **Fixed `model_state_dict` + CLIP shape bug; re-run ready (`~40 min`)** |
 | **Job 2** | `job2_complete_s6_and_val_beta.ipynb` | 2× Tesla T4 | 3.5–4.5 h | `0.0 h` | **Upgraded & ready (0 duplicate training; completes 36/36 S6 + 12/12 ROAD/Logit/Mean + val β + saves 4 FP32 ckpts for Job 4)** |
 | **Job 3** | `job3_trades_mart_frontier.ipynb` | 2× Tesla T4 | 6.0–7.5 h | `0.0 h` | Queued |
 | **Job 4** | `job4_official_autoattack.ipynb` | 2× Tesla T4 | 2.5–3.5 h | `0.0 h` | Queued (will load Job 2 FP32 ckpts directly) |

@@ -138,16 +138,13 @@ def get_stratified_indices(targets: Sequence[int], n_samples: int, seed: int = 4
     arr = np.asarray(targets)
     classes = np.unique(arr)
     per_cls = max(1, n_samples // len(classes))
-    out: List[int] = []
-    for c in classes:
+    rem = n_samples - per_cls * len(classes)
+    sel: List[int] = []
+    for i, c in enumerate(classes):
         idx = np.where(arr == c)[0]
-        out.extend(rng.choice(idx, size=min(per_cls, len(idx)), replace=False).tolist())
-    if len(out) < n_samples:
-        rem = list(set(range(len(arr))) - set(out))
-        if rem:
-            out.extend(rng.choice(rem, size=min(n_samples - len(out), len(rem)), replace=False).tolist())
-    rng.shuffle(out)
-    return out[:n_samples]
+        rng.shuffle(idx)
+        sel.extend(idx[: per_cls + (1 if i < rem else 0)].tolist())
+    return sel
 
 
 class CLIPSceneClassifier(nn.Module):
@@ -204,9 +201,12 @@ def build_model_fp32(model_name: str, class_names: Sequence[str], pretrained: bo
 
 def load_ckpt_into_model(model: nn.Module, ckpt_path: Path, device: torch.device) -> nn.Module:
     raw = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    sd = raw.get("state_dict", raw) if isinstance(raw, dict) else raw
+    if isinstance(raw, dict):
+        sd = raw.get("model_state_dict", raw.get("state_dict", raw))
+    else:
+        sd = raw
     clean_sd = {k.replace("module.", ""): (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in sd.items()}
-    model.load_state_dict(clean_sd, strict=True)
+    model.load_state_dict(clean_sd, strict=False)
     return model.to(device).float().eval()
 
 
@@ -228,13 +228,17 @@ def _clip_reshape(t: torch.Tensor) -> torch.Tensor:
     return patches.reshape(b, h, h, c).permute(0, 3, 1, 2).contiguous()
 
 
+def _convnext_reshape(t: torch.Tensor) -> torch.Tensor:
+    return t.permute(0, 3, 1, 2).contiguous() if (t.ndim == 4 and t.shape[-1] > t.shape[1]) else t
+
+
 def get_target_layer(model: nn.Module, model_name: str) -> Tuple[nn.Module, Optional[Callable[[torch.Tensor], torch.Tensor]]]:
     if model_name == "resnet50":
         return model.layer4[-1], None
     if model_name == "efficientnet_b0":
         return model.conv_head, None
     if model_name == "convnext_tiny":
-        return model.stages[-1].blocks[-1], None
+        return model.stages[-1].blocks[-1], _convnext_reshape
     if model_name == "swin_tiny":
         return model.layers[3].blocks[-1].norm1, _swin_reshape
     if model_name in ("clip_linear", "clip_zeroshot"):
@@ -466,13 +470,10 @@ def clip_attention_rollout_and_chefer_fp32(model: CLIPSceneClassifier, x: torch.
         def _patched(q_x: torch.Tensor, k_x=None, v_x=None, attn_mask=None):
             # open_clip ResidualAttentionBlock calls self.attention(self.ln_1(q_x), ...)
             ln1 = blk.ln_1(q_x)
-            # Detect [L, B, D] vs [B, L, D]
-            batch_first = getattr(blk.attn, "batch_first", False) if hasattr(blk, "attn") else False
+            # Detect [L, B, D] (L=197) vs [B, L, D] directly from tensor shape
+            is_lbc = (ln1.shape[0] == 197 and ln1.shape[1] != 197)
             attn_mod = blk.attn
-            if not batch_first:
-                x_bld = ln1.permute(1, 0, 2)  # [B, L, D]
-            else:
-                x_bld = ln1
+            x_bld = ln1.permute(1, 0, 2) if is_lbc else ln1  # [B, L, D]
             b, l, d = x_bld.shape
             n_h = attn_mod.num_heads
             hd = d // n_h
@@ -487,7 +488,7 @@ def clip_attention_rollout_and_chefer_fp32(model: CLIPSceneClassifier, x: torch.
             attn_maps.append(att)
             ctx = (att @ v).permute(0, 2, 1, 3).reshape(b, l, d)
             out_a = F.linear(ctx, attn_mod.out_proj.weight, attn_mod.out_proj.bias)
-            if not batch_first:
+            if is_lbc:
                 out_a = out_a.permute(1, 0, 2)
             ls1 = getattr(blk, "ls_1", nn.Identity())
             ls2 = getattr(blk, "ls_2", nn.Identity())

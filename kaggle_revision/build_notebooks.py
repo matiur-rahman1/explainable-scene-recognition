@@ -33,9 +33,15 @@ JOBS = [
     ),
     (
         "job4_official_autoattack",
-        "Revision-1 — Kaggle Job 4: Official `autoattack` Standard Suite (APGD-CE, APGD-T, FAB-T, Square-5000, ~3–4 h)",
+        "Revision-1 — Kaggle Job 4: Official `autoattack` Standard Suite (ConvNeXt-Tiny + Swin-Tiny, N=500)",
         "!pip install -q timm==1.0.30 kagglehub git+https://github.com/fra31/auto-attack.git",
-        "--budget_minutes 270",
+        "--budget_minutes 420",
+    ),
+    (
+        "job4b_swin_official_aa",
+        "Revision-1 — Kaggle Job 4B: Official `autoattack` Standard Suite (Swin-Tiny 4/4 Seed 0, ~4.5–5.5 h)",
+        "!pip install -q timm==1.0.30 kagglehub git+https://github.com/fra31/auto-attack.git",
+        "--models swin_tiny --budget_minutes 420",
     ),
     (
         "job5_extra_dataset_and_alp",
@@ -59,7 +65,8 @@ def make_cell(cell_type: str, source: str):
 
 def main():
     for stem, title, pip_cmd, run_flags in JOBS:
-        py_src = (ROOT / f"{stem}.py").read_text(encoding="utf-8")
+        src_stem = "job4_official_autoattack" if stem == "job4b_swin_official_aa" else stem
+        py_src = (ROOT / f"{src_stem}.py").read_text(encoding="utf-8")
         nb = {
             "nbformat": 4,
             "nbformat_minor": 5,

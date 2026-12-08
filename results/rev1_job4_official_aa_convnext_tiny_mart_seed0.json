@@ -1,0 +1,27 @@
+{
+  "unit_id": "rev1_job4_official_aa_convnext_tiny_mart_seed0",
+  "status": "ok",
+  "attack_suite": "official_autoattack_standard",
+  "attacks": [
+    "apgd-ce",
+    "apgd-t",
+    "fab-t",
+    "square-5000"
+  ],
+  "model": "convnext_tiny",
+  "defense": "mart",
+  "seed": 0,
+  "checkpoint": "best_convnext_tiny_mart_intel_seed0.pth",
+  "num_eval_images": 500,
+  "epsilon": 0.03,
+  "max_linf_verified": 0.03,
+  "clean_accuracy": 0.86,
+  "stage_accuracies": {
+    "apgd-ce": 0.718,
+    "apgd-t": 0.704,
+    "fab-t": 0.704,
+    "square": 0.704
+  },
+  "official_autoattack_accuracy": 0.704,
+  "elapsed_seconds": 12778.11
+}

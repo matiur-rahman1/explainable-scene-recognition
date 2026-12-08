@@ -273,6 +273,7 @@ def main():
     p.add_argument("--data_dir", type=str, default=None)
     p.add_argument("--out_root", type=str, default=None)
     p.add_argument("--budget_minutes", type=float, default=270.0)
+    p.add_argument("--models", type=str, default="convnext_tiny,swin_tiny")
     p.add_argument("--dry_run", action="store_true")
     args = p.parse_args()
 
@@ -285,7 +286,8 @@ def main():
     n_img = 16 if args.dry_run else 500
     queue: List[Dict[str, Any]] = []
     # Core 8 Seed-0 ConvNeXt & Swin cells (4 defenses x 2 backbones) -> finishes cleanly in ~1.2-1.7 h on 2x T4!
-    for m in ("convnext_tiny", "swin_tiny"):
+    sel_models = [m.strip() for m in args.models.split(",") if m.strip()]
+    for m in sel_models:
         for df in ("pgd_at", "sac_b0p2", "trades", "mart"):
             queue.append({"unit_id": f"rev1_job4_official_aa_{m}_{df}_seed0", "model": m, "defense": df, "seed": 0, "n_img": n_img})
 

@@ -1,0 +1,39 @@
+using standard version including apgd-ce, apgd-t, fab-t, square.
+initial accuracy: 92.60%
+apgd-ce - 1/10 - 21 out of 50 successfully perturbed
+apgd-ce - 2/10 - 12 out of 50 successfully perturbed
+apgd-ce - 3/10 - 6 out of 50 successfully perturbed
+apgd-ce - 4/10 - 11 out of 50 successfully perturbed
+apgd-ce - 5/10 - 19 out of 50 successfully perturbed
+apgd-ce - 6/10 - 13 out of 50 successfully perturbed
+apgd-ce - 7/10 - 19 out of 50 successfully perturbed
+apgd-ce - 8/10 - 13 out of 50 successfully perturbed
+apgd-ce - 9/10 - 5 out of 50 successfully perturbed
+apgd-ce - 10/10 - 4 out of 13 successfully perturbed
+robust accuracy after APGD-CE: 68.00% (total time 398.8 s)
+apgd-t - 1/7 - 0 out of 50 successfully perturbed
+apgd-t - 2/7 - 0 out of 50 successfully perturbed
+apgd-t - 3/7 - 1 out of 50 successfully perturbed
+apgd-t - 4/7 - 2 out of 50 successfully perturbed
+apgd-t - 5/7 - 0 out of 50 successfully perturbed
+apgd-t - 6/7 - 2 out of 50 successfully perturbed
+apgd-t - 7/7 - 0 out of 40 successfully perturbed
+robust accuracy after APGD-T: 67.00% (total time 1855.9 s)
+fab-t - 1/7 - 0 out of 50 successfully perturbed
+fab-t - 2/7 - 0 out of 50 successfully perturbed
+fab-t - 3/7 - 0 out of 50 successfully perturbed
+fab-t - 4/7 - 0 out of 50 successfully perturbed
+fab-t - 5/7 - 0 out of 50 successfully perturbed
+fab-t - 6/7 - 0 out of 50 successfully perturbed
+fab-t - 7/7 - 0 out of 35 successfully perturbed
+robust accuracy after FAB-T: 67.00% (total time 5500.4 s)
+square - 1/7 - 0 out of 50 successfully perturbed
+square - 2/7 - 0 out of 50 successfully perturbed
+square - 3/7 - 0 out of 50 successfully perturbed
+square - 4/7 - 0 out of 50 successfully perturbed
+square - 5/7 - 0 out of 50 successfully perturbed
+square - 6/7 - 0 out of 50 successfully perturbed
+square - 7/7 - 0 out of 35 successfully perturbed
+robust accuracy after SQUARE: 67.00% (total time 12689.0 s)
+max Linf perturbation: 0.03000, nan in tensor: 0, max: 1.00000, min: 0.00000
+robust accuracy: 67.00%

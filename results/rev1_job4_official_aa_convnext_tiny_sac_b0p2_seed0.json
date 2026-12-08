@@ -1,0 +1,27 @@
+{
+  "unit_id": "rev1_job4_official_aa_convnext_tiny_sac_b0p2_seed0",
+  "status": "ok",
+  "attack_suite": "official_autoattack_standard",
+  "attacks": [
+    "apgd-ce",
+    "apgd-t",
+    "fab-t",
+    "square-5000"
+  ],
+  "model": "convnext_tiny",
+  "defense": "sac_b0p2",
+  "seed": 0,
+  "checkpoint": "best_convnext_tiny_sac_beta0p2_intel_seed0.pth",
+  "num_eval_images": 500,
+  "epsilon": 0.03,
+  "max_linf_verified": 0.03,
+  "clean_accuracy": 0.926,
+  "stage_accuracies": {
+    "apgd-ce": 0.68,
+    "apgd-t": 0.67,
+    "fab-t": 0.67,
+    "square": 0.67
+  },
+  "official_autoattack_accuracy": 0.67,
+  "elapsed_seconds": 12721.63
+}

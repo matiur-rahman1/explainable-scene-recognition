@@ -25,3 +25,12 @@ All edits on branch `revision-1` follow strict log-to-manuscript provenance (`AU
 - `paper/main.tex` & `paper/main_single_author.tex`: Added verified ORCID iDs (`0009-0002-1525-2879` MD Matiur Rahman; `0000-0002-1453-2468` Huanjie Tao), updated Abstract, integrated 36/36 S6 Reduced AutoAttack, Seed-0 Official Standard AutoAttack (ConvNeXt + Swin), TRADES/MART matched frontiers, 3-seed ALP, 3-seed XAI + extra baselines + VG-LayerCAM ablation + 4-depth Adebayo check, and 3rd aerial benchmark `NWPU-RESISC45` (39/39 units). Updated Limitations honestly.
 - `paper/highlights.txt`: Created 5 Elsevier submission highlights (each <= 85 characters).
 - `REVISION_REPORT.md`: Finalized 5-section Revision-1 audit and Kaggle GPU ledger.
+
+## 2026-12-14 — Revision-2 Priority 1 (Official AutoAttack Anomaly Audit & 3-Seed Kaggle Notebooks)
+
+| Date | File | Old → New | Reason |
+| :--- | :--- | :--- | :--- |
+| 2026-12-14 | `AUDIT_REV2_P1.md` | *(new file)* | Priority 1 7-axis forensic code & log audit of the ConvNeXt (`32.40%` vs `67.00%`) and Swin (`6.40%` / `6.80%`) Official AutoAttack anomalies (`job4_official_autoattack.py`, `job2_complete_s6_and_val_beta.py`, `wave1_batch_a_defenses.py`, S4/S6/Job-2/Job-4 raw logs). |
+| 2026-12-14 | `kaggle_revision/rev2_p1_official_aa_3seeds.py` | *(new file)* | Resumable dual-T4 strict-FP32 Priority 1 verification script covering all 12 units (`ConvNeXt-Tiny` & `Swin-Tiny` × `{PGD-AT, SAC β=0.2}` × Seeds `{0,1,2}`) at `eps=0.03, N=500`. Fixes `strict=True` loading, logs full checkpoint path/SHA-256/on-disk dtypes, asserts `eval()`/FP32/wrapper parity, runs same-checkpoint `Clean/FGSM/PGD-10/APGD-CE(25)/Unbounded-PGD(0.50)` pre-AA diagnostics, and adds a 15-min within-seed stochasticity check for ConvNeXt PGD-AT Seed 0. |
+| 2026-12-14 | `kaggle_revision/build_rev2_notebooks.py`, `kaggle_revision/rev2_p1a_convnext_s01.ipynb`, `kaggle_revision/rev2_p1b_convnext_s2_swin_s012.ipynb` | *(new files)* | Packaged Priority 1 into two `<= 8 h` dual-T4 Kaggle notebooks (`~5.5–7.4 h` and `~5.0–6.5 h`, tiny `< 1 MB` results zips, FP32 checkpoints saved outside zips). |
+

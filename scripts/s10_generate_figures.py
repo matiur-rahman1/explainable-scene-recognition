@@ -584,15 +584,15 @@ def make_pipeline_overview():
             ha="center", va="center", fontsize=13.2, fontweight="bold", color="#0F172A")
 
     cards = [
-        (0.18, "1. Scene Benchmarks", C_BLUE, "#EEF6FC", [
-            "• Intel Natural Scenes:",
-            "  6 classes, 17,034 images",
-            "  (11,932 tr / 2,102 val / 3,000 te)",
-            "• SUN397-100 Protocol:",
-            "  100 classes, 10,000 images",
-            "  (4,250 tr / 750 val / 5,000 te)",
-            "• Stratified 85/15 Split, 3 Seeds",
-            "  McNemar + Holm–Bonferroni",
+        (0.18, "1. Three Scene Benchmarks", C_BLUE, "#EEF6FC", [
+            "• Intel Natural Scenes (6c):",
+            "  17,034 imgs (85/15 split, 3,000 te)",
+            "• SUN397-100 (100c, indoor/nat.):",
+            "  10,000 imgs (4,250 tr / 5,000 te)",
+            "• NWPU-RESISC45 (45c, aerial):",
+            "  31,500 imgs (80/20 split, 3 seeds)",
+            "• Statistical Tests (3 Seeds):",
+            "  Per-seed & pooled McNemar + Holm",
         ]),
         (3.75, "2. Five Archs (Six Configs)", C_YELLOW, "#FFF9EB", [
             "• Classical & Mobile CNNs:",
@@ -605,24 +605,24 @@ def make_pipeline_overview():
             "  CLIP Zero-Shot & Linear Probe",
         ]),
         (7.32, "3. XAI & VG-LayerCAM", C_GREEN, "#ECFDF5", [
-            "• 8 Methods (N=1,000, Seed 0):",
-            "  Grad-CAM, ++, LayerCAM, HiRes,",
-            "  XGrad, Score-CAM, Random",
+            "• 11 Baselines (3-Seed + Extra):",
+            "  Grad/++/Layer/HiRes/XGrad/Score,",
+            "  Eigen/Ablation/FullGrad/Chefer",
             "• Proposed: VG-LayerCAM",
             "  2nd-order grad-energy channel gate",
-            "• 3 Mechanistic Diagnostics:",
-            "  Adebayo Rand., Swin Stages 2–4,",
-            "  CLIP LayerNorm ReLU vs |A| Gate",
+            "• Mechanistic Diagnostics:",
+            "  4-depth Adebayo, Swin Stages 1–4,",
+            "  CLIP ReLU vs |A|, Logit-ΔAUC & ROAD",
         ]),
-        (10.89, "4. Reduced AA & SAC-PGD-AT", C_ORANGE, "#FFF3EC", [
-            "• Strict-FP32 Attack Suite:",
-            "  FGSM, FGSM_pred, PGD-10,",
-            "  Reduced AA (25-st APGD, 120-q Sq)",
+        (10.89, "4. Attacks & SAC-PGD-AT", C_ORANGE, "#FFF3EC", [
+            "• Strict-FP32 Attack Suites:",
+            "  FGSM, PGD-10, 36/36 Reduced AA,",
+            "  Official Standard AA (N=500)",
             "• Proposed: SAC-PGD-AT",
             "  L_CE + β ||Ē(x) − Ē(x_PGD)||²_F",
-            "• Canonical Baselines (3 Seeds):",
-            "  PGD-AT, TRADES (β=6), MART (β=5)",
-            "• CAM Drift + Post-Defense ΔAUC",
+            "• Matched Defense Frontiers:",
+            "  PGD-AT, TRADES (β=1,2,6),",
+            "  MART (β=2,5), ALP (w=0.5, 3s)",
         ]),
     ]
     cw, ch = 3.30, 3.55

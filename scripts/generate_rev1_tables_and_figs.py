@@ -58,7 +58,7 @@ def gen_tab9_xai_extended():
 
     tex = r"""\begin{table*}[t!]
 \centering
-\caption{Revision-1 extended XAI faithfulness on Intel Natural Scenes: 3-seed $\Delta\text{AUC}$ (mean $\pm$ std across Seeds 0--2, $N=200$/seed) for core methods alongside additional Seed-0 baselines (Eigen-CAM, Ablation-CAM, FullGrad for CNNs, and 12-layer Chefer grad-attention for CLIP ViT-B/16; Attention Rollout yielded $-0.0159$ on CLIP Linear and $-0.0186$ on CLIP Zero-Shot).}
+\caption{Multi-seed and extended XAI faithfulness on Intel Natural Scenes: 3-seed $\Delta\text{AUC}$ (mean $\pm$ std across Seeds 0--2, $N=200$/seed) for core methods alongside additional Seed-0 baselines (Eigen-CAM, Ablation-CAM, FullGrad for CNNs, and 12-layer Chefer grad-attention for CLIP ViT-B/16; Attention Rollout yielded $-0.0159$ on CLIP Linear and $-0.0186$ on CLIP Zero-Shot).}
 \label{tab:rev1_xai_ext}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -164,7 +164,7 @@ def gen_tab11_nwpu():
 
     tex = r"""\begin{table*}[t!]
 \centering
-\caption{Aerial remote-sensing generalization on \textbf{NWPU-RESISC45} (45 classes, 31,500 images, 80/20 stratified split, 3 seeds): undefended Clean Accuracy, Macro-F1, PGD-10 ($\epsilon=0.03$), 6-method XAI $\Delta\text{AUC}$ ($N=300$, Seed~0), and 3-seed adversarial defenses (3-epoch budget, subset clean/PGD-10).}
+\caption{Aerial remote-sensing generalization on \textbf{NWPU-RESISC45} \cite{cheng2017remote} (45 classes, 31,500 images, 80/20 stratified split, 3 seeds): undefended Clean Accuracy, Macro-F1, PGD-10 ($\epsilon=0.03$, $N=500$ stratified), 6-method XAI $\Delta\text{AUC}$ ($N=300$, Seed~0), and 3-seed adversarial defenses (3-epoch budget, evaluated on the $N=500$ stratified test subset).}
 \label{tab:rev1_nwpu}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
@@ -204,12 +204,18 @@ def gen_fig7_frontier_and_nwpu():
         for df, dmk, dlbl in [("pgd_at", "^", "PGD"), ("sac_b0p2", "*", "SAC")]:
             x = s6[m][df]["clean_accuracy"]["mean"]*100
             y = s6[m][df]["autoattack_ensemble_accuracy"]["mean"]*100
-            ax1.scatter([x], [y], color=col, marker=dmk, s=95 if dmk == "*" else 60, edgecolors="black", linewidths=0.6, zorder=5)
-            ax1.annotate(dlbl, (x, y), textcoords="offset points", xytext=(-18 if df=="pgd_at" else 5, -10 if df=="pgd_at" else 3), fontsize=8, fontweight="bold" if df=="sac_b0p2" else "normal", color=col)
+            ax1.scatter([x], [y], color=col, marker=dmk, s=105 if dmk == "*" else 65, edgecolors="black", linewidths=0.6, zorder=5)
+            if m == "convnext_tiny":
+                xyoff = (-28, 3) if df == "pgd_at" else (-8, -14)
+            else:
+                xyoff = (-28, -4) if df == "pgd_at" else (6, -4)
+            ax1.annotate(dlbl, (x, y), textcoords="offset points", xytext=xyoff, fontsize=8.2, fontweight="bold" if df=="sac_b0p2" else "normal", color=col)
 
+    ax1.set_xlim(83.8, 94.8)
+    ax1.set_ylim(36.5, 73.5)
     ax1.set_xlabel("Clean Accuracy (%)", fontsize=10)
     ax1.set_ylabel("Reduced AutoAttack Accuracy (%)", fontsize=10)
-    ax1.set_title("(a) Matched Clean--Robust Frontier (Intel, 3-Epoch)", fontsize=10.5, fontweight="bold")
+    ax1.set_title("(a) Matched Clean–Robust Frontier (Intel, 3-Epoch)", fontsize=10.5, fontweight="bold")
     ax1.grid(True, linestyle="--", alpha=0.35)
     ax1.legend(fontsize=8.5, loc="lower left")
 

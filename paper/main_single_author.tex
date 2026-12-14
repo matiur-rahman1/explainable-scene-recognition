@@ -49,13 +49,13 @@
 
 \title{Explainable Deep Learning for Scene Classification and Pattern Recognition: A Controlled Cross-Paradigm Benchmark and Attribution-Consistent Adversarial Regularizer}
 
-\author[ntu]{MD Matiur Rahman\corref{cor1}}
+\author[dsl]{MD Matiur Rahman\corref{cor1}}
 \ead{matiurrahman1353@gmail.com}
 \ead[url]{https://orcid.org/0009-0002-1525-2879}
 
 \cortext[cor1]{Corresponding author.}
 
-\address[ntu]{School of Artificial Intelligence and Computer Science, Nantong University, Nantong 226019, China}
+\address[dsl]{Daffodil Software Limited, Dhaka, Bangladesh}
 
 \begin{abstract}
 Deep scene classifiers across convolutional, transformer, and vision--language paradigms often achieve indistinguishable clean accuracy while differing sharply in attribution faithfulness and adversarial vulnerability. We present a controlled strict-FP32, multi-seed cross-paradigm benchmark with mechanistic diagnostics spanning five architectures (six configurations)---ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, Swin-Tiny, and CLIP ViT-B/16 (zero-shot and linear-probe)---across three domains: Intel Natural Scenes (6 classes), SUN397-100 (100 classes), and aerial NWPU-RESISC45 (45 classes). We evaluate two targeted modules: Variance-Gated LayerCAM (VG-LayerCAM) for Swin-Tiny and depthwise-convolutional attribution, and Spatial Attribution-Consistent Adversarial Training (SAC-PGD-AT) for attribution stability. Across all three domains and 3-seed replication, VG-LayerCAM ranks first on Swin-Tiny ($\Delta\text{AUC}=+0.1997\pm0.0053$ 3-seed Intel, $+0.2610$ SUN397, $+0.2217$ NWPU-RESISC45; outperforming Grad-CAM, LayerCAM, HiResCAM, Eigen-CAM, and Ablation-CAM), statistically ties Grad-CAM on Intel ConvNeXt-Tiny, and trails HiResCAM on EfficientNet-B0 and signed Grad-CAM on CLIP (where $|A|$ gating restores parity). Across all 12/12 3-seed defended configurations under reduced AutoAttack ($\epsilon=0.03$), matched TRADES ($\beta\in\{1,2,6\}$) and MART ($\beta\in\{2,5\}$) frontiers, 3-seed Adversarial Logit Pairing, and Seed-0 official standard AutoAttack ($N=500$), SAC-PGD-AT preserves post-defense Logit-$\Delta\text{AUC}$/ROAD faithfulness, reduces ConvNeXt-Tiny cross-seed Top-20\% CAM IoU standard deviation by $66\times$ ($0.1134\to0.0017$), holds $67.00\%$ official AutoAttack on ConvNeXt-Tiny (vs.\ $32.40\%$ PGD-AT), and gains $+3.20$ percentage points PGD-10 on aerial NWPU-RESISC45, while exposing that both PGD-AT ($6.40\%$) and SAC-PGD-AT ($6.80\%$) collapse on Swin-Tiny under full standard AutoAttack where TRADES/MART retain $60.60\%/60.80\%$.

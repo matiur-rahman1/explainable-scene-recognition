@@ -252,6 +252,7 @@ def gen_fig7_frontier_and_nwpu():
     ax2.axhline(0, color="black", linewidth=0.8)
     ax2.set_xticks(x)
     ax2.set_xticklabels(datasets, fontsize=9)
+    ax2.set_ylim(-0.12, 0.305)
     ax2.set_ylabel("Faithfulness $\\Delta$AUC (higher is better)", fontsize=10)
     ax2.set_title("(b) Swin-Tiny XAI Replication Across 3 Domains", fontsize=10.5, fontweight="bold")
     ax2.grid(True, axis="y", linestyle="--", alpha=0.35)

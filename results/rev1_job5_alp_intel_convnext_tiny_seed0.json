@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "model": "convnext_tiny",
+  "defense": "alp_w0p5",
+  "seed": 0,
+  "clean_accuracy": 0.9023,
+  "pgd10_001": 0.8597,
+  "pgd10_003": 0.713,
+  "unit_id": "rev1_job5_alp_intel_convnext_tiny_seed0",
+  "elapsed_seconds": 3504.91
+}

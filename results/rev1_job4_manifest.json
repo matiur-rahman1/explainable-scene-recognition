@@ -2,7 +2,7 @@
   "job_id": "rev1_job4_official_autoattack",
   "environment": {
     "job_id": "rev1_job4_official_autoattack",
-    "timestamp_utc": "2026-12-07T22:23:02.455713+00:00",
+    "timestamp_utc": "2026-12-12T12:07:42.810095+00:00",
     "torch_version": "2.11.0+cu130",
     "timm_version": "1.0.30",
     "autoattack_module": "/usr/local/lib/python3.13/dist-packages/autoattack/__init__.py",
@@ -10,11 +10,11 @@
     "gpu_name": "Tesla T4"
   },
   "completed": 4,
-  "total_wall_minutes": 425.19,
+  "total_wall_minutes": 216.38,
   "files": [
-    "rev1_job4_official_aa_convnext_tiny_mart_seed0.json",
-    "rev1_job4_official_aa_convnext_tiny_pgd_at_seed0.json",
-    "rev1_job4_official_aa_convnext_tiny_sac_b0p2_seed0.json",
-    "rev1_job4_official_aa_convnext_tiny_trades_seed0.json"
+    "rev1_job4_official_aa_swin_tiny_mart_seed0.json",
+    "rev1_job4_official_aa_swin_tiny_pgd_at_seed0.json",
+    "rev1_job4_official_aa_swin_tiny_sac_b0p2_seed0.json",
+    "rev1_job4_official_aa_swin_tiny_trades_seed0.json"
   ]
 }

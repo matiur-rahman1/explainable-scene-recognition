@@ -101,11 +101,12 @@ def get_dirs(out_root: Optional[str] = None) -> Tuple[Path, Path, Path]:
 
 def discover_extra_dataset(extra_dir: Optional[str] = None) -> Tuple[Optional[str], Optional[Path]]:
     """Auto-discover NWPU-RESISC45 (45 cls), AID (30 cls), or MIT Indoor-67 (67 cls) in /kaggle/input."""
+    img_exts = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}
     cands: List[Path] = [Path(extra_dir)] if extra_dir else []
     k_in = Path("/kaggle/input")
     if k_in.is_dir():
         for d in sorted(k_in.rglob("*")):
-            if d.is_dir() and len(d.parts) <= 6:
+            if d.is_dir() and len(d.parts) <= 10:
                 cands.append(d)
     for tag, expected_cls in [("nwpu_resisc45", 45), ("aid", 30), ("mit_indoor67", 67)]:
         for d in cands:
@@ -113,11 +114,14 @@ def discover_extra_dataset(extra_dir: Optional[str] = None) -> Tuple[Optional[st
                 continue
             subs = [s for s in d.iterdir() if s.is_dir() and not s.name.startswith(".")]
             if len(subs) == expected_cls:
-                # Verify first subfolder has image files
-                imgs = list(subs[0].glob("*.jpg")) + list(subs[0].glob("*.png")) + list(subs[0].glob("*.jpeg")) + list(subs[0].glob("*.tif"))
+                # Verify first subfolder has image files (case-insensitive)
+                imgs = [f for f in subs[0].iterdir() if f.is_file() and f.suffix.lower() in img_exts]
                 if len(imgs) >= 10:
                     print(f"[EXTRA DATASET] Detected {tag} ({expected_cls} classes) at {d}")
                     return tag, d
+    if k_in.is_dir():
+        top_dirs = [str(p) for p in sorted(k_in.rglob("*")) if p.is_dir() and len(p.parts) <= 7][:25]
+        print("[EXTRA DATASET] Scanned /kaggle/input dirs:", top_dirs)
     print("[EXTRA DATASET] None attached under /kaggle/input (attach NWPU-RESISC45, AID, or MIT-Indoor-67 to run Part B).")
     return None, None
 

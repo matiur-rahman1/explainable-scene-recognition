@@ -1,0 +1,25 @@
+{
+  "job_id": "rev1_job3_trades_mart_frontier",
+  "environment": {
+    "job_id": "rev1_job3_trades_mart_frontier",
+    "timestamp_utc": "2026-12-12T18:26:15.917002+00:00",
+    "torch_version": "2.11.0+cu130",
+    "timm_version": "1.0.30",
+    "gpu_count": 2,
+    "gpu_name": "Tesla T4"
+  },
+  "completed": 11,
+  "files": [
+    "rev1_job3_mart_b2p0_convnext_tiny_seed0.json",
+    "rev1_job3_mart_b2p0_convnext_tiny_seed1.json",
+    "rev1_job3_mart_b2p0_swin_tiny_seed0.json",
+    "rev1_job3_mart_b2p0_swin_tiny_seed1.json",
+    "rev1_job3_trades_b1p0_convnext_tiny_seed0.json",
+    "rev1_job3_trades_b1p0_convnext_tiny_seed1.json",
+    "rev1_job3_trades_b1p0_swin_tiny_seed0.json",
+    "rev1_job3_trades_b1p0_swin_tiny_seed1.json",
+    "rev1_job3_trades_b2p0_convnext_tiny_seed0.json",
+    "rev1_job3_trades_b2p0_convnext_tiny_seed1.json",
+    "rev1_job3_trades_b2p0_swin_tiny_seed0.json"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "unit_id": "rev1_job5_nwpu_resisc45_undef_resnet50_seed1",
+  "dataset": "nwpu_resisc45",
+  "num_classes": 45,
+  "model": "resnet50",
+  "seed": 1,
+  "clean_acc": 0.76,
+  "macro_f1": 0.7548,
+  "pgd10_003": 0.002,
+  "elapsed_seconds": 142.67
+}

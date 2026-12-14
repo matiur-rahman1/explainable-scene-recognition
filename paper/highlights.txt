@@ -1,0 +1,5 @@
+- Strict-FP32 benchmark of 5 architectures across Intel, SUN397-100, and NWPU-RESISC45.
+- VG-LayerCAM ranks first on Swin-Tiny across all three domains and 3-seed XAI checks.
+- SAC-PGD-AT preserves Logit-DeltaAUC/ROAD faithfulness and cuts CAM IoU std by 66x.
+- Official AutoAttack confirms ConvNeXt SAC (67.0%) vs Swin PGD/SAC collapse (<7%).
+- Matched TRADES/MART frontiers and aerial defenses reveal backbone-dominant limits.

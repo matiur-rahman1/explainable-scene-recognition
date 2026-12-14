@@ -1,0 +1,11 @@
+{
+  "unit_id": "rev1_job5_nwpu_resisc45_undef_clip_linear_seed2",
+  "dataset": "nwpu_resisc45",
+  "num_classes": 45,
+  "model": "clip_linear",
+  "seed": 2,
+  "clean_acc": 0.6267,
+  "macro_f1": 0.6064,
+  "pgd10_003": 0.0,
+  "elapsed_seconds": 199.88
+}

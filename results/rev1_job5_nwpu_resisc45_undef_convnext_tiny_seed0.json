@@ -1,0 +1,11 @@
+{
+  "unit_id": "rev1_job5_nwpu_resisc45_undef_convnext_tiny_seed0",
+  "dataset": "nwpu_resisc45",
+  "num_classes": 45,
+  "model": "convnext_tiny",
+  "seed": 0,
+  "clean_acc": 0.9044,
+  "macro_f1": 0.9036,
+  "pgd10_003": 0.0,
+  "elapsed_seconds": 377.3
+}

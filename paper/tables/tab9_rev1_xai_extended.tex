@@ -1,0 +1,19 @@
+\begin{table*}[t!]
+\centering
+\caption{Revision-1 extended XAI faithfulness on Intel Natural Scenes: 3-seed $\Delta\text{AUC}$ (mean $\pm$ std across Seeds 0--2, $N=200$/seed) for core methods alongside additional Seed-0 baselines (Eigen-CAM, Ablation-CAM, FullGrad for CNNs, and 12-layer Chefer grad-attention for CLIP ViT-B/16; Attention Rollout yielded $-0.0159$ on CLIP Linear and $-0.0186$ on CLIP Zero-Shot).}
+\label{tab:rev1_xai_ext}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{Grad-CAM (3s)} & \textbf{HiResCAM (3s)} & \textbf{VG-LayerCAM (3s)} & \textbf{Eigen-CAM} & \textbf{Ablation-CAM} & \textbf{FullGrad} & \textbf{Chefer Attn.} \\
+\midrule
+ConvNeXt-Tiny & $+0.2983 \pm 0.0244$ & $+0.2984 \pm 0.0244$ & $+0.3068 \pm 0.0306$ & $-0.0001$ & $+0.1416$ & $+0.1538$ & --- \\
+Swin-Tiny & $-0.1081 \pm 0.0102$ & $+0.0809 \pm 0.0171$ & $+0.1997 \pm 0.0053$ & $+0.1240$ & $+0.1600$ & --- & --- \\
+EfficientNet-B0 & $+0.1552 \pm 0.0355$ & $+0.2568 \pm 0.0188$ & $+0.0568 \pm 0.0101$ & $-0.0904$ & $+0.0302$ & $+0.0893$ & --- \\
+ResNet-50 & $+0.2052 \pm 0.0032$ & $+0.2052 \pm 0.0032$ & $+0.1834 \pm 0.0042$ & $-0.1379$ & $+0.1766$ & $+0.1186$ & --- \\
+CLIP Linear & $+0.1028 \pm 0.0004$ & $-0.0786 \pm 0.0007$ & $-0.0544 \pm 0.0005$ & $-0.0206$ & $-0.0262$ & --- & $+0.0609$ \\
+CLIP Zero-Shot & $+0.1085 \pm 0.0000$ & $-0.0716 \pm 0.0000$ & $-0.0509 \pm 0.0000$ & $-0.0160$ & $-0.0154$ & --- & $+0.0619$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

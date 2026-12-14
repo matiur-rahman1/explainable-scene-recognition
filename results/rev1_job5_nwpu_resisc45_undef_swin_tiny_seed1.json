@@ -1,0 +1,11 @@
+{
+  "unit_id": "rev1_job5_nwpu_resisc45_undef_swin_tiny_seed1",
+  "dataset": "nwpu_resisc45",
+  "num_classes": 45,
+  "model": "swin_tiny",
+  "seed": 1,
+  "clean_acc": 0.9144,
+  "macro_f1": 0.9141,
+  "pgd10_003": 0.0,
+  "elapsed_seconds": 186.51
+}

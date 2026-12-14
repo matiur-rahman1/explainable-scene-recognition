@@ -1,0 +1,27 @@
+{
+  "unit_id": "rev1_job4_official_aa_swin_tiny_mart_seed0",
+  "status": "ok",
+  "attack_suite": "official_autoattack_standard",
+  "attacks": [
+    "apgd-ce",
+    "apgd-t",
+    "fab-t",
+    "square-5000"
+  ],
+  "model": "swin_tiny",
+  "defense": "mart",
+  "seed": 0,
+  "checkpoint": "best_swin_tiny_mart_intel_seed0.pth",
+  "num_eval_images": 500,
+  "epsilon": 0.03,
+  "max_linf_verified": 0.03,
+  "clean_accuracy": 0.796,
+  "stage_accuracies": {
+    "apgd-ce": 0.628,
+    "apgd-t": 0.608,
+    "fab-t": 0.608,
+    "square": 0.608
+  },
+  "official_autoattack_accuracy": 0.608,
+  "elapsed_seconds": 11072.1
+}

@@ -1,0 +1,29 @@
+\begin{table*}[t!]
+\centering
+\caption{Matched-frontier defense comparison on Intel Natural Scenes: 3-seed S6 Reduced AutoAttack ($\epsilon=0.03$), TRADES ($\beta \in \{1,2,6\}$) and MART ($\beta \in \{2,5\}$) sweeps, 3-seed Adversarial Logit Pairing (ALP, $w=0.5$, $^\dagger$PGD-10 accuracy), Seed-0 \textbf{official standard AutoAttack} (\texttt{autoattack} v.standard: APGD-CE, APGD-T, FAB-T, Square-5000, $N=500$), and post-defense Logit-$\Delta\text{AUC}$ and ROAD faithfulness.}
+\label{tab:rev1_frontier_aa}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Backbone} & \textbf{Defense} & \textbf{$n$} & \textbf{Clean (\%)} & \textbf{Red.\ AA (\%)} & \textbf{Official AA ($N=500$)} & \textbf{Logit $\Delta\text{AUC}$} & \textbf{ROAD} \\
+\midrule
+ConvNeXt-Tiny & PGD-AT ($\beta=0$) & 3 & $92.57 \pm 0.65$ & $63.37 \pm 4.66$ & $32.40\%$ & $+1.2797$ & $+0.1671$ \\
+ConvNeXt-Tiny & SAC-PGD-AT ($\beta=0.2$) & 3 & $92.50 \pm 0.80$ & $62.20 \pm 6.65$ & $67.00\%$ & $+0.8298$ & $+0.1267$ \\
+ConvNeXt-Tiny & TRADES ($\beta=6.0$) & 3 & $88.03 \pm 0.17$ & $70.47 \pm 0.45$ & $69.40\%$ & $+0.6220$ & $+0.0943$ \\
+ConvNeXt-Tiny & MART ($\beta=5.0$) & 3 & $84.50 \pm 1.31$ & $68.90 \pm 1.31$ & $70.40\%$ & $+0.8456$ & $+0.0999$ \\
+ConvNeXt-Tiny & TRADES ($\beta=1.0$) & 2 & $92.31 \pm 0.12$ & $65.25 \pm 0.35$ & --- & $+0.7634 \pm 0.0800$ & --- \\
+ConvNeXt-Tiny & TRADES ($\beta=2.0$) & 2 & $90.63 \pm 0.20$ & $68.55 \pm 0.05$ & --- & $+0.6726 \pm 0.0926$ & --- \\
+ConvNeXt-Tiny & MART ($\beta=2.0$) & 2 & $86.85 \pm 0.05$ & $68.50 \pm 0.70$ & --- & $+0.7786 \pm 0.0218$ & --- \\
+ConvNeXt-Tiny & ALP ($w=0.5$, PGD-10) & 3 & $90.18 \pm 0.37$ & $70.75 \pm 0.39$$^\dagger$ & --- & --- & --- \\
+\midrule
+Swin-Tiny & PGD-AT ($\beta=0$) & 3 & $93.33 \pm 0.40$ & $40.70 \pm 2.45$ & $6.40\%$ & $+0.8772$ & $+0.1130$ \\
+Swin-Tiny & SAC-PGD-AT ($\beta=0.2$) & 3 & $93.57 \pm 0.50$ & $40.67 \pm 2.66$ & $6.80\%$ & $+0.9319$ & $+0.1082$ \\
+Swin-Tiny & TRADES ($\beta=6.0$) & 3 & $84.83 \pm 0.69$ & $61.07 \pm 0.77$ & $60.60\%$ & $+0.4500$ & $+0.0554$ \\
+Swin-Tiny & MART ($\beta=5.0$) & 3 & $80.73 \pm 0.34$ & $59.57 \pm 0.74$ & $60.80\%$ & $+0.4094$ & $+0.0397$ \\
+Swin-Tiny & TRADES ($\beta=1.0$) & 2 & $90.91 \pm 0.09$ & $56.25 \pm 0.35$ & --- & $+0.6122 \pm 0.0640$ & --- \\
+Swin-Tiny & TRADES ($\beta=2.0$) & 1 & $87.87$ & $60.80$ & --- & $+0.5301$ & --- \\
+Swin-Tiny & MART ($\beta=2.0$) & 2 & $82.66 \pm 0.13$ & $60.75 \pm 0.95$ & --- & $+0.4043 \pm 0.0426$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,11 @@
+{
+  "unit_id": "rev1_job5_nwpu_resisc45_undef_efficientnet_b0_seed0",
+  "dataset": "nwpu_resisc45",
+  "num_classes": 45,
+  "model": "efficientnet_b0",
+  "seed": 0,
+  "clean_acc": 0.8556,
+  "macro_f1": 0.8564,
+  "pgd10_003": 0.0,
+  "elapsed_seconds": 102.59
+}

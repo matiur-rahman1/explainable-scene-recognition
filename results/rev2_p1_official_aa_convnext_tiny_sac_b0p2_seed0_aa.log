@@ -1,0 +1,39 @@
+using standard version including apgd-ce, apgd-t, fab-t, square.
+initial accuracy: 91.40%
+apgd-ce - 1/10 - 21 out of 50 successfully perturbed
+apgd-ce - 2/10 - 12 out of 50 successfully perturbed
+apgd-ce - 3/10 - 8 out of 50 successfully perturbed
+apgd-ce - 4/10 - 15 out of 50 successfully perturbed
+apgd-ce - 5/10 - 20 out of 50 successfully perturbed
+apgd-ce - 6/10 - 11 out of 50 successfully perturbed
+apgd-ce - 7/10 - 16 out of 50 successfully perturbed
+apgd-ce - 8/10 - 12 out of 50 successfully perturbed
+apgd-ce - 9/10 - 7 out of 50 successfully perturbed
+apgd-ce - 10/10 - 1 out of 7 successfully perturbed
+robust accuracy after APGD-CE: 66.80% (total time 419.3 s)
+apgd-t - 1/7 - 0 out of 50 successfully perturbed
+apgd-t - 2/7 - 0 out of 50 successfully perturbed
+apgd-t - 3/7 - 0 out of 50 successfully perturbed
+apgd-t - 4/7 - 1 out of 50 successfully perturbed
+apgd-t - 5/7 - 1 out of 50 successfully perturbed
+apgd-t - 6/7 - 1 out of 50 successfully perturbed
+apgd-t - 7/7 - 0 out of 34 successfully perturbed
+robust accuracy after APGD-T: 66.20% (total time 1941.8 s)
+fab-t - 1/7 - 0 out of 50 successfully perturbed
+fab-t - 2/7 - 0 out of 50 successfully perturbed
+fab-t - 3/7 - 0 out of 50 successfully perturbed
+fab-t - 4/7 - 0 out of 50 successfully perturbed
+fab-t - 5/7 - 0 out of 50 successfully perturbed
+fab-t - 6/7 - 0 out of 50 successfully perturbed
+fab-t - 7/7 - 0 out of 31 successfully perturbed
+robust accuracy after FAB-T: 66.20% (total time 5911.3 s)
+square - 1/7 - 0 out of 50 successfully perturbed
+square - 2/7 - 0 out of 50 successfully perturbed
+square - 3/7 - 0 out of 50 successfully perturbed
+square - 4/7 - 0 out of 50 successfully perturbed
+square - 5/7 - 0 out of 50 successfully perturbed
+square - 6/7 - 0 out of 50 successfully perturbed
+square - 7/7 - 0 out of 31 successfully perturbed
+robust accuracy after SQUARE: 66.20% (total time 13316.7 s)
+max Linf perturbation: 0.03000, nan in tensor: 0, max: 1.00000, min: 0.00000
+robust accuracy: 66.20%

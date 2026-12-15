@@ -1,0 +1,140 @@
+{
+  "job_id": "rev2_p1_official_aa_3seeds",
+  "environment": {
+    "job_id": "rev2_p1_official_aa_3seeds",
+    "preset": "p1a",
+    "timestamp_utc": "2026-12-14T07:40:00.966681+00:00",
+    "torch_version": "2.11.0+cu130",
+    "timm_version": "1.0.30",
+    "autoattack_module": "/usr/local/lib/python3.13/dist-packages/autoattack/__init__.py",
+    "gpu_count": 2,
+    "gpu_name": "Tesla T4",
+    "disk_free_gb_start": 19.5
+  },
+  "total_wall_minutes": 560.07,
+  "completed_unit_files": [
+    "rev2_p1_official_aa_convnext_tiny_pgd_at_seed0.json",
+    "rev2_p1_official_aa_convnext_tiny_pgd_at_seed1.json",
+    "rev2_p1_official_aa_convnext_tiny_sac_b0p2_seed0.json",
+    "rev2_p1_official_aa_convnext_tiny_sac_b0p2_seed1.json"
+  ],
+  "duplicate_checkpoints_seen": {},
+  "aggregated": {
+    "convnext_tiny": {
+      "pgd_at": {
+        "num_seeds": 2,
+        "seeds": [
+          0,
+          1
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.924,
+            "fgsm_003": 0.718,
+            "pgd10_003": 0.664,
+            "fgsm_minus_pgd10": 0.054,
+            "apgd_ce_25": 0.656,
+            "official_apgd_ce": 0.656,
+            "official_apgd_t": 0.65,
+            "official_fab_t": 0.65,
+            "official_aa": 0.65,
+            "warnings": []
+          },
+          {
+            "seed": 1,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.934,
+            "fgsm_003": 0.828,
+            "pgd10_003": 0.644,
+            "fgsm_minus_pgd10": 0.184,
+            "apgd_ce_25": 0.568,
+            "official_apgd_ce": 0.332,
+            "official_apgd_t": 0.28,
+            "official_fab_t": 0.264,
+            "official_aa": 0.264,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.929,
+          "std": 0.005
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.773,
+          "std": 0.055
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.654,
+          "std": 0.01
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.612,
+          "std": 0.044
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.457,
+          "std": 0.193
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 2,
+        "seeds": [
+          0,
+          1
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.914,
+            "fgsm_003": 0.724,
+            "pgd10_003": 0.68,
+            "fgsm_minus_pgd10": 0.044,
+            "apgd_ce_25": 0.672,
+            "official_apgd_ce": 0.668,
+            "official_apgd_t": 0.662,
+            "official_fab_t": 0.662,
+            "official_aa": 0.662,
+            "warnings": []
+          },
+          {
+            "seed": 1,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.936,
+            "fgsm_003": 0.748,
+            "pgd10_003": 0.702,
+            "fgsm_minus_pgd10": 0.046,
+            "apgd_ce_25": 0.682,
+            "official_apgd_ce": 0.682,
+            "official_apgd_t": 0.678,
+            "official_fab_t": 0.678,
+            "official_aa": 0.678,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.925,
+          "std": 0.011
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.736,
+          "std": 0.012
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.691,
+          "std": 0.011
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.677,
+          "std": 0.005
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.67,
+          "std": 0.008
+        }
+      }
+    }
+  }
+}

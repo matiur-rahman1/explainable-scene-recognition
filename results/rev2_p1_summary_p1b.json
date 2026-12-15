@@ -1,0 +1,260 @@
+{
+  "job_id": "rev2_p1_official_aa_3seeds",
+  "environment": {
+    "job_id": "rev2_p1_official_aa_3seeds",
+    "preset": "p1b",
+    "timestamp_utc": "2026-12-14T06:53:23.206793+00:00",
+    "torch_version": "2.11.0+cu130",
+    "timm_version": "1.0.30",
+    "autoattack_module": "/usr/local/lib/python3.13/dist-packages/autoattack/__init__.py",
+    "gpu_count": 2,
+    "gpu_name": "Tesla T4",
+    "disk_free_gb_start": 19.5
+  },
+  "total_wall_minutes": 485.72,
+  "completed_unit_files": [
+    "rev2_p1_official_aa_convnext_tiny_pgd_at_seed2.json",
+    "rev2_p1_official_aa_convnext_tiny_sac_b0p2_seed2.json",
+    "rev2_p1_official_aa_swin_tiny_pgd_at_seed0.json",
+    "rev2_p1_official_aa_swin_tiny_pgd_at_seed1.json",
+    "rev2_p1_official_aa_swin_tiny_pgd_at_seed2.json",
+    "rev2_p1_official_aa_swin_tiny_sac_b0p2_seed0.json",
+    "rev2_p1_official_aa_swin_tiny_sac_b0p2_seed1.json",
+    "rev2_p1_official_aa_swin_tiny_sac_b0p2_seed2.json"
+  ],
+  "duplicate_checkpoints_seen": {},
+  "aggregated": {
+    "convnext_tiny": {
+      "pgd_at": {
+        "num_seeds": 1,
+        "seeds": [
+          2
+        ],
+        "per_seed": [
+          {
+            "seed": 2,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.934,
+            "fgsm_003": 0.728,
+            "pgd10_003": 0.67,
+            "fgsm_minus_pgd10": 0.058,
+            "apgd_ce_25": 0.658,
+            "official_apgd_ce": 0.658,
+            "official_apgd_t": 0.658,
+            "official_fab_t": 0.658,
+            "official_aa": 0.658,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.934,
+          "std": 0.0
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.728,
+          "std": 0.0
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.67,
+          "std": 0.0
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.658,
+          "std": 0.0
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.658,
+          "std": 0.0
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 1,
+        "seeds": [
+          2
+        ],
+        "per_seed": [
+          {
+            "seed": 2,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.938,
+            "fgsm_003": 0.746,
+            "pgd10_003": 0.696,
+            "fgsm_minus_pgd10": 0.05,
+            "apgd_ce_25": 0.686,
+            "official_apgd_ce": 0.686,
+            "official_apgd_t": 0.684,
+            "official_fab_t": 0.684,
+            "official_aa": 0.684,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.938,
+          "std": 0.0
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.746,
+          "std": 0.0
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.696,
+          "std": 0.0
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.686,
+          "std": 0.0
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.684,
+          "std": 0.0
+        }
+      }
+    },
+    "swin_tiny": {
+      "pgd_at": {
+        "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.936,
+            "fgsm_003": 0.816,
+            "pgd10_003": 0.512,
+            "fgsm_minus_pgd10": 0.304,
+            "apgd_ce_25": 0.426,
+            "official_apgd_ce": 0.136,
+            "official_apgd_t": 0.094,
+            "official_fab_t": 0.082,
+            "official_aa": 0.082,
+            "warnings": []
+          },
+          {
+            "seed": 1,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.934,
+            "fgsm_003": 0.834,
+            "pgd10_003": 0.48,
+            "fgsm_minus_pgd10": 0.354,
+            "apgd_ce_25": 0.42,
+            "official_apgd_ce": 0.106,
+            "official_apgd_t": 0.08,
+            "official_fab_t": 0.072,
+            "official_aa": 0.072,
+            "warnings": []
+          },
+          {
+            "seed": 2,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.936,
+            "fgsm_003": 0.834,
+            "pgd10_003": 0.518,
+            "fgsm_minus_pgd10": 0.316,
+            "apgd_ce_25": 0.422,
+            "official_apgd_ce": 0.084,
+            "official_apgd_t": 0.06,
+            "official_fab_t": 0.042,
+            "official_aa": 0.042,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.9353,
+          "std": 0.0009
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.828,
+          "std": 0.0085
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.5033,
+          "std": 0.0167
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.4227,
+          "std": 0.0025
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.0653,
+          "std": 0.017
+        }
+      },
+      "sac_b0p2": {
+        "num_seeds": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.932,
+            "fgsm_003": 0.844,
+            "pgd10_003": 0.472,
+            "fgsm_minus_pgd10": 0.372,
+            "apgd_ce_25": 0.402,
+            "official_apgd_ce": 0.098,
+            "official_apgd_t": 0.058,
+            "official_fab_t": 0.048,
+            "official_aa": 0.048,
+            "warnings": []
+          },
+          {
+            "seed": 1,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.938,
+            "fgsm_003": 0.832,
+            "pgd10_003": 0.488,
+            "fgsm_minus_pgd10": 0.344,
+            "apgd_ce_25": 0.416,
+            "official_apgd_ce": 0.102,
+            "official_apgd_t": 0.048,
+            "official_fab_t": 0.036,
+            "official_aa": 0.036,
+            "warnings": []
+          },
+          {
+            "seed": 2,
+            "source_type": "trained_canonical_fp32",
+            "clean": 0.94,
+            "fgsm_003": 0.822,
+            "pgd10_003": 0.522,
+            "fgsm_minus_pgd10": 0.3,
+            "apgd_ce_25": 0.422,
+            "official_apgd_ce": 0.108,
+            "official_apgd_t": 0.078,
+            "official_fab_t": 0.068,
+            "official_aa": 0.068,
+            "warnings": []
+          }
+        ],
+        "clean_accuracy": {
+          "mean": 0.9367,
+          "std": 0.0034
+        },
+        "fgsm_003_accuracy": {
+          "mean": 0.8327,
+          "std": 0.009
+        },
+        "pgd10_003_accuracy": {
+          "mean": 0.494,
+          "std": 0.0208
+        },
+        "apgd_ce_25step_accuracy": {
+          "mean": 0.4133,
+          "std": 0.0084
+        },
+        "official_autoattack_accuracy": {
+          "mean": 0.0507,
+          "std": 0.0132
+        }
+      }
+    }
+  }
+}

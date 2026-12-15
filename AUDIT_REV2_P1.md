@@ -52,3 +52,35 @@ Created `kaggle_revision/rev2_p1_official_aa_3seeds.py` packaged into two `<= 8 
 - **`kaggle_revision/rev2_p1b_convnext_s2_swin_s012.ipynb`** (`--preset p1b --budget_minutes 460`): ConvNeXt-Tiny Seed 2 + Swin-Tiny Seeds `{0, 1, 2}` × `{pgd_at, sac_b0p2}` (8 units, `~5.0–6.5 h` on 2× T4).
 
 Every unit enforces `strict=True`, logs full path + SHA-256 + on-disk tensor dtypes, verifies `eval()` / FP32 / wrapper normalization parity (`< 1e-4`), runs same-checkpoint pre-AA diagnostics (`Clean`, `FGSM`, `PGD-10`, `25-step APGD-CE`, `Unbounded PGD-0.50`, `FGSM-PGD10 gap`) on the exact `N=500` subset, and then runs official `AutoAttack(version='standard', eps=0.03)`.
+
+---
+
+## 4. Priority 1 Kaggle Results Verdict (12/12 Units Completed, Zero Bugs)
+
+**Execution:** `rev2_p1a_convnext_s01.ipynb` (`560.07 min` = `9.33 h` wall) + `rev2_p1b_convnext_s2_swin_s012.ipynb` (`485.72 min` = `8.10 h` wall) on Kaggle 2× Tesla T4 (`PyTorch 2.11.0+cu130`, `timm 1.0.30`). All 12/12 units trained cleanly from S1 clean checkpoints in native FP32 (`num_workers=0`, `strict=True`, `all_modules_eval=True`, `all_params_fp32=True`, `wrapper_vs_manual_norm_max_logit_diff=0.0`, `max_linf=0.03000`, `nan_count=0`, `Unb0.5=0.00%`, zero AutoAttack warnings).
+
+### Verdict: **NO CODE BUG FOUND — Both Anomalies Are Real Weak-Adversary Overfitting Under 2-Step PGD ($\alpha=1.25\varepsilon$)**
+
+| Model | Defense | Seed | Clean | FGSM (.03) | PGD-10 (.03) | FGSM−PGD10 | APGD-CE (25) | Official APGD-CE (100) | APGD-T | FAB-T | **Official AA (Std)** |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ConvNeXt-Tiny** | **PGD-AT ($\beta=0.0$)** | 0 | 92.40% | 71.80% | 66.40% | +5.40 pp | 65.60% | 65.60% | 65.00% | 65.00% | **65.00%** |
+| **ConvNeXt-Tiny** | **PGD-AT ($\beta=0.0$)** | 1 | 93.40% | **82.80%** | 64.40% | **+18.40 pp** | 56.80% | **33.20%** | 28.00% | 26.40% | **26.40%** |
+| **ConvNeXt-Tiny** | **PGD-AT ($\beta=0.0$)** | 2 | 93.40% | 72.80% | 67.00% | +5.80 pp | 65.80% | 65.80% | 65.80% | 65.80% | **65.80%** |
+| *ConvNeXt-Tiny* | *PGD-AT Mean ± SD (`ddof=0`)* | *n=3* | *93.07 ± 0.47%* | *75.80 ± 4.97%* | *65.93 ± 1.11%* | *+9.87 pp* | *62.73 ± 4.20%* | *54.87 ± 15.32%* | *52.93%* | *52.40%* | ***52.40 ± 18.39%*** *(sample SD 22.52%)* |
+| **ConvNeXt-Tiny** | **SAC ($\beta=0.2$)** | 0 | 91.40% | 72.40% | 68.00% | +4.40 pp | 67.20% | 66.80% | 66.20% | 66.20% | **66.20%** |
+| **ConvNeXt-Tiny** | **SAC ($\beta=0.2$)** | 1 | 93.60% | 74.80% | 70.20% | +4.60 pp | 68.20% | 68.20% | 67.80% | 67.80% | **67.80%** |
+| **ConvNeXt-Tiny** | **SAC ($\beta=0.2$)** | 2 | 93.80% | 74.60% | 69.60% | +5.00 pp | 68.60% | 68.60% | 68.40% | 68.40% | **68.40%** |
+| *ConvNeXt-Tiny* | *SAC Mean ± SD (`ddof=0`)* | *n=3* | *92.93 ± 1.09%* | *73.93 ± 1.09%* | *69.27 ± 0.93%* | *+4.67 pp* | *68.00 ± 0.59%* | *67.87 ± 0.77%* | *67.47%* | *67.47%* | ***67.47 ± 0.93%*** *(sample SD 1.14%)* |
+| **Swin-Tiny** | **PGD-AT ($\beta=0.0$)** | 0 | 93.60% | 81.60% | 51.20% | +30.40 pp | 42.60% | 13.60% | 9.40% | 8.20% | **8.20%** |
+| **Swin-Tiny** | **PGD-AT ($\beta=0.0$)** | 1 | 93.40% | 83.40% | 48.00% | +35.40 pp | 42.00% | 10.60% | 8.00% | 7.20% | **7.20%** |
+| **Swin-Tiny** | **PGD-AT ($\beta=0.0$)** | 2 | 93.60% | 83.40% | 51.80% | +31.60 pp | 42.20% | 8.40% | 6.00% | 4.20% | **4.20%** |
+| *Swin-Tiny* | *PGD-AT Mean ± SD (`ddof=0`)* | *n=3* | *93.53 ± 0.09%* | *82.80 ± 0.85%* | *50.33 ± 1.67%* | *+32.47 pp* | *42.27 ± 0.25%* | *10.87 ± 2.13%* | *7.80%* | *6.53%* | ***6.53 ± 1.70%*** *(sample SD 2.08%)* |
+| **Swin-Tiny** | **SAC ($\beta=0.2$)** | 0 | 93.20% | 84.40% | 47.20% | +37.20 pp | 40.20% | 9.80% | 5.80% | 4.80% | **4.80%** |
+| **Swin-Tiny** | **SAC ($\beta=0.2$)** | 1 | 93.80% | 83.20% | 48.80% | +34.40 pp | 41.60% | 10.20% | 4.80% | 3.60% | **3.60%** |
+| **Swin-Tiny** | **SAC ($\beta=0.2$)** | 2 | 94.00% | 82.20% | 52.20% | +30.00 pp | 42.20% | 10.80% | 7.80% | 6.80% | **6.80%** |
+| *Swin-Tiny* | *SAC Mean ± SD (`ddof=0`)* | *n=3* | *93.67 ± 0.34%* | *83.27 ± 0.90%* | *49.40 ± 2.08%* | *+33.87 pp* | *41.33 ± 0.84%* | *10.27 ± 0.41%* | *6.13%* | *5.07%* | ***5.07 ± 1.32%*** *(sample SD 1.62%)* |
+
+**Key Takeaways:**
+1. **ConvNeXt-Tiny PGD-AT exhibits stochastic 1-of-3-seed weak-adversary collapse:** Seeds 0 & 2 hold `65.00%` and `65.80%` (nearly matching SAC's `66.20%`, `67.80%`, `68.40%`), while Seed 1 collapses to `26.40%` (with `FGSM=82.80%`, `+18.40 pp` FGSM−PGD-10 gap, and `8×` higher attribution drift `reg_loss=0.04999` vs `0.006`). In Revision-1 Job 2 (`num_workers=2`), Seed 0 hit this same collapsed basin (`32.40%`). Thus the `67.00% vs 32.40%` single-seed contrast **does NOT hold across seeds** (`+1.2 pp` on S0, `+41.4 pp` on S1, `+2.6 pp` on S2; 3-seed paired $t$-test $p > 0.25$) and **must be dropped from the Abstract**.
+2. **Swin-Tiny collapses consistently across 6/6 seeds (`6.53 ± 1.70%` PGD-AT, `5.07 ± 1.32%` SAC):** Every single Swin seed shows a `+30.0 to +37.2 pp` FGSM−PGD-10 gap and collapses immediately under **100-step untargeted `APGD-CE`** (`42%` at 25 steps → `8.4–13.6%` at 100 steps), NOT under Square-5000 (`0.00%` Square drop across all 12/12 runs).
+

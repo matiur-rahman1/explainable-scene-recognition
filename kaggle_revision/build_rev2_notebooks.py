@@ -34,6 +34,24 @@ REV2_P1_JOBS = [
             "- Notebook: **rev1-job2-s6-val-beta** (Job 2 Seed-0 FP32 defended checkpoints for exact audit)\n"
         ),
     ),
+    (
+        "rev2_p2_eval_reanalysis",
+        "rev2_p2_eval_reanalysis",
+        "Revision-2 Priority 2 — Eval-Only Reanalysis (2a/2b/2c/2e/2g) + Frontier 100-Step APGD-CE (~4.5–5.5 h)",
+        "!pip install -q timm==1.0.30 open-clip-torch==4.2.2 kagglehub git+https://github.com/fra31/auto-attack.git",
+        "--budget_minutes 420",
+        "rev2_p2_results.zip",
+        (
+            "- Dataset: **Intel Image Classification** (`puneet6060/intel-image-classification`)\n"
+            "- Dataset: **NWPU-RESISC45** (for P2g CLIP aerial prompt & val-selected linear probe re-check)\n"
+            "- Notebook: **notebook12b3779eb4** (S1 clean ResNet-50, EfficientNet-B0, ConvNeXt-Tiny seeds 0–2)\n"
+            "- Notebook: **notebook04eeb49274** (S1 clean Swin-Tiny & CLIP-Linear seeds 0–2)\n"
+            "- Notebook: **rev2_p1a_convnext_s01** (Native-FP32 P1 ConvNeXt PGD-AT & SAC seeds 0–1)\n"
+            "- Notebook: **rev2_p1b_convnext_s2_swin_s012** (Native-FP32 P1 ConvNeXt seed 2 & Swin seeds 0–2)\n"
+            "- Notebook: **Wave 1 Batch-A** (TRADES/MART ConvNeXt seeds 0–2)\n"
+            "- Notebook: **Wave 1 Batch-B** (TRADES/MART Swin seeds 0–2)\n"
+        ),
+    ),
 ]
 
 
@@ -87,18 +105,22 @@ def main() -> None:
                 ),
                 make_cell(
                     "code",
-                    "# Cell 3: Execute resumable dual-T4 Priority 1 verification (strict FP32)\n"
+                    "# Cell 3: Execute resumable dual-T4 job (strict FP32)\n"
                     f"!python3 /kaggle/working/{py_stem}.py {run_flags}\n",
                 ),
                 make_cell(
                     "code",
-                    "# Cell 4: Verify output zip & print per-seed summary\n"
+                    "# Cell 4: Verify output zip & print summary/manifest\n"
                     "import glob, json, os\n"
                     "for p in sorted(glob.glob('/kaggle/working/rev2_*.zip')):\n"
-                    "    print(f'DOWNLOAD READY: {p} ({os.path.getsize(p)/1024:.1f} KB)')\n"
+                    "    print(f'DOWNLOAD READY: {p} ({os.path.getsize(p)/(1024**2):.2f} MB)')\n"
                     "for sp in sorted(glob.glob('/kaggle/working/results/rev2_p1_summary_*.json')):\n"
                     "    print('\\n=== SUMMARY:', os.path.basename(sp), '===')\n"
-                    "    print(json.dumps(json.load(open(sp))['aggregated'], indent=2))\n",
+                    "    print(json.dumps(json.load(open(sp))['aggregated'], indent=2))\n"
+                    "for mp_f in sorted(glob.glob('/kaggle/working/results/rev2_p2_manifest.json')):\n"
+                    "    d = json.load(open(mp_f))\n"
+                    "    print('\\n=== PRIORITY 2 MANIFEST ===')\n"
+                    "    print('Wall min:', d.get('total_wall_minutes'), '| Completed:', d.get('completed_files'), '/', d.get('total_planned_units'), '| Status:', d.get('status_counts'))\n",
                 ),
             ],
         }

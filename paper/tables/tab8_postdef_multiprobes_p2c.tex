@@ -1,0 +1,48 @@
+\begin{table*}[t!]
+\centering
+\caption{Post-defense multi-probe faithfulness and PGD-10 ($\epsilon=0.03$) attribution stability across three seeds ($N=200$ images/seed, strict FP32; Mean $\pm$ cross-seed SD). PGD-AT and SAC ($\beta=0.2$) are evaluated on unified native-FP32 Priority-1 checkpoints (Set~F, zero FP16 upcasting); TRADES ($\beta=6$) and MART ($\beta=5$) use saved Wave-1 checkpoints (Set~A, FP16-upcast). On ConvNeXt-Tiny and Swin-Tiny final norm, Grad-CAM and HiResCAM coincide identically (GAP--Linear identity). TRADES/MART faithfulness loss persists across every probe and metric (Prob-Blur, Logit-Blur, ROAD).}
+\label{tab:postdef_p2c}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccc}
+\toprule
+\textbf{Backbone} & \textbf{Defense (Ckpt Set)} & \textbf{Attribution Probe} & \textbf{Prob-Blur $\Delta\uparrow$} & \textbf{Logit-Blur $\Delta\uparrow$} & \textbf{ROAD (Prob)$\uparrow$} & \textbf{Cosine$\uparrow$} & \textbf{Spearman $\rho\uparrow$} & \textbf{Top-20\% IoU$\uparrow$} \\
+\midrule
+\multirow{8}{*}{ConvNeXt-Tiny} & \multirow{2}{*}{PGD-AT ($\beta=0$, Set F)} & VG-LayerCAM & $+0.1935 \pm 0.0223$ & $+0.945 \pm 0.093$ & $+0.1266 \pm 0.0152$ & $0.9719 \pm 0.0169$ & $0.9032 \pm 0.0561$ & $0.6856 \pm 0.0891$ \\
+ &  & Grad-CAM / HiResCAM & $+0.1863 \pm 0.0233$ & $+0.903 \pm 0.113$ & $+0.1206 \pm 0.0122$ & $0.8908 \pm 0.0529$ & $0.8146 \pm 0.0668$ & $0.6482 \pm 0.0923$ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{SAC ($\beta=0.2$, Set F)} & VG-LayerCAM & $+0.1732 \pm 0.0241$ & $+0.839 \pm 0.138$ & $+0.1244 \pm 0.0147$ & $0.9868 \pm 0.0027$ & $0.9531 \pm 0.0071$ & $0.7613 \pm 0.0032$ \\
+ &  & Grad-CAM / HiResCAM & $+0.1614 \pm 0.0232$ & $+0.774 \pm 0.128$ & $+0.1138 \pm 0.0156$ & $0.9370 \pm 0.0019$ & $0.8854 \pm 0.0102$ & $0.7255 \pm 0.0029$ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{TRADES ($\beta=6$, Set A)} & VG-LayerCAM & $+0.1350 \pm 0.0127$ & $+0.578 \pm 0.049$ & $+0.1053 \pm 0.0074$ & $0.9941 \pm 0.0006$ & $0.9773 \pm 0.0021$ & $0.8204 \pm 0.0030$ \\
+ &  & Grad-CAM / HiResCAM & $+0.1291 \pm 0.0111$ & $+0.545 \pm 0.042$ & $+0.1016 \pm 0.0029$ & $0.9581 \pm 0.0018$ & $0.9188 \pm 0.0070$ & $0.7692 \pm 0.0056$ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{MART ($\beta=5$, Set A)} & VG-LayerCAM & $+0.1319 \pm 0.0289$ & $+0.666 \pm 0.128$ & $+0.1015 \pm 0.0051$ & $0.9953 \pm 0.0007$ & $0.9798 \pm 0.0044$ & $0.8301 \pm 0.0120$ \\
+ &  & Grad-CAM / HiResCAM & $+0.1295 \pm 0.0258$ & $+0.647 \pm 0.118$ & $+0.1013 \pm 0.0053$ & $0.9685 \pm 0.0061$ & $0.9426 \pm 0.0094$ & $0.7793 \pm 0.0107$ \\
+\midrule
+\multirow{20}{*}{Swin-Tiny} & \multirow{5}{*}{PGD-AT ($\beta=0$, Set F)} & VG-LayerCAM (pre-attn) & $+0.2068 \pm 0.0116$ & $+0.925 \pm 0.053$ & $+0.1091 \pm 0.0159$ & $0.7708 \pm 0.0482$ & $0.6624 \pm 0.0649$ & $0.4195 \pm 0.0451$ \\
+ &  & Grad-CAM (pre-attn) & $-0.0478 \pm 0.0220$ & $-0.219 \pm 0.123$ & $-0.0338 \pm 0.0143$ & $0.6310 \pm 0.0551$ & $0.2638 \pm 0.0778$ & $0.2292 \pm 0.0248$ \\
+ &  & HiResCAM (pre-attn) & $+0.1277 \pm 0.0304$ & $+0.593 \pm 0.151$ & $+0.0657 \pm 0.0238$ & $0.4035 \pm 0.0383$ & $0.2728 \pm 0.0471$ & $0.2920 \pm 0.0245$ \\
+ &  & VG-LayerCAM (final norm) & $+0.2068 \pm 0.0217$ & $+0.949 \pm 0.097$ & $+0.0959 \pm 0.0128$ & $0.9604 \pm 0.0106$ & $0.8254 \pm 0.0255$ & $0.5081 \pm 0.0303$ \\
+ &  & Grad-CAM / HiRes (final norm) & $+0.2402 \pm 0.0189$ & $+1.093 \pm 0.088$ & $+0.1034 \pm 0.0146$ & $0.8895 \pm 0.0187$ & $0.6383 \pm 0.0372$ & $0.4203 \pm 0.0203$ \\
+\cmidrule(lr){2-9}
+ & \multirow{5}{*}{SAC ($\beta=0.2$, Set F)} & VG-LayerCAM (pre-attn) & $+0.2150 \pm 0.0282$ & $+0.958 \pm 0.115$ & $+0.1146 \pm 0.0095$ & $0.7879 \pm 0.0229$ & $0.6493 \pm 0.0571$ & $0.4035 \pm 0.0219$ \\
+ &  & Grad-CAM (pre-attn) & $-0.0541 \pm 0.0203$ & $-0.224 \pm 0.061$ & $-0.0448 \pm 0.0081$ & $0.5745 \pm 0.0735$ & $0.2822 \pm 0.0285$ & $0.2719 \pm 0.0334$ \\
+ &  & HiResCAM (pre-attn) & $+0.1471 \pm 0.0190$ & $+0.654 \pm 0.096$ & $+0.0670 \pm 0.0186$ & $0.4245 \pm 0.0691$ & $0.3169 \pm 0.0672$ & $0.3022 \pm 0.0315$ \\
+ &  & VG-LayerCAM (final norm) & $+0.2179 \pm 0.0300$ & $+0.989 \pm 0.122$ & $+0.1023 \pm 0.0075$ & $0.9751 \pm 0.0037$ & $0.8478 \pm 0.0206$ & $0.5217 \pm 0.0209$ \\
+ &  & Grad-CAM / HiRes (final norm) & $+0.2521 \pm 0.0214$ & $+1.154 \pm 0.086$ & $+0.1129 \pm 0.0076$ & $0.9020 \pm 0.0102$ & $0.6554 \pm 0.0158$ & $0.4337 \pm 0.0152$ \\
+\cmidrule(lr){2-9}
+ & \multirow{5}{*}{TRADES ($\beta=6$, Set A)} & VG-LayerCAM (pre-attn) & $+0.0857 \pm 0.0196$ & $+0.331 \pm 0.086$ & $+0.0518 \pm 0.0079$ & $0.9705 \pm 0.0024$ & $0.9405 \pm 0.0030$ & $0.7839 \pm 0.0077$ \\
+ &  & Grad-CAM (pre-attn) & $-0.0055 \pm 0.0232$ & $+0.024 \pm 0.110$ & $+0.0065 \pm 0.0076$ & $0.9578 \pm 0.0041$ & $0.8831 \pm 0.0123$ & $0.6653 \pm 0.0123$ \\
+ &  & HiResCAM (pre-attn) & $+0.0412 \pm 0.0126$ & $+0.184 \pm 0.047$ & $+0.0256 \pm 0.0064$ & $0.9143 \pm 0.0154$ & $0.8335 \pm 0.0114$ & $0.6891 \pm 0.0056$ \\
+ &  & VG-LayerCAM (final norm) & $+0.0893 \pm 0.0142$ & $+0.358 \pm 0.058$ & $+0.0674 \pm 0.0043$ & $0.9942 \pm 0.0024$ & $0.9831 \pm 0.0005$ & $0.8347 \pm 0.0091$ \\
+ &  & Grad-CAM / HiRes (final norm) & $+0.0941 \pm 0.0133$ & $+0.377 \pm 0.057$ & $+0.0760 \pm 0.0028$ & $0.9748 \pm 0.0070$ & $0.9374 \pm 0.0054$ & $0.7413 \pm 0.0111$ \\
+\cmidrule(lr){2-9}
+ & \multirow{5}{*}{MART ($\beta=5$, Set A)} & VG-LayerCAM (pre-attn) & $+0.0635 \pm 0.0185$ & $+0.288 \pm 0.090$ & $+0.0285 \pm 0.0107$ & $0.9629 \pm 0.0072$ & $0.9071 \pm 0.0175$ & $0.7534 \pm 0.0171$ \\
+ &  & Grad-CAM (pre-attn) & $+0.0036 \pm 0.0196$ & $+0.028 \pm 0.104$ & $+0.0255 \pm 0.0138$ & $0.9617 \pm 0.0124$ & $0.8908 \pm 0.0196$ & $0.6927 \pm 0.0284$ \\
+ &  & HiResCAM (pre-attn) & $+0.0214 \pm 0.0102$ & $+0.141 \pm 0.063$ & $+0.0148 \pm 0.0050$ & $0.8720 \pm 0.0324$ & $0.8255 \pm 0.0274$ & $0.6955 \pm 0.0362$ \\
+ &  & VG-LayerCAM (final norm) & $+0.0716 \pm 0.0155$ & $+0.327 \pm 0.072$ & $+0.0558 \pm 0.0055$ & $0.9949 \pm 0.0007$ & $0.9735 \pm 0.0048$ & $0.8217 \pm 0.0107$ \\
+ &  & Grad-CAM / HiRes (final norm) & $+0.0707 \pm 0.0153$ & $+0.321 \pm 0.075$ & $+0.0589 \pm 0.0042$ & $0.9821 \pm 0.0033$ & $0.9497 \pm 0.0094$ & $0.7644 \pm 0.0130$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

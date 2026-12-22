@@ -1,0 +1,60 @@
+\begin{table*}[t!]
+\centering
+\caption{Multi-metric attribution faithfulness across all six Intel Natural Scenes configurations ($N=150$ stratified images per seed, strict FP32; $n=3$ seeds for trained backbones, $n=1$ for deterministic CLIP Zero-Shot and Seed-0 Ablation-CAM). Metrics include blurred Insertion--Deletion on probabilities (Prob-Blur $\Delta\text{AUC}\uparrow$) and logits (Logit-Blur $\Delta\text{AUC}\uparrow$), mean-image baseline Insertion--Deletion (Prob-Mean $\Delta\text{AUC}\uparrow$), and Remove-and-Debias (ROAD-Prob and ROAD-Logit$\uparrow$) \cite{rong2022consistent}. Best score per architecture is \textbf{bold}. Note: Swin-Tiny uses its default Stage-4 pre-attention LayerNorm hook here; Table~\ref{tab:swin_hooks_sc} shows that moving to the Stage-4 block output or final pre-GAP LayerNorm eliminates Grad-CAM failure.}
+\label{tab:xai_multimetric_p2a}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llc ccccc}
+\toprule
+\textbf{Configuration} & \textbf{Method} & \textbf{$n$} & \textbf{Prob-Blur $\Delta\text{AUC}\uparrow$} & \textbf{Logit-Blur $\Delta\text{AUC}\uparrow$} & \textbf{Prob-Mean $\Delta\text{AUC}\uparrow$} & \textbf{ROAD (Prob)$\uparrow$} & \textbf{ROAD (Logit)$\uparrow$} \\
+\midrule
+\multirow{7}{*}{ConvNeXt-Tiny} & Grad-CAM & 3 & $+0.2980 \pm 0.0301$ & $+1.362 \pm 0.153$ & $+0.3097 \pm 0.0164$ & $+0.1334 \pm 0.0125$ & $+0.700 \pm 0.072$ \\
+ & HiResCAM & 3 & $+0.2980 \pm 0.0301$ & $+1.362 \pm 0.153$ & $+0.3096 \pm 0.0165$ & $+0.1334 \pm 0.0126$ & $+0.700 \pm 0.072$ \\
+ & LayerCAM & 3 & $+0.0955 \pm 0.0381$ & $+0.464 \pm 0.169$ & $+0.1301 \pm 0.0058$ & $+0.0350 \pm 0.0054$ & $+0.211 \pm 0.036$ \\
+ & VG-LayerCAM & 3 & \textbf{$+0.3062 \pm 0.0372$} & $+1.408 \pm 0.211$ & $+0.3306 \pm 0.0265$ & \textbf{$+0.1411 \pm 0.0173$} & $+0.748 \pm 0.096$ \\
+ & Eigen-CAM & 3 & $+0.0301 \pm 0.0338$ & $+0.065 \pm 0.152$ & $-0.0331 \pm 0.0289$ & $-0.0073 \pm 0.0109$ & $-0.057 \pm 0.077$ \\
+ & Ablation-CAM (S0) & 1 & $+0.1463$ & $+0.682$ & $+0.1326$ & $+0.0715$ & $+0.378$ \\
+ & Random & 3 & $-0.0019 \pm 0.0007$ & $-0.008 \pm 0.001$ & $-0.0015 \pm 0.0015$ & $-0.0046 \pm 0.0012$ & $-0.016 \pm 0.004$ \\
+\midrule
+\multirow{7}{*}{Swin-Tiny (pre-attn)} & Grad-CAM & 3 & $-0.1324 \pm 0.0097$ & $-0.540 \pm 0.086$ & $-0.1171 \pm 0.0093$ & $-0.0582 \pm 0.0093$ & $-0.269 \pm 0.037$ \\
+ & HiResCAM & 3 & $+0.0643 \pm 0.0206$ & $+0.302 \pm 0.103$ & $+0.0727 \pm 0.0171$ & $+0.0390 \pm 0.0114$ & $+0.188 \pm 0.054$ \\
+ & LayerCAM & 3 & $+0.0992 \pm 0.0216$ & $+0.442 \pm 0.095$ & $+0.0995 \pm 0.0145$ & $+0.0538 \pm 0.0133$ & $+0.258 \pm 0.055$ \\
+ & VG-LayerCAM & 3 & \textbf{$+0.2006 \pm 0.0089$} & $+0.872 \pm 0.040$ & $+0.1811 \pm 0.0065$ & \textbf{$+0.0885 \pm 0.0112$} & $+0.421 \pm 0.035$ \\
+ & Eigen-CAM & 3 & $-0.1475 \pm 0.0300$ & $-0.617 \pm 0.124$ & $-0.1467 \pm 0.0256$ & $-0.0514 \pm 0.0178$ & $-0.235 \pm 0.081$ \\
+ & Ablation-CAM (S0) & 1 & $+0.1721$ & $+0.754$ & $+0.1333$ & $+0.0502$ & $+0.268$ \\
+ & Random & 3 & $-0.0026 \pm 0.0027$ & $-0.009 \pm 0.011$ & $+0.0020 \pm 0.0033$ & $-0.0030 \pm 0.0002$ & $-0.011 \pm 0.000$ \\
+\midrule
+\multirow{7}{*}{ResNet-50} & Grad-CAM & 3 & \textbf{$+0.1902 \pm 0.0008$} & $+0.842 \pm 0.010$ & $+0.2582 \pm 0.0137$ & \textbf{$+0.0865 \pm 0.0082$} & $+0.360 \pm 0.013$ \\
+ & HiResCAM & 3 & \textbf{$+0.1902 \pm 0.0009$} & $+0.842 \pm 0.010$ & $+0.2582 \pm 0.0137$ & \textbf{$+0.0865 \pm 0.0082$} & $+0.360 \pm 0.013$ \\
+ & LayerCAM & 3 & $+0.1584 \pm 0.0024$ & $+0.701 \pm 0.011$ & $+0.2282 \pm 0.0110$ & $+0.0822 \pm 0.0096$ & $+0.337 \pm 0.018$ \\
+ & VG-LayerCAM & 3 & $+0.1662 \pm 0.0022$ & $+0.735 \pm 0.014$ & $+0.2387 \pm 0.0093$ & $+0.0832 \pm 0.0096$ & $+0.339 \pm 0.019$ \\
+ & Eigen-CAM & 3 & $+0.1534 \pm 0.0142$ & $+0.675 \pm 0.061$ & $+0.2134 \pm 0.0249$ & $+0.0849 \pm 0.0085$ & $+0.352 \pm 0.018$ \\
+ & Ablation-CAM (S0) & 1 & $+0.1634$ & $+0.724$ & $+0.2418$ & $+0.0737$ & $+0.323$ \\
+ & Random & 3 & $-0.0013 \pm 0.0024$ & $-0.002 \pm 0.008$ & $-0.0009 \pm 0.0013$ & $-0.0024 \pm 0.0014$ & $-0.011 \pm 0.005$ \\
+\midrule
+\multirow{7}{*}{EfficientNet-B0} & Grad-CAM & 3 & $+0.1371 \pm 0.0329$ & $+0.930 \pm 0.102$ & $+0.1486 \pm 0.0052$ & $+0.0517 \pm 0.0142$ & $+0.313 \pm 0.054$ \\
+ & HiResCAM & 3 & \textbf{$+0.2448 \pm 0.0151$} & $+1.608 \pm 0.027$ & $+0.2122 \pm 0.0154$ & \textbf{$+0.0970 \pm 0.0075$} & $+0.542 \pm 0.051$ \\
+ & LayerCAM & 3 & $+0.0078 \pm 0.0080$ & $+0.301 \pm 0.103$ & $+0.0534 \pm 0.0296$ & $+0.0005 \pm 0.0160$ & $+0.067 \pm 0.042$ \\
+ & VG-LayerCAM & 3 & $+0.0392 \pm 0.0113$ & $+0.509 \pm 0.111$ & $+0.0725 \pm 0.0280$ & $+0.0170 \pm 0.0195$ & $+0.160 \pm 0.070$ \\
+ & Eigen-CAM & 3 & $-0.1033 \pm 0.0076$ & $-0.434 \pm 0.069$ & $-0.0383 \pm 0.0216$ & $-0.0482 \pm 0.0076$ & $-0.227 \pm 0.063$ \\
+ & Ablation-CAM (S0) & 1 & $-0.0492$ & $-0.035$ & $+0.0013$ & $-0.0102$ & $-0.113$ \\
+ & Random & 3 & $+0.0026 \pm 0.0031$ & $+0.017 \pm 0.015$ & $-0.0019 \pm 0.0014$ & $-0.0020 \pm 0.0015$ & $-0.003 \pm 0.016$ \\
+\midrule
+\multirow{7}{*}{CLIP Linear} & Grad-CAM & 3 & \textbf{$+0.1035 \pm 0.0007$} & $+0.580 \pm 0.006$ & $+0.1527 \pm 0.0009$ & \textbf{$+0.0431 \pm 0.0003$} & $+0.304 \pm 0.003$ \\
+ & HiResCAM & 3 & $-0.0756 \pm 0.0011$ & $-0.596 \pm 0.004$ & $-0.0905 \pm 0.0003$ & $-0.0209 \pm 0.0007$ & $-0.128 \pm 0.004$ \\
+ & LayerCAM & 3 & $-0.0604 \pm 0.0005$ & $-0.429 \pm 0.007$ & $-0.0695 \pm 0.0013$ & $-0.0151 \pm 0.0002$ & $-0.084 \pm 0.001$ \\
+ & VG-LayerCAM & 3 & $-0.0567 \pm 0.0007$ & $-0.639 \pm 0.003$ & $-0.0673 \pm 0.0002$ & $-0.0055 \pm 0.0002$ & $-0.106 \pm 0.001$ \\
+ & Eigen-CAM & 3 & $+0.0395 \pm 0.0000$ & $+0.214 \pm 0.000$ & $+0.0383 \pm 0.0002$ & $+0.0226 \pm 0.0001$ & $+0.182 \pm 0.000$ \\
+ & Ablation-CAM (S0) & 1 & $-0.0286$ & $-0.286$ & $-0.0307$ & $-0.0190$ & $-0.066$ \\
+ & Random & 3 & $+0.0055 \pm 0.0030$ & $+0.027 \pm 0.010$ & $-0.0010 \pm 0.0014$ & $-0.0019 \pm 0.0010$ & $+0.004 \pm 0.009$ \\
+\midrule
+\multirow{7}{*}{CLIP Zero-Shot} & Grad-CAM & 1 & \textbf{$+0.1108$} & $+0.642$ & $+0.1568$ & \textbf{$+0.0490$} & $+0.362$ \\
+ & HiResCAM & 1 & $-0.0688$ & $-0.629$ & $-0.0944$ & $-0.0234$ & $-0.152$ \\
+ & LayerCAM & 1 & $-0.0532$ & $-0.474$ & $-0.0714$ & $-0.0172$ & $-0.102$ \\
+ & VG-LayerCAM & 1 & $-0.0541$ & $-0.709$ & $-0.0704$ & $-0.0088$ & $-0.151$ \\
+ & Eigen-CAM & 1 & $+0.0427$ & $+0.246$ & $+0.0411$ & $+0.0257$ & $+0.200$ \\
+ & Ablation-CAM (S0) & 1 & $-0.0155$ & $-0.253$ & $-0.0219$ & $-0.0141$ & $-0.057$ \\
+ & Random & 1 & $+0.0075$ & $+0.015$ & $-0.0020$ & $-0.0038$ & $-0.012$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

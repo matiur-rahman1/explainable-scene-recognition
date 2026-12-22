@@ -1,0 +1,39 @@
+\begin{table*}[t!]
+\centering
+\caption{Three-seed \textbf{Official Standard AutoAttack} ($N=500$, $\epsilon=0.03$: 100-step APGD-CE, APGD-T, FAB-T, Square-5000) and same-checkpoint attack diagnostics on Intel Natural Scenes. Top panel: all 12 native-FP32 Priority-1 checkpoints (Set~F, strict loading, zero FP16 upcasting). ConvNeXt-Tiny PGD-AT exhibits 1-of-3-seed weak-adversary collapse (Seed~1: $26.40\%$, FGSM$-$PGD10 gap $+18.40$ pp; paired $t$-test vs.\ SAC $p=0.371$, non-significant); Swin-Tiny collapses on 6/6 PGD-AT/SAC seeds directly in 100-step APGD-CE (FGSM$-$PGD10 gap $+30.0$--$37.2$ pp; paired $p=0.546$). Bottom panel: Wave-1 TRADES ($\beta=6$) and MART ($\beta=5$) Seed~0 retain $60.60\%$--$70.40\%$ Official AutoAttack with narrow FGSM$-$PGD10 gaps ($+1.7$--$2.4$ pp; *Swin MART FGSM/PGD10/APGD-25 taken from full-test logs on the identical Set-A checkpoint).}
+\label{tab:official_aa_3seed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Backbone \& Defense} & \textbf{Seed / Set} & \textbf{Clean (\%)} & \textbf{FGSM (\%)} & \textbf{PGD-10 (\%)} & \textbf{FGSM$-$PGD10} & \textbf{APGD-CE (25)} & \textbf{APGD-CE (100)} & \textbf{Official AA (\%)} \\
+\midrule
+\multirow{4}{*}{ConvNeXt-Tiny --- PGD-AT ($\beta=0.0$)} & Seed 0 & $92.40$ & $71.80$ & $66.40$ & $+5.40$ & $65.60$ & $65.60$ & $65.00$ \\
+ & Seed 1 & $93.40$ & $82.80$ & $64.40$ & $+18.40$ & $56.80$ & $33.20$ & $26.40$ \\
+ & Seed 2 & $93.40$ & $72.80$ & $67.00$ & $+5.80$ & $65.80$ & $65.80$ & $65.80$ \\
+ & \textit{Mean $\pm$ SD} & \textit{$93.07 \pm 0.47$} & \textit{$75.80 \pm 4.97$} & \textit{$65.93 \pm 1.11$} & \textit{+9.87} & \textit{$62.73 \pm 4.20$} & \textit{$54.87 \pm 15.32$} & \textbf{$52.40 \pm 18.39$} \\
+\cmidrule(lr){2-9}
+\multirow{4}{*}{ConvNeXt-Tiny --- SAC-PGD-AT ($\beta=0.2$)} & Seed 0 & $91.40$ & $72.40$ & $68.00$ & $+4.40$ & $67.20$ & $66.80$ & $66.20$ \\
+ & Seed 1 & $93.60$ & $74.80$ & $70.20$ & $+4.60$ & $68.20$ & $68.20$ & $67.80$ \\
+ & Seed 2 & $93.80$ & $74.60$ & $69.60$ & $+5.00$ & $68.60$ & $68.60$ & $68.40$ \\
+ & \textit{Mean $\pm$ SD} & \textit{$92.93 \pm 1.09$} & \textit{$73.93 \pm 1.09$} & \textit{$69.27 \pm 0.93$} & \textit{+4.67} & \textit{$68.00 \pm 0.59$} & \textit{$67.87 \pm 0.77$} & \textbf{$67.47 \pm 0.93$} \\
+\midrule
+\multirow{4}{*}{Swin-Tiny --- PGD-AT ($\beta=0.0$)} & Seed 0 & $93.60$ & $81.60$ & $51.20$ & $+30.40$ & $42.60$ & $13.60$ & $8.20$ \\
+ & Seed 1 & $93.40$ & $83.40$ & $48.00$ & $+35.40$ & $42.00$ & $10.60$ & $7.20$ \\
+ & Seed 2 & $93.60$ & $83.40$ & $51.80$ & $+31.60$ & $42.20$ & $8.40$ & $4.20$ \\
+ & \textit{Mean $\pm$ SD} & \textit{$93.53 \pm 0.09$} & \textit{$82.80 \pm 0.85$} & \textit{$50.33 \pm 1.67$} & \textit{+32.47} & \textit{$42.27 \pm 0.25$} & \textit{$10.87 \pm 2.13$} & \textbf{$6.53 \pm 1.70$} \\
+\cmidrule(lr){2-9}
+\multirow{4}{*}{Swin-Tiny --- SAC-PGD-AT ($\beta=0.2$)} & Seed 0 & $93.20$ & $84.40$ & $47.20$ & $+37.20$ & $40.20$ & $9.80$ & $4.80$ \\
+ & Seed 1 & $93.80$ & $83.20$ & $48.80$ & $+34.40$ & $41.60$ & $10.20$ & $3.60$ \\
+ & Seed 2 & $94.00$ & $82.20$ & $52.20$ & $+30.00$ & $42.20$ & $10.80$ & $6.80$ \\
+ & \textit{Mean $\pm$ SD} & \textit{$93.67 \pm 0.34$} & \textit{$83.27 \pm 0.90$} & \textit{$49.40 \pm 2.08$} & \textit{+33.87} & \textit{$41.33 \pm 0.84$} & \textit{$10.27 \pm 0.41$} & \textbf{$5.07 \pm 1.32$} \\
+\midrule
+\multicolumn{9}{l}{\textit{Wave-1 TRADES ($\beta=6.0$) and MART ($\beta=5.0$) Reference Checks (Seed 0, Set A, FP16-upcast to FP32)}} \\
+\midrule
+ConvNeXt-Tiny --- TRADES ($\beta=6.0$) & Seed 0 (Set A) & $88.00$ & $73.40$ & $71.00$ & $+2.40$ & $70.20$ & $70.20$ & \textbf{69.40} \\
+ConvNeXt-Tiny --- MART ($\beta=5.0$) & Seed 0 (Set A) & $86.00$ & $74.20$ & $72.00$ & $+2.20$ & $71.80$ & $71.80$ & \textbf{70.40} \\
+Swin-Tiny --- TRADES ($\beta=6.0$) & Seed 0 (Set A) & $84.80$ & $64.60$ & $62.40$ & $+2.20$ & $61.60$ & $61.60$ & \textbf{60.60} \\
+Swin-Tiny --- MART ($\beta=5.0$) & Seed 0 (Set A*) & $79.60$ & $64.70$ & $63.00$ & $+1.70$ & $62.80$ & $62.80$ & \textbf{60.80} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

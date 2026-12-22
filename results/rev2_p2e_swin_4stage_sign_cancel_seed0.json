@@ -1,0 +1,977 @@
+{
+  "status": "ok",
+  "model": "swin_tiny",
+  "seed": 0,
+  "num_eval_images": 200,
+  "checkpoint_provenance": {
+    "full_path": "/kaggle/input/notebooks/matiurrahman11/notebook04eeb49274/checkpoints/best_swin_tiny_intel_seed0.pth",
+    "filename": "best_swin_tiny_intel_seed0.pth",
+    "sha256": "4a336286c497e47decbdebdda0eac2781de57485432d711e3380227f0a7c4644",
+    "on_disk_tensor_dtypes": {
+      "torch.float16": 173
+    },
+    "upcast_from_fp16": true,
+    "strict_load_verified": true
+  },
+  "formal_metric_definitions": {
+    "C_ch": "(1/C) * sum_k (1 - |sum_{i,j} g_{k,i,j}| / (sum_{i,j} |g_{k,i,j}| + eps))",
+    "C_mass": "1 - (sum_k |sum_{i,j} g_{k,i,j}|) / (sum_k sum_{i,j} |g_{k,i,j}| + eps)",
+    "rho_neg": "sum max(-A, 0) / (sum |A| + eps)"
+  },
+  "stages": {
+    "stage1_norm1": {
+      "act_shape_CHW": [
+        96,
+        56,
+        56
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.9183,
+          "std": 0.0187
+        },
+        "c_mass": {
+          "mean": 0.9211,
+          "std": 0.0184
+        },
+        "rho_neg": {
+          "mean": 0.4922,
+          "std": 0.0044
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0051,
+              "std": 0.2087
+            },
+            "logit_blur_delta": {
+              "mean": 0.0368,
+              "std": 0.9267
+            },
+            "prob_mean_delta": {
+              "mean": 0.0339,
+              "std": 0.2146
+            },
+            "logit_mean_delta": {
+              "mean": 0.2149,
+              "std": 1.0062
+            },
+            "road_combined_prob": {
+              "mean": 0.0204,
+              "std": 0.11
+            },
+            "road_combined_logit": {
+              "mean": 0.1031,
+              "std": 0.5422
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0247,
+              "std": 0.1396
+            },
+            "logit_blur_delta": {
+              "mean": 0.1074,
+              "std": 0.6197
+            },
+            "prob_mean_delta": {
+              "mean": 0.0131,
+              "std": 0.1381
+            },
+            "logit_mean_delta": {
+              "mean": 0.1727,
+              "std": 0.6132
+            },
+            "road_combined_prob": {
+              "mean": 0.0149,
+              "std": 0.0655
+            },
+            "road_combined_logit": {
+              "mean": 0.0709,
+              "std": 0.3028
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0228,
+              "std": 0.1372
+            },
+            "logit_blur_delta": {
+              "mean": 0.093,
+              "std": 0.6178
+            },
+            "prob_mean_delta": {
+              "mean": 0.0171,
+              "std": 0.1386
+            },
+            "logit_mean_delta": {
+              "mean": 0.1845,
+              "std": 0.6107
+            },
+            "road_combined_prob": {
+              "mean": 0.0143,
+              "std": 0.0652
+            },
+            "road_combined_logit": {
+              "mean": 0.0626,
+              "std": 0.2971
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0154,
+              "std": 0.1568
+            },
+            "logit_blur_delta": {
+              "mean": 0.0424,
+              "std": 0.7259
+            },
+            "prob_mean_delta": {
+              "mean": 0.0043,
+              "std": 0.1539
+            },
+            "logit_mean_delta": {
+              "mean": 0.0717,
+              "std": 0.6778
+            },
+            "road_combined_prob": {
+              "mean": 0.0082,
+              "std": 0.0757
+            },
+            "road_combined_logit": {
+              "mean": 0.026,
+              "std": 0.3635
+            }
+          }
+        }
+      }
+    },
+    "stage1_block_out": {
+      "act_shape_CHW": [
+        96,
+        56,
+        56
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.9456,
+          "std": 0.0114
+        },
+        "c_mass": {
+          "mean": 0.9483,
+          "std": 0.0109
+        },
+        "rho_neg": {
+          "mean": 0.5117,
+          "std": 0.17
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0901,
+              "std": 0.2069
+            },
+            "logit_blur_delta": {
+              "mean": 0.4032,
+              "std": 0.9201
+            },
+            "prob_mean_delta": {
+              "mean": 0.1007,
+              "std": 0.2212
+            },
+            "logit_mean_delta": {
+              "mean": 0.4602,
+              "std": 0.9529
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0958,
+              "std": 0.2191
+            },
+            "logit_blur_delta": {
+              "mean": 0.4746,
+              "std": 0.9218
+            },
+            "prob_mean_delta": {
+              "mean": 0.0676,
+              "std": 0.1557
+            },
+            "logit_mean_delta": {
+              "mean": 0.4077,
+              "std": 0.6987
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0859,
+              "std": 0.2277
+            },
+            "logit_blur_delta": {
+              "mean": 0.388,
+              "std": 0.96
+            },
+            "prob_mean_delta": {
+              "mean": 0.0895,
+              "std": 0.223
+            },
+            "logit_mean_delta": {
+              "mean": 0.4158,
+              "std": 0.9715
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1091,
+              "std": 0.2261
+            },
+            "logit_blur_delta": {
+              "mean": 0.5017,
+              "std": 0.9692
+            },
+            "prob_mean_delta": {
+              "mean": 0.1513,
+              "std": 0.2114
+            },
+            "logit_mean_delta": {
+              "mean": 0.6747,
+              "std": 0.9427
+            }
+          }
+        }
+      }
+    },
+    "stage2_norm1": {
+      "act_shape_CHW": [
+        192,
+        28,
+        28
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.8523,
+          "std": 0.0285
+        },
+        "c_mass": {
+          "mean": 0.8545,
+          "std": 0.0287
+        },
+        "rho_neg": {
+          "mean": 0.5024,
+          "std": 0.0023
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0351,
+              "std": 0.2065
+            },
+            "logit_blur_delta": {
+              "mean": 0.1464,
+              "std": 0.9283
+            },
+            "prob_mean_delta": {
+              "mean": 0.0156,
+              "std": 0.2087
+            },
+            "logit_mean_delta": {
+              "mean": 0.0836,
+              "std": 0.8909
+            },
+            "road_combined_prob": {
+              "mean": 0.0083,
+              "std": 0.0978
+            },
+            "road_combined_logit": {
+              "mean": 0.0465,
+              "std": 0.4855
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1538,
+              "std": 0.2009
+            },
+            "logit_blur_delta": {
+              "mean": 0.7124,
+              "std": 0.8466
+            },
+            "prob_mean_delta": {
+              "mean": 0.1093,
+              "std": 0.2006
+            },
+            "logit_mean_delta": {
+              "mean": 0.5578,
+              "std": 0.8445
+            },
+            "road_combined_prob": {
+              "mean": 0.0363,
+              "std": 0.0697
+            },
+            "road_combined_logit": {
+              "mean": 0.1864,
+              "std": 0.3248
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1482,
+              "std": 0.1954
+            },
+            "logit_blur_delta": {
+              "mean": 0.6901,
+              "std": 0.8223
+            },
+            "prob_mean_delta": {
+              "mean": 0.1067,
+              "std": 0.1955
+            },
+            "logit_mean_delta": {
+              "mean": 0.5481,
+              "std": 0.8239
+            },
+            "road_combined_prob": {
+              "mean": 0.0315,
+              "std": 0.0679
+            },
+            "road_combined_logit": {
+              "mean": 0.1646,
+              "std": 0.3195
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1532,
+              "std": 0.2035
+            },
+            "logit_blur_delta": {
+              "mean": 0.7143,
+              "std": 0.8762
+            },
+            "prob_mean_delta": {
+              "mean": 0.1012,
+              "std": 0.1904
+            },
+            "logit_mean_delta": {
+              "mean": 0.5432,
+              "std": 0.8366
+            },
+            "road_combined_prob": {
+              "mean": 0.0276,
+              "std": 0.0705
+            },
+            "road_combined_logit": {
+              "mean": 0.1438,
+              "std": 0.3434
+            }
+          }
+        }
+      }
+    },
+    "stage2_block_out": {
+      "act_shape_CHW": [
+        192,
+        28,
+        28
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.8354,
+          "std": 0.0306
+        },
+        "c_mass": {
+          "mean": 0.8369,
+          "std": 0.0309
+        },
+        "rho_neg": {
+          "mean": 0.5585,
+          "std": 0.0764
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0087,
+              "std": 0.2092
+            },
+            "logit_blur_delta": {
+              "mean": 0.0248,
+              "std": 0.9457
+            },
+            "prob_mean_delta": {
+              "mean": 0.0259,
+              "std": 0.2199
+            },
+            "logit_mean_delta": {
+              "mean": 0.1092,
+              "std": 0.9459
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.176,
+              "std": 0.1981
+            },
+            "logit_blur_delta": {
+              "mean": 0.8385,
+              "std": 0.8676
+            },
+            "prob_mean_delta": {
+              "mean": 0.1337,
+              "std": 0.1724
+            },
+            "logit_mean_delta": {
+              "mean": 0.6964,
+              "std": 0.759
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.2064,
+              "std": 0.217
+            },
+            "logit_blur_delta": {
+              "mean": 0.978,
+              "std": 0.9646
+            },
+            "prob_mean_delta": {
+              "mean": 0.2054,
+              "std": 0.2089
+            },
+            "logit_mean_delta": {
+              "mean": 0.9672,
+              "std": 0.8494
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1269,
+              "std": 0.1736
+            },
+            "logit_blur_delta": {
+              "mean": 0.5502,
+              "std": 0.7661
+            },
+            "prob_mean_delta": {
+              "mean": 0.0953,
+              "std": 0.1683
+            },
+            "logit_mean_delta": {
+              "mean": 0.459,
+              "std": 0.7353
+            }
+          }
+        }
+      }
+    },
+    "stage3_norm1": {
+      "act_shape_CHW": [
+        384,
+        14,
+        14
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.7018,
+          "std": 0.0432
+        },
+        "c_mass": {
+          "mean": 0.6945,
+          "std": 0.0482
+        },
+        "rho_neg": {
+          "mean": 0.4976,
+          "std": 0.0016
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.036,
+              "std": 0.2902
+            },
+            "logit_blur_delta": {
+              "mean": 0.1753,
+              "std": 1.2602
+            },
+            "prob_mean_delta": {
+              "mean": 0.0421,
+              "std": 0.2947
+            },
+            "logit_mean_delta": {
+              "mean": 0.1725,
+              "std": 1.2158
+            },
+            "road_combined_prob": {
+              "mean": 0.0203,
+              "std": 0.1139
+            },
+            "road_combined_logit": {
+              "mean": 0.0878,
+              "std": 0.5417
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1108,
+              "std": 0.2208
+            },
+            "logit_blur_delta": {
+              "mean": 0.548,
+              "std": 0.9502
+            },
+            "prob_mean_delta": {
+              "mean": 0.0782,
+              "std": 0.2023
+            },
+            "logit_mean_delta": {
+              "mean": 0.3984,
+              "std": 0.8277
+            },
+            "road_combined_prob": {
+              "mean": 0.0325,
+              "std": 0.0913
+            },
+            "road_combined_logit": {
+              "mean": 0.1641,
+              "std": 0.3955
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1217,
+              "std": 0.2158
+            },
+            "logit_blur_delta": {
+              "mean": 0.5994,
+              "std": 0.9257
+            },
+            "prob_mean_delta": {
+              "mean": 0.0908,
+              "std": 0.1976
+            },
+            "logit_mean_delta": {
+              "mean": 0.4483,
+              "std": 0.8146
+            },
+            "road_combined_prob": {
+              "mean": 0.0357,
+              "std": 0.0921
+            },
+            "road_combined_logit": {
+              "mean": 0.1845,
+              "std": 0.3976
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.2104,
+              "std": 0.2233
+            },
+            "logit_blur_delta": {
+              "mean": 0.9529,
+              "std": 0.957
+            },
+            "prob_mean_delta": {
+              "mean": 0.1698,
+              "std": 0.1983
+            },
+            "logit_mean_delta": {
+              "mean": 0.7523,
+              "std": 0.795
+            },
+            "road_combined_prob": {
+              "mean": 0.0783,
+              "std": 0.104
+            },
+            "road_combined_logit": {
+              "mean": 0.389,
+              "std": 0.4724
+            }
+          }
+        }
+      }
+    },
+    "stage3_block_out": {
+      "act_shape_CHW": [
+        384,
+        14,
+        14
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.4801,
+          "std": 0.0602
+        },
+        "c_mass": {
+          "mean": 0.4381,
+          "std": 0.074
+        },
+        "rho_neg": {
+          "mean": 0.4794,
+          "std": 0.01
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.164,
+              "std": 0.25
+            },
+            "logit_blur_delta": {
+              "mean": 0.7664,
+              "std": 1.0913
+            },
+            "prob_mean_delta": {
+              "mean": 0.17,
+              "std": 0.2459
+            },
+            "logit_mean_delta": {
+              "mean": 0.7374,
+              "std": 1.0048
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0986,
+              "std": 0.1685
+            },
+            "logit_blur_delta": {
+              "mean": 0.4951,
+              "std": 0.7453
+            },
+            "prob_mean_delta": {
+              "mean": 0.0728,
+              "std": 0.1751
+            },
+            "logit_mean_delta": {
+              "mean": 0.3828,
+              "std": 0.8211
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0489,
+              "std": 0.1979
+            },
+            "logit_blur_delta": {
+              "mean": 0.2677,
+              "std": 0.8646
+            },
+            "prob_mean_delta": {
+              "mean": -0.0017,
+              "std": 0.1848
+            },
+            "logit_mean_delta": {
+              "mean": 0.0945,
+              "std": 0.7973
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.046,
+              "std": 0.1847
+            },
+            "logit_blur_delta": {
+              "mean": 0.1669,
+              "std": 0.8048
+            },
+            "prob_mean_delta": {
+              "mean": 0.0273,
+              "std": 0.1766
+            },
+            "logit_mean_delta": {
+              "mean": 0.1238,
+              "std": 0.7705
+            }
+          }
+        }
+      }
+    },
+    "stage4_norm1": {
+      "act_shape_CHW": [
+        768,
+        7,
+        7
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.4656,
+          "std": 0.0456
+        },
+        "c_mass": {
+          "mean": 0.4558,
+          "std": 0.0522
+        },
+        "rho_neg": {
+          "mean": 0.5065,
+          "std": 0.0039
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": -0.1062,
+              "std": 0.2791
+            },
+            "logit_blur_delta": {
+              "mean": -0.458,
+              "std": 1.1794
+            },
+            "prob_mean_delta": {
+              "mean": -0.085,
+              "std": 0.2579
+            },
+            "logit_mean_delta": {
+              "mean": -0.357,
+              "std": 1.0591
+            },
+            "road_combined_prob": {
+              "mean": -0.0368,
+              "std": 0.1182
+            },
+            "road_combined_logit": {
+              "mean": -0.1898,
+              "std": 0.5449
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0969,
+              "std": 0.1935
+            },
+            "logit_blur_delta": {
+              "mean": 0.4109,
+              "std": 0.8108
+            },
+            "prob_mean_delta": {
+              "mean": 0.1069,
+              "std": 0.189
+            },
+            "logit_mean_delta": {
+              "mean": 0.4768,
+              "std": 0.7562
+            },
+            "road_combined_prob": {
+              "mean": 0.0488,
+              "std": 0.1018
+            },
+            "road_combined_logit": {
+              "mean": 0.2248,
+              "std": 0.4657
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1249,
+              "std": 0.1965
+            },
+            "logit_blur_delta": {
+              "mean": 0.5171,
+              "std": 0.8133
+            },
+            "prob_mean_delta": {
+              "mean": 0.1273,
+              "std": 0.174
+            },
+            "logit_mean_delta": {
+              "mean": 0.5551,
+              "std": 0.6891
+            },
+            "road_combined_prob": {
+              "mean": 0.0505,
+              "std": 0.0975
+            },
+            "road_combined_logit": {
+              "mean": 0.2406,
+              "std": 0.4406
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.2058,
+              "std": 0.2262
+            },
+            "logit_blur_delta": {
+              "mean": 0.9021,
+              "std": 0.9714
+            },
+            "prob_mean_delta": {
+              "mean": 0.1888,
+              "std": 0.1934
+            },
+            "logit_mean_delta": {
+              "mean": 0.8314,
+              "std": 0.8014
+            },
+            "road_combined_prob": {
+              "mean": 0.0738,
+              "std": 0.1063
+            },
+            "road_combined_logit": {
+              "mean": 0.3776,
+              "std": 0.4876
+            }
+          }
+        }
+      }
+    },
+    "stage4_block_out": {
+      "act_shape_CHW": [
+        768,
+        7,
+        7
+      ],
+      "sign_cancellation": {
+        "c_ch": {
+          "mean": 0.0111,
+          "std": 0.0057
+        },
+        "c_mass": {
+          "mean": 0.0005,
+          "std": 0.0006
+        },
+        "rho_neg": {
+          "mean": 0.5062,
+          "std": 0.0036
+        }
+      },
+      "methods": {
+        "gradcam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.2135,
+              "std": 0.2356
+            },
+            "logit_blur_delta": {
+              "mean": 0.9132,
+              "std": 1.0795
+            },
+            "prob_mean_delta": {
+              "mean": 0.2183,
+              "std": 0.202
+            },
+            "logit_mean_delta": {
+              "mean": 0.9319,
+              "std": 0.8973
+            }
+          }
+        },
+        "hirescam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.0106,
+              "std": 0.197
+            },
+            "logit_blur_delta": {
+              "mean": 0.0875,
+              "std": 0.8764
+            },
+            "prob_mean_delta": {
+              "mean": -0.0121,
+              "std": 0.2031
+            },
+            "logit_mean_delta": {
+              "mean": -0.0015,
+              "std": 0.8715
+            }
+          }
+        },
+        "layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": -0.0149,
+              "std": 0.1871
+            },
+            "logit_blur_delta": {
+              "mean": -0.025,
+              "std": 0.8329
+            },
+            "prob_mean_delta": {
+              "mean": -0.0284,
+              "std": 0.1978
+            },
+            "logit_mean_delta": {
+              "mean": -0.0776,
+              "std": 0.8429
+            }
+          }
+        },
+        "vg_layercam": {
+          "summary": {
+            "prob_blur_delta": {
+              "mean": 0.1809,
+              "std": 0.2273
+            },
+            "logit_blur_delta": {
+              "mean": 0.7674,
+              "std": 1.0353
+            },
+            "prob_mean_delta": {
+              "mean": 0.1722,
+              "std": 0.2083
+            },
+            "logit_mean_delta": {
+              "mean": 0.7308,
+              "std": 0.9054
+            }
+          }
+        }
+      }
+    }
+  },
+  "unit_id": "rev2_p2e_swin_4stage_sign_cancel_seed0",
+  "elapsed_seconds": 3560.68
+}

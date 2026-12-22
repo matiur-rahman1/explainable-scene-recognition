@@ -1,0 +1,52 @@
+using standard version including apgd-ce, apgd-t, fab-t, square.
+initial accuracy: 84.80%
+apgd-ce - 1/14 - 16 out of 32 successfully perturbed
+apgd-ce - 2/14 - 14 out of 32 successfully perturbed
+apgd-ce - 3/14 - 3 out of 32 successfully perturbed
+apgd-ce - 4/14 - 3 out of 32 successfully perturbed
+apgd-ce - 5/14 - 5 out of 32 successfully perturbed
+apgd-ce - 6/14 - 7 out of 32 successfully perturbed
+apgd-ce - 7/14 - 13 out of 32 successfully perturbed
+apgd-ce - 8/14 - 6 out of 32 successfully perturbed
+apgd-ce - 9/14 - 6 out of 32 successfully perturbed
+apgd-ce - 10/14 - 14 out of 32 successfully perturbed
+apgd-ce - 11/14 - 12 out of 32 successfully perturbed
+apgd-ce - 12/14 - 4 out of 32 successfully perturbed
+apgd-ce - 13/14 - 11 out of 32 successfully perturbed
+apgd-ce - 14/14 - 2 out of 8 successfully perturbed
+robust accuracy after APGD-CE: 61.60% (total time 396.8 s)
+apgd-t - 1/10 - 0 out of 32 successfully perturbed
+apgd-t - 2/10 - 0 out of 32 successfully perturbed
+apgd-t - 3/10 - 1 out of 32 successfully perturbed
+apgd-t - 4/10 - 0 out of 32 successfully perturbed
+apgd-t - 5/10 - 1 out of 32 successfully perturbed
+apgd-t - 6/10 - 1 out of 32 successfully perturbed
+apgd-t - 7/10 - 0 out of 32 successfully perturbed
+apgd-t - 8/10 - 0 out of 32 successfully perturbed
+apgd-t - 9/10 - 2 out of 32 successfully perturbed
+apgd-t - 10/10 - 0 out of 20 successfully perturbed
+robust accuracy after APGD-T: 60.60% (total time 1820.0 s)
+fab-t - 1/10 - 0 out of 32 successfully perturbed
+fab-t - 2/10 - 0 out of 32 successfully perturbed
+fab-t - 3/10 - 0 out of 32 successfully perturbed
+fab-t - 4/10 - 0 out of 32 successfully perturbed
+fab-t - 5/10 - 0 out of 32 successfully perturbed
+fab-t - 6/10 - 0 out of 32 successfully perturbed
+fab-t - 7/10 - 0 out of 32 successfully perturbed
+fab-t - 8/10 - 0 out of 32 successfully perturbed
+fab-t - 9/10 - 0 out of 32 successfully perturbed
+fab-t - 10/10 - 0 out of 15 successfully perturbed
+robust accuracy after FAB-T: 60.60% (total time 4469.8 s)
+square - 1/10 - 0 out of 32 successfully perturbed
+square - 2/10 - 0 out of 32 successfully perturbed
+square - 3/10 - 0 out of 32 successfully perturbed
+square - 4/10 - 0 out of 32 successfully perturbed
+square - 5/10 - 0 out of 32 successfully perturbed
+square - 6/10 - 0 out of 32 successfully perturbed
+square - 7/10 - 0 out of 32 successfully perturbed
+square - 8/10 - 0 out of 32 successfully perturbed
+square - 9/10 - 0 out of 32 successfully perturbed
+square - 10/10 - 0 out of 15 successfully perturbed
+robust accuracy after SQUARE: 60.60% (total time 11198.8 s)
+max Linf perturbation: 0.03000, nan in tensor: 0, max: 1.00000, min: 0.00000
+robust accuracy: 60.60%

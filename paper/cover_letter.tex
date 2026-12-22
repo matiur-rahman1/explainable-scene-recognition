@@ -3,9 +3,10 @@
 \usepackage{hyperref}
 
 \signature{MD Matiur Rahman and Huanjie Tao (Corresponding Author)\\
-School of Artificial Intelligence and Computer Science, Nantong University\\
-School of Computer Science, Northwestern Polytechnical University\\
+Department of Artificial Intelligence and Computer Science, Nantong University, Jiangsu, China\\
+School of Computer Science, Northwestern Polytechnical University, Xi'an 710072, China\\
 E-mail: \texttt{matiurrahman1353@gmail.com}, \texttt{huanjie\_tao@nwpu.edu.cn}\\
+ORCID: \url{https://orcid.org/0009-0002-1525-2879}, \url{https://orcid.org/0000-0002-1453-2468}\\
 GitHub: \url{https://github.com/matiur-rahman1/explainable-scene-recognition}}
 
 \address{Huanjie Tao (Corresponding Author)\\
@@ -22,15 +23,15 @@ Xi'an 710072, Shaanxi, China}
 
 Please find enclosed our manuscript entitled \textbf{``Explainable Deep Learning for Scene Classification and Pattern Recognition: A Controlled Cross-Paradigm Benchmark and Attribution-Consistent Adversarial Regularizer''} by MD Matiur Rahman and Huanjie Tao, submitted for consideration as a Regular Paper in \emph{Neurocomputing}.
 
-Evaluating deep scene classifiers solely on clean top-1 accuracy obscures architecture-dependent failures in explanation faithfulness and adversarial robustness. Across five vision architectures (six configurations)---ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, Swin-Tiny, and CLIP ViT-B/16 (zero-shot and linear-probe)---our manuscript presents a controlled strict-FP32 benchmark with mechanistic diagnostics aligned with the scope of \emph{Neurocomputing}:
+Selecting a deep scene backbone by clean top-1 accuracy alone masks architecture- and hook-dependent attribution failures as well as catastrophic overfitting under short adversarial training schedules. Across five vision architectures (six configurations)---ResNet-50, EfficientNet-B0, ConvNeXt-Tiny, Swin-Tiny, and CLIP ViT-B/16 (zero-shot and linear-probe)---our manuscript presents a strict-FP32, multi-seed benchmark and diagnostic study spanning Intel Natural Scenes, SUN397-100, and aerial NWPU-RESISC45:
 \begin{enumerate}
-    \item \textbf{Controlled Cross-Paradigm Benchmark with Per-Seed Statistical Testing:} Multi-seed evaluation ($s \in \{0,1,2\}$) on Intel Natural Scenes ($N=3{,}000$) and SUN397-100 ($N=5{,}000$) with per-seed and pooled exact McNemar tests (Holm--Bonferroni adjusted), full-test PGD-10, $N=1{,}000$ reduced AutoAttack evaluation, and an unsmoothed cross-entropy ablation ($\alpha_{\text{ls}}=0.0$) examining single-step FGSM overshoot.
-    \item \textbf{Variance-Gated LayerCAM (VG-LayerCAM) and Architectural Diagnostics:} Benchmarked against seven baselines on Intel ($N=1{,}000$) and five baselines on SUN397-100 ($N=500$) via 10,000-sample paired bootstrap tests (Seed~0 models), VG-LayerCAM ranks first on Swin-Tiny across both datasets ($p_{\text{Holm}}<10^{-3}$), statistically ties Grad-CAM on Intel ConvNeXt-Tiny, and is accompanied by Adebayo randomization, Swin multi-stage ($28{\times}28$, $14{\times}14$, $7{\times}7$), and CLIP $|A|$ gating diagnostics clarifying clear architectural scope boundaries.
-    \item \textbf{SAC-PGD-AT as an Attribution-Stability Regularizer:} Compared against standard PGD-AT and default-weight TRADES ($\beta=6.0$) and MART ($\beta=5.0$) under an equal 3-epoch budget, TRADES and MART reduce post-defense $\Delta\text{AUC}$ by $32\%$--$69\%$ relative to PGD-AT, whereas single-pass SAC-PGD-AT preserves post-defense faithfulness, cuts ConvNeXt-Tiny cross-seed Top-20\% CAM IoU standard deviation by $66\times$ ($0.1134 \to 0.0017$), and matches PGD-AT under Seed-0 reduced AutoAttack ($67.00\%$ vs.\ $67.10\%$).
-    \item \textbf{High-Cardinality Operating Limits and Reproducibility:} Three-seed SUN397-100 defense runs document a bimodal clean-versus-robust phase transition under sparse 100-class supervision where fixed $\beta=0.1$ does not outperform PGD-AT, and all scripts, split manifests, raw per-seed JSON logs, and audit tables are publicly released.
+    \item \textbf{Controlled Three-Domain Benchmark With Seed-Level Inference:} Three-seed evaluation across natural, fine-grained indoor, and aerial scenes using per-seed exact McNemar tests (Holm--Bonferroni adjusted), seed-level paired $t$-tests, two-stage cluster bootstraps, and a zero-leakage validation-selected CLIP reanalysis on NWPU-RESISC45 ($88.48\%$--$89.04\%$ linear probe vs.\ $58.11\%$ aerial zero-shot).
+    \item \textbf{Multi-Metric Attribution Diagnostics and VG-LayerCAM:} Benchmarking 11 established baselines plus Variance-Gated LayerCAM across probability blur, logit blur, mean-image, and ROAD faithfulness, we show that Swin-Tiny's negative Grad-CAM score is specific to the default Stage-4 pre-attention LayerNorm hook and vanishes at the final LayerNorm ($+0.2131$, matching Stage-4 Chefer Grad-Attention $+0.2132$), whereas VG-LayerCAM stabilizes pre-norm hooks across all three domains without displacing Grad-CAM or HiResCAM on ResNet-50, EfficientNet-B0, or CLIP.
+    \item \textbf{SAC-PGD-AT and Multi-Probe Post-Defense Faithfulness:} Single-pass spatial activation energy regularization significantly improves ResNet-50 attribution stability across seeds ($p \le 0.021$) and tightens ConvNeXt-Tiny cross-seed dispersion without improving worst-case robustness over PGD-AT. Multi-probe auditing (VG-LayerCAM, Grad-CAM, and HiResCAM) confirms that default TRADES ($\beta=6$) and MART ($\beta=5$) consistently reduce post-defense Prob-Blur, Logit-Blur, and ROAD faithfulness.
+    \item \textbf{Three-Seed Official Standard AutoAttack Audit:} Evaluating all 12 native-FP32 ConvNeXt-Tiny and Swin-Tiny PGD-AT/SAC checkpoints alongside Wave-1 TRADES/MART exposes stochastic 1-of-3-seed collapse on ConvNeXt-Tiny PGD-AT ($52.40 \pm 18.39\%$ vs.\ SAC $67.47 \pm 0.93\%$, $p=0.371$) and systematic 6/6-seed 100-step APGD-CE collapse on Swin-Tiny PGD-AT/SAC ($5.07\%$--$6.53\%$) that 25-step reduced attacks missed, whereas TRADES and MART retain $60.6\%$--$60.8\%$.
 \end{enumerate}
 
-We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by all authors. We appreciate your time and consideration.
+All code, split manifests, raw per-seed JSON logs, and audit scripts are publicly released. We confirm that this manuscript is original, has not been published previously, is not under consideration elsewhere, and has been approved by all authors. We appreciate your time and consideration.
 
 \closing{Sincerely,}
 

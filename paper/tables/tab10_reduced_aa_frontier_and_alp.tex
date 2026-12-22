@@ -1,0 +1,29 @@
+\begin{table*}[t!]
+\centering
+\caption{Matched clean--robustness frontier under \textbf{Reduced AutoAttack} ($\epsilon=0.03$: 25-step APGD-CE/DLR, 120-query Square) alongside PGD-10 and VG-LayerCAM Logit-Blur/ROAD faithfulness (Intel Natural Scenes, 3-epoch budget). \textbf{Important caveat:} Table~\ref{tab:official_aa_3seed} demonstrates that 25-step Reduced AutoAttack substantially overestimates robustness on Swin-Tiny PGD-AT/SAC ($\sim 41\%$ vs.\ $5$--$7\%$ under 100-step APGD-CE); lower-$\beta$ TRADES/MART rows ($n \le 2$, Set~D) were not re-evaluated under 100-step APGD-CE and report exact per-seed values in parentheses rather than a standard deviation. Adversarial Logit Pairing (ALP, $w=0.5$, Set~E) was evaluated under PGD-10 only (reported in the PGD-10 column, not the AutoAttack column).}
+\label{tab:frontier_reduced_aa}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Backbone} & \textbf{Defense} & \textbf{$n$} & \textbf{Clean (\%)} & \textbf{PGD-10 (\%)} & \textbf{Reduced AA (\%)} & \textbf{VG Logit-$\Delta\text{AUC}$} & \textbf{VG ROAD (Prob)} \\
+\midrule
+ConvNeXt-Tiny & PGD-AT ($\beta=0$) & 3 & $92.57 \pm 0.65$ & $66.70 \pm 2.08$ & $63.37 \pm 4.66$ & $+0.945 \pm 0.093$ & $+0.1266 \pm 0.0152$ \\
+ConvNeXt-Tiny & SAC-PGD-AT ($\beta=0.2$) & 3 & $92.50 \pm 0.80$ & $64.43 \pm 5.83$ & $62.20 \pm 6.65$ & $+0.839 \pm 0.138$ & $+0.1244 \pm 0.0147$ \\
+ConvNeXt-Tiny & TRADES ($\beta=6.0$) & 3 & $88.03 \pm 0.17$ & $71.63 \pm 0.45$ & $70.47 \pm 0.45$ & $+0.578 \pm 0.049$ & $+0.1053 \pm 0.0074$ \\
+ConvNeXt-Tiny & MART ($\beta=5.0$) & 3 & $84.50 \pm 1.31$ & $70.27 \pm 1.18$ & $68.90 \pm 1.31$ & $+0.666 \pm 0.128$ & $+0.1015 \pm 0.0051$ \\
+ConvNeXt-Tiny & TRADES ($\beta=1.0$) & 2 & $92.31$ (92.43, 92.20) & $66.85$ (67.00, 66.70) & $65.25$ (65.60, 64.90) & $+0.763$ (+0.843, +0.683) & --- \\
+ConvNeXt-Tiny & TRADES ($\beta=2.0$) & 2 & $90.63$ (90.43, 90.83) & $69.97$ (70.40, 69.53) & $68.55$ (68.60, 68.50) & $+0.673$ (+0.765, +0.580) & --- \\
+ConvNeXt-Tiny & MART ($\beta=2.0$) & 2 & $86.85$ (86.80, 86.90) & $70.20$ (70.57, 69.83) & $68.50$ (69.20, 67.80) & $+0.779$ (+0.800, +0.757) & --- \\
+ConvNeXt-Tiny & ALP ($w=0.5$, Set E) & 3 & $90.18 \pm 0.37$ & $70.75 \pm 0.39$ & --- & --- & --- \\
+\midrule
+Swin-Tiny & PGD-AT ($\beta=0$) & 3 & $93.33 \pm 0.40$ & $49.87 \pm 0.76$ & $40.70 \pm 2.45$ & $+0.925 \pm 0.053$ & $+0.1091 \pm 0.0159$ \\
+Swin-Tiny & SAC-PGD-AT ($\beta=0.2$) & 3 & $93.57 \pm 0.50$ & $49.60 \pm 1.42$ & $40.67 \pm 2.66$ & $+0.958 \pm 0.115$ & $+0.1146 \pm 0.0095$ \\
+Swin-Tiny & TRADES ($\beta=6.0$) & 3 & $84.83 \pm 0.69$ & $62.90 \pm 0.71$ & $61.07 \pm 0.77$ & $+0.331 \pm 0.086$ & $+0.0518 \pm 0.0079$ \\
+Swin-Tiny & MART ($\beta=5.0$) & 3 & $80.73 \pm 0.34$ & $62.33 \pm 0.50$ & $59.57 \pm 0.74$ & $+0.288 \pm 0.090$ & $+0.0285 \pm 0.0107$ \\
+Swin-Tiny & TRADES ($\beta=1.0$) & 2 & $90.91$ (90.83, 91.00) & $58.37$ (59.07, 57.67) & $56.25$ (56.60, 55.90) & $+0.612$ (+0.676, +0.548) & --- \\
+Swin-Tiny & TRADES ($\beta=2.0$) & 1 & $87.87$ & $62.30$ & $60.80$ & $+0.530$ & --- \\
+Swin-Tiny & MART ($\beta=2.0$) & 2 & $82.66$ (82.80, 82.53) & $62.75$ (63.00, 62.50) & $60.75$ (61.70, 59.80) & $+0.404$ (+0.447, +0.362) & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

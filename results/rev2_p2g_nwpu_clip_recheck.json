@@ -1,0 +1,242 @@
+{
+  "status": "ok",
+  "dataset": "nwpu_resisc45",
+  "validation_protocol": "Strict 68/12/20 stratified split (deterministic 20% test holdout seed=42); all hyperparameters (init, lr, wd, C, best epoch) selected strictly on the 12% validation split with zero test peeking.",
+  "zeroshot_prompt_comparison": {
+    "generic_5prompts": {
+      "num_test_images": 900,
+      "clean_acc": 0.5267,
+      "macro_f1": 0.487
+    },
+    "satellite_single_prompt": {
+      "num_test_images": 900,
+      "clean_acc": 0.5611,
+      "macro_f1": 0.521
+    },
+    "aerial_7prompts": {
+      "num_test_images": 900,
+      "clean_acc": 0.5811,
+      "macro_f1": 0.5453
+    }
+  },
+  "linear_probe_3seed_summary": {
+    "pytorch_val_selected_test_acc": {
+      "mean": 0.8848,
+      "std": 0.0126
+    },
+    "logreg_val_selected_test_acc": {
+      "mean": 0.8904,
+      "std": 0.0029
+    }
+  },
+  "linear_probe_per_seed": [
+    {
+      "seed": 0,
+      "n_train": 3060,
+      "n_val": 540,
+      "n_test": 900,
+      "logreg_val_selected": {
+        "best_C": 50.0,
+        "val_acc": 0.9019,
+        "val_curve": {
+          "0.1": 0.7759,
+          "1.0": 0.8537,
+          "10.0": 0.8907,
+          "50.0": 0.9019,
+          "100.0": 0.8944
+        },
+        "test_clean_acc": 0.8944,
+        "test_macro_f1": 0.8959
+      },
+      "pytorch_val_selected": {
+        "selected_config": {
+          "init": "xavier",
+          "lr": 0.05,
+          "wd": 0.0,
+          "best_epoch": 27,
+          "val_acc": 0.913
+        },
+        "test_clean_acc": 0.8978,
+        "test_macro_f1": 0.8986,
+        "val_sweep_top5": [
+          {
+            "init": "xavier",
+            "lr": 0.05,
+            "wd": 0.0,
+            "best_val_acc": 0.913,
+            "best_epoch": 27
+          },
+          {
+            "init": "xavier",
+            "lr": 0.05,
+            "wd": 0.0001,
+            "best_val_acc": 0.913,
+            "best_epoch": 27
+          },
+          {
+            "init": "xavier",
+            "lr": 0.1,
+            "wd": 0.0,
+            "best_val_acc": 0.9074,
+            "best_epoch": 10
+          },
+          {
+            "init": "xavier",
+            "lr": 0.1,
+            "wd": 0.0001,
+            "best_val_acc": 0.9074,
+            "best_epoch": 10
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.1,
+            "wd": 0.0,
+            "best_val_acc": 0.8944,
+            "best_epoch": 23
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "n_train": 3060,
+      "n_val": 540,
+      "n_test": 900,
+      "logreg_val_selected": {
+        "best_C": 100.0,
+        "val_acc": 0.8741,
+        "val_curve": {
+          "0.1": 0.7759,
+          "1.0": 0.8389,
+          "10.0": 0.8704,
+          "50.0": 0.8722,
+          "100.0": 0.8741
+        },
+        "test_clean_acc": 0.8878,
+        "test_macro_f1": 0.8887
+      },
+      "pytorch_val_selected": {
+        "selected_config": {
+          "init": "aerial_zs",
+          "lr": 0.01,
+          "wd": 0.0,
+          "best_epoch": 31,
+          "val_acc": 0.887
+        },
+        "test_clean_acc": 0.8678,
+        "test_macro_f1": 0.8678,
+        "val_sweep_top5": [
+          {
+            "init": "aerial_zs",
+            "lr": 0.01,
+            "wd": 0.0,
+            "best_val_acc": 0.887,
+            "best_epoch": 31
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.01,
+            "wd": 0.0001,
+            "best_val_acc": 0.887,
+            "best_epoch": 31
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.05,
+            "wd": 0.0,
+            "best_val_acc": 0.8852,
+            "best_epoch": 29
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.05,
+            "wd": 0.0001,
+            "best_val_acc": 0.8852,
+            "best_epoch": 29
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.1,
+            "wd": 0.0,
+            "best_val_acc": 0.8833,
+            "best_epoch": 10
+          }
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "n_train": 3060,
+      "n_val": 540,
+      "n_test": 900,
+      "logreg_val_selected": {
+        "best_C": 100.0,
+        "val_acc": 0.8833,
+        "val_curve": {
+          "0.1": 0.763,
+          "1.0": 0.837,
+          "10.0": 0.8796,
+          "50.0": 0.8815,
+          "100.0": 0.8833
+        },
+        "test_clean_acc": 0.8889,
+        "test_macro_f1": 0.8894
+      },
+      "pytorch_val_selected": {
+        "selected_config": {
+          "init": "aerial_zs",
+          "lr": 0.05,
+          "wd": 0.0,
+          "best_epoch": 16,
+          "val_acc": 0.8907
+        },
+        "test_clean_acc": 0.8889,
+        "test_macro_f1": 0.8895,
+        "val_sweep_top5": [
+          {
+            "init": "aerial_zs",
+            "lr": 0.05,
+            "wd": 0.0,
+            "best_val_acc": 0.8907,
+            "best_epoch": 16
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.05,
+            "wd": 0.0001,
+            "best_val_acc": 0.8907,
+            "best_epoch": 16
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.1,
+            "wd": 0.0,
+            "best_val_acc": 0.8889,
+            "best_epoch": 18
+          },
+          {
+            "init": "aerial_zs",
+            "lr": 0.1,
+            "wd": 0.0001,
+            "best_val_acc": 0.8889,
+            "best_epoch": 18
+          },
+          {
+            "init": "xavier",
+            "lr": 0.1,
+            "wd": 0.0,
+            "best_val_acc": 0.8889,
+            "best_epoch": 26
+          }
+        ]
+      }
+    }
+  ],
+  "seed0_best_pytorch_probe_pgd10": {
+    "num_eval_images": 500,
+    "clean_acc_sub": 0.896,
+    "pgd10_003": 0.0
+  },
+  "unit_id": "rev2_p2g_nwpu_clip_recheck",
+  "elapsed_seconds": 538.74
+}

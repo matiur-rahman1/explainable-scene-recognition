@@ -1,0 +1,27 @@
+\begin{table*}[t!]
+\centering
+\caption{Cascading model-parameter randomization sensitivity \cite{adebayo2018sanity} across four cumulative randomization depths on Intel Natural Scenes ($N=200$ stratified test images, Seed~0 models, strict FP32). Entries report mean $\pm$ std Spearman rank correlation $\rho$ between trained and randomized attribution maps (lower $|\rho|$ indicates stronger sensitivity to learned weights; reported as continuous correlations without any binary cutoff). Eigen-CAM is included as an activation-only reference ($\rho=+1.000$ at Head Only).}
+\label{tab:adebayo_4depth}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Backbone} & \textbf{Randomization Depth} & \textbf{Grad-CAM} & \textbf{LayerCAM} & \textbf{HiResCAM} & \textbf{VG-LayerCAM} & \textbf{Eigen-CAM} \\
+\midrule
+\multirow{4}{*}{ResNet-50} & Head Only & $+0.079 \pm 0.36$ & $+0.972 \pm 0.02$ & $+0.079 \pm 0.36$ & $+0.975 \pm 0.02$ & $+1.000 \pm 0.00$ \\
+ & Top Stage & $+0.066 \pm 0.27$ & $+0.066 \pm 0.27$ & $+0.066 \pm 0.27$ & $+0.053 \pm 0.30$ & $+0.002 \pm 0.31$ \\
+ & Top 2 Stages & $+0.041 \pm 0.18$ & $+0.239 \pm 0.25$ & $+0.041 \pm 0.18$ & $+0.226 \pm 0.26$ & $+0.230 \pm 0.22$ \\
+ & Full Model & $+0.140 \pm 0.29$ & $+0.038 \pm 0.37$ & $+0.140 \pm 0.29$ & $+0.028 \pm 0.38$ & $+0.048 \pm 0.35$ \\
+\midrule
+\multirow{4}{*}{ConvNeXt-Tiny} & Head Only & $+0.150 \pm 0.60$ & $+0.127 \pm 0.25$ & $+0.150 \pm 0.60$ & $+0.946 \pm 0.06$ & $+1.000 \pm 0.00$ \\
+ & Top Stage & $-0.060 \pm 0.41$ & $+0.003 \pm 0.11$ & $-0.060 \pm 0.41$ & $+0.008 \pm 0.37$ & $-0.117 \pm 0.68$ \\
+ & Top 2 Stages & $+0.094 \pm 0.21$ & $-0.005 \pm 0.10$ & $+0.094 \pm 0.21$ & $-0.050 \pm 0.24$ & $+0.022 \pm 0.43$ \\
+ & Full Model & $+0.086 \pm 0.28$ & $+0.019 \pm 0.12$ & $+0.086 \pm 0.28$ & $-0.127 \pm 0.38$ & $+0.027 \pm 0.42$ \\
+\midrule
+\multirow{4}{*}{Swin-Tiny} & Head Only & $-0.164 \pm 0.39$ & $+0.152 \pm 0.34$ & $+0.089 \pm 0.33$ & $+0.881 \pm 0.09$ & $+1.000 \pm 0.00$ \\
+ & Top Stage & $+0.011 \pm 0.26$ & $-0.037 \pm 0.13$ & $-0.045 \pm 0.20$ & $+0.322 \pm 0.26$ & $-0.334 \pm 0.65$ \\
+ & Top 2 Stages & $+0.023 \pm 0.25$ & $-0.011 \pm 0.21$ & $+0.068 \pm 0.19$ & $-0.081 \pm 0.30$ & $-0.196 \pm 0.47$ \\
+ & Full Model & $-0.069 \pm 0.32$ & $+0.076 \pm 0.23$ & $+0.064 \pm 0.23$ & $-0.081 \pm 0.35$ & $-0.058 \pm 0.43$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

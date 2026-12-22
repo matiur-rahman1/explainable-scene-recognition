@@ -1,0 +1,1833 @@
+{
+  "p2a_multimetric_xai": {
+    "convnext_tiny": {
+      "n_seeds": 3,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.298,
+          "prob_blur_sd": 0.0301,
+          "logit_blur_mean": 1.3624,
+          "logit_blur_sd": 0.1531,
+          "prob_mean_mean": 0.3097,
+          "prob_mean_sd": 0.0164,
+          "road_prob_mean": 0.1334,
+          "road_prob_sd": 0.0125,
+          "road_logit_mean": 0.7002
+        },
+        "hirescam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.298,
+          "prob_blur_sd": 0.0301,
+          "logit_blur_mean": 1.3624,
+          "logit_blur_sd": 0.1531,
+          "prob_mean_mean": 0.3096,
+          "prob_mean_sd": 0.0165,
+          "road_prob_mean": 0.1334,
+          "road_prob_sd": 0.0126,
+          "road_logit_mean": 0.7
+        },
+        "layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0955,
+          "prob_blur_sd": 0.0381,
+          "logit_blur_mean": 0.4638,
+          "logit_blur_sd": 0.1693,
+          "prob_mean_mean": 0.1301,
+          "prob_mean_sd": 0.0058,
+          "road_prob_mean": 0.035,
+          "road_prob_sd": 0.0054,
+          "road_logit_mean": 0.2108
+        },
+        "vg_layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.3062,
+          "prob_blur_sd": 0.0372,
+          "logit_blur_mean": 1.4084,
+          "logit_blur_sd": 0.2106,
+          "prob_mean_mean": 0.3306,
+          "prob_mean_sd": 0.0265,
+          "road_prob_mean": 0.1411,
+          "road_prob_sd": 0.0173,
+          "road_logit_mean": 0.7478
+        },
+        "eigencam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0301,
+          "prob_blur_sd": 0.0338,
+          "logit_blur_mean": 0.0645,
+          "logit_blur_sd": 0.1522,
+          "prob_mean_mean": -0.0331,
+          "prob_mean_sd": 0.0289,
+          "road_prob_mean": -0.0073,
+          "road_prob_sd": 0.0109,
+          "road_logit_mean": -0.0571
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.1463,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.6816,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.1326,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": 0.0715,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": 0.3784
+        },
+        "random": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0019,
+          "prob_blur_sd": 0.0007,
+          "logit_blur_mean": -0.0084,
+          "logit_blur_sd": 0.0013,
+          "prob_mean_mean": -0.0015,
+          "prob_mean_sd": 0.0015,
+          "road_prob_mean": -0.0046,
+          "road_prob_sd": 0.0012,
+          "road_logit_mean": -0.016
+        }
+      }
+    },
+    "swin_tiny": {
+      "n_seeds": 3,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.1324,
+          "prob_blur_sd": 0.0097,
+          "logit_blur_mean": -0.5404,
+          "logit_blur_sd": 0.0857,
+          "prob_mean_mean": -0.1171,
+          "prob_mean_sd": 0.0093,
+          "road_prob_mean": -0.0582,
+          "road_prob_sd": 0.0093,
+          "road_logit_mean": -0.2691
+        },
+        "hirescam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0643,
+          "prob_blur_sd": 0.0206,
+          "logit_blur_mean": 0.3024,
+          "logit_blur_sd": 0.1028,
+          "prob_mean_mean": 0.0727,
+          "prob_mean_sd": 0.0171,
+          "road_prob_mean": 0.039,
+          "road_prob_sd": 0.0114,
+          "road_logit_mean": 0.1883
+        },
+        "layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0992,
+          "prob_blur_sd": 0.0216,
+          "logit_blur_mean": 0.4418,
+          "logit_blur_sd": 0.0955,
+          "prob_mean_mean": 0.0995,
+          "prob_mean_sd": 0.0145,
+          "road_prob_mean": 0.0538,
+          "road_prob_sd": 0.0133,
+          "road_logit_mean": 0.258
+        },
+        "vg_layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.2006,
+          "prob_blur_sd": 0.0089,
+          "logit_blur_mean": 0.8722,
+          "logit_blur_sd": 0.0405,
+          "prob_mean_mean": 0.1811,
+          "prob_mean_sd": 0.0065,
+          "road_prob_mean": 0.0885,
+          "road_prob_sd": 0.0112,
+          "road_logit_mean": 0.4208
+        },
+        "eigencam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.1475,
+          "prob_blur_sd": 0.03,
+          "logit_blur_mean": -0.617,
+          "logit_blur_sd": 0.1235,
+          "prob_mean_mean": -0.1467,
+          "prob_mean_sd": 0.0256,
+          "road_prob_mean": -0.0514,
+          "road_prob_sd": 0.0178,
+          "road_logit_mean": -0.2354
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.1721,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.7536,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.1333,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": 0.0502,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": 0.2676
+        },
+        "random": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0026,
+          "prob_blur_sd": 0.0027,
+          "logit_blur_mean": -0.0085,
+          "logit_blur_sd": 0.0112,
+          "prob_mean_mean": 0.002,
+          "prob_mean_sd": 0.0033,
+          "road_prob_mean": -0.003,
+          "road_prob_sd": 0.0002,
+          "road_logit_mean": -0.0114
+        }
+      }
+    },
+    "resnet50": {
+      "n_seeds": 3,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1902,
+          "prob_blur_sd": 0.0008,
+          "logit_blur_mean": 0.8421,
+          "logit_blur_sd": 0.0096,
+          "prob_mean_mean": 0.2582,
+          "prob_mean_sd": 0.0137,
+          "road_prob_mean": 0.0865,
+          "road_prob_sd": 0.0082,
+          "road_logit_mean": 0.3602
+        },
+        "hirescam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1902,
+          "prob_blur_sd": 0.0009,
+          "logit_blur_mean": 0.8421,
+          "logit_blur_sd": 0.0096,
+          "prob_mean_mean": 0.2582,
+          "prob_mean_sd": 0.0137,
+          "road_prob_mean": 0.0865,
+          "road_prob_sd": 0.0082,
+          "road_logit_mean": 0.3603
+        },
+        "layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1584,
+          "prob_blur_sd": 0.0024,
+          "logit_blur_mean": 0.7005,
+          "logit_blur_sd": 0.0113,
+          "prob_mean_mean": 0.2282,
+          "prob_mean_sd": 0.011,
+          "road_prob_mean": 0.0822,
+          "road_prob_sd": 0.0096,
+          "road_logit_mean": 0.3371
+        },
+        "vg_layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1662,
+          "prob_blur_sd": 0.0022,
+          "logit_blur_mean": 0.7354,
+          "logit_blur_sd": 0.0142,
+          "prob_mean_mean": 0.2387,
+          "prob_mean_sd": 0.0093,
+          "road_prob_mean": 0.0832,
+          "road_prob_sd": 0.0096,
+          "road_logit_mean": 0.3393
+        },
+        "eigencam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1534,
+          "prob_blur_sd": 0.0142,
+          "logit_blur_mean": 0.6753,
+          "logit_blur_sd": 0.061,
+          "prob_mean_mean": 0.2134,
+          "prob_mean_sd": 0.0249,
+          "road_prob_mean": 0.0849,
+          "road_prob_sd": 0.0085,
+          "road_logit_mean": 0.3516
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.1634,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.7243,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.2418,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": 0.0737,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": 0.3227
+        },
+        "random": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0013,
+          "prob_blur_sd": 0.0024,
+          "logit_blur_mean": -0.0021,
+          "logit_blur_sd": 0.0081,
+          "prob_mean_mean": -0.0009,
+          "prob_mean_sd": 0.0013,
+          "road_prob_mean": -0.0024,
+          "road_prob_sd": 0.0014,
+          "road_logit_mean": -0.0113
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "n_seeds": 3,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1371,
+          "prob_blur_sd": 0.0329,
+          "logit_blur_mean": 0.9303,
+          "logit_blur_sd": 0.1022,
+          "prob_mean_mean": 0.1486,
+          "prob_mean_sd": 0.0052,
+          "road_prob_mean": 0.0517,
+          "road_prob_sd": 0.0142,
+          "road_logit_mean": 0.3133
+        },
+        "hirescam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.2448,
+          "prob_blur_sd": 0.0151,
+          "logit_blur_mean": 1.608,
+          "logit_blur_sd": 0.0266,
+          "prob_mean_mean": 0.2122,
+          "prob_mean_sd": 0.0154,
+          "road_prob_mean": 0.097,
+          "road_prob_sd": 0.0075,
+          "road_logit_mean": 0.5423
+        },
+        "layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0078,
+          "prob_blur_sd": 0.008,
+          "logit_blur_mean": 0.3005,
+          "logit_blur_sd": 0.1028,
+          "prob_mean_mean": 0.0534,
+          "prob_mean_sd": 0.0296,
+          "road_prob_mean": 0.0005,
+          "road_prob_sd": 0.016,
+          "road_logit_mean": 0.0666
+        },
+        "vg_layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0392,
+          "prob_blur_sd": 0.0113,
+          "logit_blur_mean": 0.5092,
+          "logit_blur_sd": 0.1106,
+          "prob_mean_mean": 0.0725,
+          "prob_mean_sd": 0.028,
+          "road_prob_mean": 0.017,
+          "road_prob_sd": 0.0195,
+          "road_logit_mean": 0.1601
+        },
+        "eigencam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.1033,
+          "prob_blur_sd": 0.0076,
+          "logit_blur_mean": -0.4337,
+          "logit_blur_sd": 0.0695,
+          "prob_mean_mean": -0.0383,
+          "prob_mean_sd": 0.0216,
+          "road_prob_mean": -0.0482,
+          "road_prob_sd": 0.0076,
+          "road_logit_mean": -0.2274
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0492,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.0354,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.0013,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0102,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.1133
+        },
+        "random": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0026,
+          "prob_blur_sd": 0.0031,
+          "logit_blur_mean": 0.0167,
+          "logit_blur_sd": 0.0154,
+          "prob_mean_mean": -0.0019,
+          "prob_mean_sd": 0.0014,
+          "road_prob_mean": -0.002,
+          "road_prob_sd": 0.0015,
+          "road_logit_mean": -0.0028
+        }
+      }
+    },
+    "clip_linear": {
+      "n_seeds": 3,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.1035,
+          "prob_blur_sd": 0.0007,
+          "logit_blur_mean": 0.5796,
+          "logit_blur_sd": 0.0062,
+          "prob_mean_mean": 0.1527,
+          "prob_mean_sd": 0.0009,
+          "road_prob_mean": 0.0431,
+          "road_prob_sd": 0.0003,
+          "road_logit_mean": 0.3044
+        },
+        "hirescam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0756,
+          "prob_blur_sd": 0.0011,
+          "logit_blur_mean": -0.5958,
+          "logit_blur_sd": 0.004,
+          "prob_mean_mean": -0.0905,
+          "prob_mean_sd": 0.0003,
+          "road_prob_mean": -0.0209,
+          "road_prob_sd": 0.0007,
+          "road_logit_mean": -0.1277
+        },
+        "layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0604,
+          "prob_blur_sd": 0.0005,
+          "logit_blur_mean": -0.4293,
+          "logit_blur_sd": 0.0067,
+          "prob_mean_mean": -0.0695,
+          "prob_mean_sd": 0.0013,
+          "road_prob_mean": -0.0151,
+          "road_prob_sd": 0.0002,
+          "road_logit_mean": -0.0838
+        },
+        "vg_layercam": {
+          "n_seeds": 3,
+          "prob_blur_mean": -0.0567,
+          "prob_blur_sd": 0.0007,
+          "logit_blur_mean": -0.6393,
+          "logit_blur_sd": 0.0025,
+          "prob_mean_mean": -0.0673,
+          "prob_mean_sd": 0.0002,
+          "road_prob_mean": -0.0055,
+          "road_prob_sd": 0.0002,
+          "road_logit_mean": -0.106
+        },
+        "eigencam": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0395,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.2136,
+          "logit_blur_sd": 0.0004,
+          "prob_mean_mean": 0.0383,
+          "prob_mean_sd": 0.0002,
+          "road_prob_mean": 0.0226,
+          "road_prob_sd": 0.0001,
+          "road_logit_mean": 0.1821
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0286,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.2863,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.0307,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.019,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.0664
+        },
+        "random": {
+          "n_seeds": 3,
+          "prob_blur_mean": 0.0055,
+          "prob_blur_sd": 0.003,
+          "logit_blur_mean": 0.0271,
+          "logit_blur_sd": 0.0099,
+          "prob_mean_mean": -0.001,
+          "prob_mean_sd": 0.0014,
+          "road_prob_mean": -0.0019,
+          "road_prob_sd": 0.001,
+          "road_logit_mean": 0.0042
+        }
+      }
+    },
+    "clip_zeroshot": {
+      "n_seeds": 1,
+      "methods": {
+        "gradcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.1108,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.6417,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.1568,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": 0.049,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": 0.3621
+        },
+        "hirescam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0688,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.6289,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.0944,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0234,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.1521
+        },
+        "layercam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0532,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.474,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.0714,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0172,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.102
+        },
+        "vg_layercam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0541,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.7085,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.0704,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0088,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.1508
+        },
+        "eigencam": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.0427,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.2459,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": 0.0411,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": 0.0257,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": 0.1997
+        },
+        "ablationcam": {
+          "n_seeds": 1,
+          "prob_blur_mean": -0.0155,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": -0.253,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.0219,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0141,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.0574
+        },
+        "random": {
+          "n_seeds": 1,
+          "prob_blur_mean": 0.0075,
+          "prob_blur_sd": 0.0,
+          "logit_blur_mean": 0.0154,
+          "logit_blur_sd": 0.0,
+          "prob_mean_mean": -0.002,
+          "prob_mean_sd": 0.0,
+          "road_prob_mean": -0.0038,
+          "road_prob_sd": 0.0,
+          "road_logit_mean": -0.0122
+        }
+      }
+    }
+  },
+  "p2b_swin_hooks_and_clip": {
+    "p2b_hooks": {
+      "stage4_norm1": {
+        "gradcam": -0.1062,
+        "hirescam": 0.0969,
+        "layercam": 0.1249,
+        "vg_layercam": 0.2058,
+        "eigencam": -0.1762
+      },
+      "stage4_norm2": {
+        "gradcam": 0.0989,
+        "hirescam": 0.0753,
+        "layercam": 0.0893,
+        "vg_layercam": 0.16,
+        "eigencam": -0.1681
+      },
+      "stage4_block_out": {
+        "gradcam": 0.2135,
+        "hirescam": 0.0106,
+        "layercam": -0.0149,
+        "vg_layercam": 0.1809,
+        "eigencam": -0.0252
+      },
+      "final_norm": {
+        "gradcam": 0.2131,
+        "hirescam": 0.2131,
+        "layercam": 0.2176,
+        "vg_layercam": 0.1923,
+        "eigencam": -0.2008
+      }
+    },
+    "p2b_attention": {
+      "rollout_prob_blur": 0.0565,
+      "chefer_prob_blur": 0.2132,
+      "chefer_road_prob": 0.0701
+    },
+    "clip_gate": {
+      "gradcam": 0.1059,
+      "vg_relu": -0.0603,
+      "vg_abs": 0.1044
+    }
+  },
+  "p2d_adebayo_4depth": {
+    "resnet50": {
+      "head_only": {
+        "gradcam": [
+          0.0788,
+          0.3602
+        ],
+        "layercam": [
+          0.9715,
+          0.0209
+        ],
+        "hirescam": [
+          0.0788,
+          0.3602
+        ],
+        "vg_layercam": [
+          0.9754,
+          0.0202
+        ],
+        "eigencam": [
+          1.0,
+          0.0
+        ]
+      },
+      "top_stage": {
+        "gradcam": [
+          0.066,
+          0.2743
+        ],
+        "layercam": [
+          0.0662,
+          0.2744
+        ],
+        "hirescam": [
+          0.066,
+          0.2743
+        ],
+        "vg_layercam": [
+          0.0531,
+          0.2992
+        ],
+        "eigencam": [
+          0.0018,
+          0.3149
+        ]
+      },
+      "top2_stages": {
+        "gradcam": [
+          0.0413,
+          0.1804
+        ],
+        "layercam": [
+          0.2387,
+          0.2469
+        ],
+        "hirescam": [
+          0.0413,
+          0.1804
+        ],
+        "vg_layercam": [
+          0.226,
+          0.2553
+        ],
+        "eigencam": [
+          0.23,
+          0.2189
+        ]
+      },
+      "full_random": {
+        "gradcam": [
+          0.1402,
+          0.289
+        ],
+        "layercam": [
+          0.0376,
+          0.3725
+        ],
+        "hirescam": [
+          0.1402,
+          0.289
+        ],
+        "vg_layercam": [
+          0.0282,
+          0.3786
+        ],
+        "eigencam": [
+          0.0476,
+          0.3512
+        ]
+      }
+    },
+    "convnext_tiny": {
+      "head_only": {
+        "gradcam": [
+          0.15,
+          0.5999
+        ],
+        "layercam": [
+          0.1272,
+          0.2501
+        ],
+        "hirescam": [
+          0.15,
+          0.5999
+        ],
+        "vg_layercam": [
+          0.9456,
+          0.0598
+        ],
+        "eigencam": [
+          1.0,
+          0.0
+        ]
+      },
+      "top_stage": {
+        "gradcam": [
+          -0.0604,
+          0.4145
+        ],
+        "layercam": [
+          0.0028,
+          0.1073
+        ],
+        "hirescam": [
+          -0.0604,
+          0.4145
+        ],
+        "vg_layercam": [
+          0.0078,
+          0.3734
+        ],
+        "eigencam": [
+          -0.1169,
+          0.6774
+        ]
+      },
+      "top2_stages": {
+        "gradcam": [
+          0.0944,
+          0.2086
+        ],
+        "layercam": [
+          -0.0054,
+          0.0968
+        ],
+        "hirescam": [
+          0.0944,
+          0.2086
+        ],
+        "vg_layercam": [
+          -0.0495,
+          0.2438
+        ],
+        "eigencam": [
+          0.0222,
+          0.4332
+        ]
+      },
+      "full_random": {
+        "gradcam": [
+          0.0861,
+          0.2769
+        ],
+        "layercam": [
+          0.0186,
+          0.1249
+        ],
+        "hirescam": [
+          0.0861,
+          0.2769
+        ],
+        "vg_layercam": [
+          -0.1271,
+          0.3803
+        ],
+        "eigencam": [
+          0.0271,
+          0.422
+        ]
+      }
+    },
+    "swin_tiny": {
+      "head_only": {
+        "gradcam": [
+          -0.1635,
+          0.3881
+        ],
+        "layercam": [
+          0.1524,
+          0.3422
+        ],
+        "hirescam": [
+          0.0892,
+          0.3331
+        ],
+        "vg_layercam": [
+          0.8808,
+          0.0887
+        ],
+        "eigencam": [
+          1.0,
+          0.0
+        ]
+      },
+      "top_stage": {
+        "gradcam": [
+          0.0115,
+          0.255
+        ],
+        "layercam": [
+          -0.0374,
+          0.1256
+        ],
+        "hirescam": [
+          -0.0446,
+          0.2034
+        ],
+        "vg_layercam": [
+          0.3223,
+          0.2647
+        ],
+        "eigencam": [
+          -0.3344,
+          0.6519
+        ]
+      },
+      "top2_stages": {
+        "gradcam": [
+          0.0226,
+          0.2523
+        ],
+        "layercam": [
+          -0.0115,
+          0.211
+        ],
+        "hirescam": [
+          0.0684,
+          0.1943
+        ],
+        "vg_layercam": [
+          -0.0814,
+          0.2969
+        ],
+        "eigencam": [
+          -0.1964,
+          0.4668
+        ]
+      },
+      "full_random": {
+        "gradcam": [
+          -0.0687,
+          0.3171
+        ],
+        "layercam": [
+          0.0758,
+          0.2277
+        ],
+        "hirescam": [
+          0.0637,
+          0.2311
+        ],
+        "vg_layercam": [
+          -0.0809,
+          0.3452
+        ],
+        "eigencam": [
+          -0.0579,
+          0.427
+        ]
+      }
+    }
+  },
+  "p2c_postdef_multiprobes": {
+    "convnext_tiny": {
+      "pgd_at": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.1935,
+            0.0223
+          ],
+          "logit_blur": [
+            0.9455,
+            0.0933
+          ],
+          "road_prob": [
+            0.1266,
+            0.0152
+          ],
+          "cosine": [
+            0.9719,
+            0.0169
+          ],
+          "spearman": [
+            0.9032,
+            0.0561
+          ],
+          "top20_iou": [
+            0.6856,
+            0.0891
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            0.1863,
+            0.0233
+          ],
+          "logit_blur": [
+            0.9027,
+            0.1128
+          ],
+          "road_prob": [
+            0.1206,
+            0.0122
+          ],
+          "cosine": [
+            0.8908,
+            0.0529
+          ],
+          "spearman": [
+            0.8146,
+            0.0668
+          ],
+          "top20_iou": [
+            0.6482,
+            0.0923
+          ]
+        }
+      },
+      "sac_b0p2": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.1732,
+            0.0241
+          ],
+          "logit_blur": [
+            0.8386,
+            0.1375
+          ],
+          "road_prob": [
+            0.1244,
+            0.0147
+          ],
+          "cosine": [
+            0.9868,
+            0.0027
+          ],
+          "spearman": [
+            0.9531,
+            0.0071
+          ],
+          "top20_iou": [
+            0.7613,
+            0.0032
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            0.1614,
+            0.0232
+          ],
+          "logit_blur": [
+            0.7739,
+            0.1278
+          ],
+          "road_prob": [
+            0.1138,
+            0.0156
+          ],
+          "cosine": [
+            0.937,
+            0.0019
+          ],
+          "spearman": [
+            0.8854,
+            0.0102
+          ],
+          "top20_iou": [
+            0.7255,
+            0.0029
+          ]
+        }
+      },
+      "trades": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.135,
+            0.0127
+          ],
+          "logit_blur": [
+            0.5776,
+            0.0492
+          ],
+          "road_prob": [
+            0.1053,
+            0.0074
+          ],
+          "cosine": [
+            0.9941,
+            0.0006
+          ],
+          "spearman": [
+            0.9773,
+            0.0021
+          ],
+          "top20_iou": [
+            0.8204,
+            0.003
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            0.1291,
+            0.0111
+          ],
+          "logit_blur": [
+            0.5452,
+            0.0419
+          ],
+          "road_prob": [
+            0.1016,
+            0.0029
+          ],
+          "cosine": [
+            0.9581,
+            0.0018
+          ],
+          "spearman": [
+            0.9188,
+            0.007
+          ],
+          "top20_iou": [
+            0.7692,
+            0.0056
+          ]
+        }
+      },
+      "mart": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.1319,
+            0.0289
+          ],
+          "logit_blur": [
+            0.6665,
+            0.1284
+          ],
+          "road_prob": [
+            0.1015,
+            0.0051
+          ],
+          "cosine": [
+            0.9953,
+            0.0007
+          ],
+          "spearman": [
+            0.9798,
+            0.0044
+          ],
+          "top20_iou": [
+            0.8301,
+            0.012
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            0.1295,
+            0.0258
+          ],
+          "logit_blur": [
+            0.6473,
+            0.118
+          ],
+          "road_prob": [
+            0.1013,
+            0.0053
+          ],
+          "cosine": [
+            0.9685,
+            0.0061
+          ],
+          "spearman": [
+            0.9426,
+            0.0094
+          ],
+          "top20_iou": [
+            0.7793,
+            0.0107
+          ]
+        }
+      }
+    },
+    "swin_tiny": {
+      "pgd_at": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.2068,
+            0.0116
+          ],
+          "logit_blur": [
+            0.9254,
+            0.0535
+          ],
+          "road_prob": [
+            0.1091,
+            0.0159
+          ],
+          "cosine": [
+            0.7708,
+            0.0482
+          ],
+          "spearman": [
+            0.6624,
+            0.0649
+          ],
+          "top20_iou": [
+            0.4195,
+            0.0451
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            -0.0478,
+            0.022
+          ],
+          "logit_blur": [
+            -0.2186,
+            0.123
+          ],
+          "road_prob": [
+            -0.0338,
+            0.0143
+          ],
+          "cosine": [
+            0.631,
+            0.0551
+          ],
+          "spearman": [
+            0.2638,
+            0.0778
+          ],
+          "top20_iou": [
+            0.2292,
+            0.0248
+          ]
+        },
+        "hirescam": {
+          "prob_blur": [
+            0.1277,
+            0.0304
+          ],
+          "logit_blur": [
+            0.5935,
+            0.1511
+          ],
+          "road_prob": [
+            0.0657,
+            0.0238
+          ],
+          "cosine": [
+            0.4035,
+            0.0383
+          ],
+          "spearman": [
+            0.2728,
+            0.0471
+          ],
+          "top20_iou": [
+            0.292,
+            0.0245
+          ]
+        },
+        "vg_layercam_final_norm": {
+          "prob_blur": [
+            0.2068,
+            0.0217
+          ],
+          "logit_blur": [
+            0.9494,
+            0.0973
+          ],
+          "road_prob": [
+            0.0959,
+            0.0128
+          ],
+          "cosine": [
+            0.9604,
+            0.0106
+          ],
+          "spearman": [
+            0.8254,
+            0.0255
+          ],
+          "top20_iou": [
+            0.5081,
+            0.0303
+          ]
+        },
+        "gradcam_final_norm": {
+          "prob_blur": [
+            0.2402,
+            0.0189
+          ],
+          "logit_blur": [
+            1.093,
+            0.0884
+          ],
+          "road_prob": [
+            0.1034,
+            0.0146
+          ],
+          "cosine": [
+            0.8895,
+            0.0187
+          ],
+          "spearman": [
+            0.6383,
+            0.0372
+          ],
+          "top20_iou": [
+            0.4203,
+            0.0203
+          ]
+        }
+      },
+      "sac_b0p2": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.215,
+            0.0282
+          ],
+          "logit_blur": [
+            0.9576,
+            0.1147
+          ],
+          "road_prob": [
+            0.1146,
+            0.0095
+          ],
+          "cosine": [
+            0.7879,
+            0.0229
+          ],
+          "spearman": [
+            0.6493,
+            0.0571
+          ],
+          "top20_iou": [
+            0.4035,
+            0.0219
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            -0.0541,
+            0.0203
+          ],
+          "logit_blur": [
+            -0.2241,
+            0.0606
+          ],
+          "road_prob": [
+            -0.0448,
+            0.0081
+          ],
+          "cosine": [
+            0.5745,
+            0.0735
+          ],
+          "spearman": [
+            0.2822,
+            0.0285
+          ],
+          "top20_iou": [
+            0.2719,
+            0.0334
+          ]
+        },
+        "hirescam": {
+          "prob_blur": [
+            0.1471,
+            0.019
+          ],
+          "logit_blur": [
+            0.6539,
+            0.0958
+          ],
+          "road_prob": [
+            0.067,
+            0.0186
+          ],
+          "cosine": [
+            0.4245,
+            0.0691
+          ],
+          "spearman": [
+            0.3169,
+            0.0672
+          ],
+          "top20_iou": [
+            0.3022,
+            0.0315
+          ]
+        },
+        "vg_layercam_final_norm": {
+          "prob_blur": [
+            0.2179,
+            0.03
+          ],
+          "logit_blur": [
+            0.9894,
+            0.1221
+          ],
+          "road_prob": [
+            0.1023,
+            0.0075
+          ],
+          "cosine": [
+            0.9751,
+            0.0037
+          ],
+          "spearman": [
+            0.8478,
+            0.0206
+          ],
+          "top20_iou": [
+            0.5217,
+            0.0209
+          ]
+        },
+        "gradcam_final_norm": {
+          "prob_blur": [
+            0.2521,
+            0.0214
+          ],
+          "logit_blur": [
+            1.1535,
+            0.0861
+          ],
+          "road_prob": [
+            0.1129,
+            0.0076
+          ],
+          "cosine": [
+            0.902,
+            0.0102
+          ],
+          "spearman": [
+            0.6554,
+            0.0158
+          ],
+          "top20_iou": [
+            0.4337,
+            0.0152
+          ]
+        }
+      },
+      "trades": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.0857,
+            0.0196
+          ],
+          "logit_blur": [
+            0.331,
+            0.0859
+          ],
+          "road_prob": [
+            0.0518,
+            0.0079
+          ],
+          "cosine": [
+            0.9705,
+            0.0024
+          ],
+          "spearman": [
+            0.9405,
+            0.003
+          ],
+          "top20_iou": [
+            0.7839,
+            0.0077
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            -0.0055,
+            0.0232
+          ],
+          "logit_blur": [
+            0.0238,
+            0.1102
+          ],
+          "road_prob": [
+            0.0065,
+            0.0076
+          ],
+          "cosine": [
+            0.9578,
+            0.0041
+          ],
+          "spearman": [
+            0.8831,
+            0.0123
+          ],
+          "top20_iou": [
+            0.6653,
+            0.0123
+          ]
+        },
+        "hirescam": {
+          "prob_blur": [
+            0.0412,
+            0.0126
+          ],
+          "logit_blur": [
+            0.1837,
+            0.047
+          ],
+          "road_prob": [
+            0.0256,
+            0.0064
+          ],
+          "cosine": [
+            0.9143,
+            0.0154
+          ],
+          "spearman": [
+            0.8335,
+            0.0114
+          ],
+          "top20_iou": [
+            0.6891,
+            0.0056
+          ]
+        },
+        "vg_layercam_final_norm": {
+          "prob_blur": [
+            0.0893,
+            0.0142
+          ],
+          "logit_blur": [
+            0.3584,
+            0.0582
+          ],
+          "road_prob": [
+            0.0674,
+            0.0043
+          ],
+          "cosine": [
+            0.9942,
+            0.0024
+          ],
+          "spearman": [
+            0.9831,
+            0.0005
+          ],
+          "top20_iou": [
+            0.8347,
+            0.0091
+          ]
+        },
+        "gradcam_final_norm": {
+          "prob_blur": [
+            0.0941,
+            0.0133
+          ],
+          "logit_blur": [
+            0.3769,
+            0.0573
+          ],
+          "road_prob": [
+            0.076,
+            0.0028
+          ],
+          "cosine": [
+            0.9748,
+            0.007
+          ],
+          "spearman": [
+            0.9374,
+            0.0054
+          ],
+          "top20_iou": [
+            0.7413,
+            0.0111
+          ]
+        }
+      },
+      "mart": {
+        "vg_layercam": {
+          "prob_blur": [
+            0.0635,
+            0.0185
+          ],
+          "logit_blur": [
+            0.2876,
+            0.09
+          ],
+          "road_prob": [
+            0.0285,
+            0.0107
+          ],
+          "cosine": [
+            0.9629,
+            0.0072
+          ],
+          "spearman": [
+            0.9071,
+            0.0175
+          ],
+          "top20_iou": [
+            0.7534,
+            0.0171
+          ]
+        },
+        "gradcam": {
+          "prob_blur": [
+            0.0036,
+            0.0196
+          ],
+          "logit_blur": [
+            0.0283,
+            0.1036
+          ],
+          "road_prob": [
+            0.0255,
+            0.0138
+          ],
+          "cosine": [
+            0.9617,
+            0.0124
+          ],
+          "spearman": [
+            0.8908,
+            0.0196
+          ],
+          "top20_iou": [
+            0.6927,
+            0.0284
+          ]
+        },
+        "hirescam": {
+          "prob_blur": [
+            0.0214,
+            0.0102
+          ],
+          "logit_blur": [
+            0.1409,
+            0.0629
+          ],
+          "road_prob": [
+            0.0148,
+            0.005
+          ],
+          "cosine": [
+            0.872,
+            0.0324
+          ],
+          "spearman": [
+            0.8255,
+            0.0274
+          ],
+          "top20_iou": [
+            0.6955,
+            0.0362
+          ]
+        },
+        "vg_layercam_final_norm": {
+          "prob_blur": [
+            0.0716,
+            0.0155
+          ],
+          "logit_blur": [
+            0.3266,
+            0.0719
+          ],
+          "road_prob": [
+            0.0558,
+            0.0055
+          ],
+          "cosine": [
+            0.9949,
+            0.0007
+          ],
+          "spearman": [
+            0.9735,
+            0.0048
+          ],
+          "top20_iou": [
+            0.8217,
+            0.0107
+          ]
+        },
+        "gradcam_final_norm": {
+          "prob_blur": [
+            0.0707,
+            0.0153
+          ],
+          "logit_blur": [
+            0.3206,
+            0.0746
+          ],
+          "road_prob": [
+            0.0589,
+            0.0042
+          ],
+          "cosine": [
+            0.9821,
+            0.0033
+          ],
+          "spearman": [
+            0.9497,
+            0.0094
+          ],
+          "top20_iou": [
+            0.7644,
+            0.013
+          ]
+        }
+      }
+    }
+  },
+  "p1_official_aa_and_apgd100": {
+    "p1_3seed": {
+      "convnext_tiny": {
+        "pgd_at": {
+          "per_seed_official_aa": [
+            65.0,
+            26.4,
+            65.8
+          ],
+          "mean_official_aa": 52.4,
+          "sd_official_aa": 18.39,
+          "mean_fgsm_pgd_gap": 9.87,
+          "mean_apgd100": 54.87
+        },
+        "sac_b0p2": {
+          "per_seed_official_aa": [
+            66.2,
+            67.8,
+            68.4
+          ],
+          "mean_official_aa": 67.47,
+          "sd_official_aa": 0.93,
+          "mean_fgsm_pgd_gap": 4.67,
+          "mean_apgd100": 67.87
+        }
+      },
+      "swin_tiny": {
+        "pgd_at": {
+          "per_seed_official_aa": [
+            8.2,
+            7.2,
+            4.2
+          ],
+          "mean_official_aa": 6.53,
+          "sd_official_aa": 1.7,
+          "mean_fgsm_pgd_gap": 32.47,
+          "mean_apgd100": 10.87
+        },
+        "sac_b0p2": {
+          "per_seed_official_aa": [
+            4.8,
+            3.6,
+            6.8
+          ],
+          "mean_official_aa": 5.07,
+          "sd_official_aa": 1.32,
+          "mean_fgsm_pgd_gap": 33.87,
+          "mean_apgd100": 10.27
+        }
+      }
+    },
+    "set_a_seed0": {
+      "convnext_tiny_trades": {
+        "clean": 88.0,
+        "fgsm": 73.4,
+        "pgd10": 71.0,
+        "gap": 2.4,
+        "apgd25": 70.2,
+        "apgd100": 70.2,
+        "official_aa": 69.4
+      },
+      "convnext_tiny_mart": {
+        "clean": 86.0,
+        "fgsm": 74.2,
+        "pgd10": 72.0,
+        "gap": 2.2,
+        "apgd25": 71.8,
+        "apgd100": 71.8,
+        "official_aa": 70.4
+      },
+      "swin_tiny_trades": {
+        "clean": 84.8,
+        "fgsm": 64.6,
+        "pgd10": 62.4,
+        "gap": 2.2,
+        "apgd25": 61.6,
+        "apgd100": 61.6,
+        "official_aa": 60.6
+      },
+      "swin_tiny_mart": {
+        "clean": 79.6,
+        "fgsm": 64.7,
+        "pgd10": 63.0,
+        "gap": 1.7,
+        "apgd25": 62.8,
+        "apgd100": 62.8,
+        "official_aa": 60.8
+      }
+    }
+  },
+  "frontier_lower_beta_and_alp": {
+    "frontier_lower_beta": {
+      "convnext_tiny": {
+        "trades_b1p0": {
+          "n": 2,
+          "clean": [
+            92.43,
+            92.2
+          ],
+          "pgd10": [
+            67.0,
+            66.7
+          ],
+          "reduced_aa": [
+            65.6,
+            64.9
+          ],
+          "logit_blur": [
+            0.8434,
+            0.6834
+          ]
+        },
+        "trades_b2p0": {
+          "n": 2,
+          "clean": [
+            90.43,
+            90.83
+          ],
+          "pgd10": [
+            70.4,
+            69.53
+          ],
+          "reduced_aa": [
+            68.6,
+            68.5
+          ],
+          "logit_blur": [
+            0.7652,
+            0.5801
+          ]
+        },
+        "mart_b2p0": {
+          "n": 2,
+          "clean": [
+            86.8,
+            86.9
+          ],
+          "pgd10": [
+            70.57,
+            69.83
+          ],
+          "reduced_aa": [
+            69.2,
+            67.8
+          ],
+          "logit_blur": [
+            0.8004,
+            0.7568
+          ]
+        }
+      },
+      "swin_tiny": {
+        "trades_b1p0": {
+          "n": 2,
+          "clean": [
+            90.83,
+            91.0
+          ],
+          "pgd10": [
+            59.07,
+            57.67
+          ],
+          "reduced_aa": [
+            56.6,
+            55.9
+          ],
+          "logit_blur": [
+            0.6763,
+            0.5482
+          ]
+        },
+        "trades_b2p0": {
+          "n": 1,
+          "clean": [
+            87.87
+          ],
+          "pgd10": [
+            62.3
+          ],
+          "reduced_aa": [
+            60.8
+          ],
+          "logit_blur": [
+            0.5301
+          ]
+        },
+        "mart_b2p0": {
+          "n": 2,
+          "clean": [
+            82.8,
+            82.53
+          ],
+          "pgd10": [
+            63.0,
+            62.5
+          ],
+          "reduced_aa": [
+            61.7,
+            59.8
+          ],
+          "logit_blur": [
+            0.447,
+            0.3617
+          ]
+        }
+      }
+    },
+    "alp": {
+      "n": 3,
+      "clean_mean": 90.18,
+      "pgd10_mean": 70.75
+    }
+  },
+  "nwpu_clip_recheck": {
+    "zs_generic": 52.67,
+    "zs_sat": 56.11,
+    "zs_aerial7": 58.11,
+    "lp_pytorch_mean": 88.48,
+    "lp_pytorch_sd_pop": 1.26,
+    "lp_pytorch_sd_sample": 1.54,
+    "lp_logreg_mean": 89.04,
+    "lp_logreg_sd_pop": 0.29,
+    "lp_logreg_sd_sample": 0.35
+  },
+  "set_a_local_stats": {
+    "set_a_local_tests": {
+      "resnet50": 6,
+      "convnext_tiny": 8,
+      "swin_tiny": 6
+    }
+  }
+}

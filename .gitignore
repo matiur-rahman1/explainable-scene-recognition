@@ -25,3 +25,6 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Overleaf upload archives (generated locally by scripts/package_rev2_overleaf.py)
+*.zip

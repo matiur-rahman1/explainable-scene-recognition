@@ -1,0 +1,29 @@
+using standard version including apgd-ce, apgd-t, fab-t, square.
+initial accuracy: 92.80%
+apgd-ce - 1/15 - 27 out of 32 successfully perturbed
+apgd-ce - 2/15 - 30 out of 32 successfully perturbed
+apgd-ce - 3/15 - 19 out of 32 successfully perturbed
+apgd-ce - 4/15 - 12 out of 32 successfully perturbed
+apgd-ce - 5/15 - 22 out of 32 successfully perturbed
+apgd-ce - 6/15 - 31 out of 32 successfully perturbed
+apgd-ce - 7/15 - 32 out of 32 successfully perturbed
+apgd-ce - 8/15 - 32 out of 32 successfully perturbed
+apgd-ce - 9/15 - 31 out of 32 successfully perturbed
+apgd-ce - 10/15 - 30 out of 32 successfully perturbed
+apgd-ce - 11/15 - 30 out of 32 successfully perturbed
+apgd-ce - 12/15 - 32 out of 32 successfully perturbed
+apgd-ce - 13/15 - 32 out of 32 successfully perturbed
+apgd-ce - 14/15 - 31 out of 32 successfully perturbed
+apgd-ce - 15/15 - 16 out of 16 successfully perturbed
+robust accuracy after APGD-CE: 11.40% (total time 432.4 s)
+apgd-t - 1/2 - 7 out of 32 successfully perturbed
+apgd-t - 2/2 - 8 out of 25 successfully perturbed
+robust accuracy after APGD-T: 8.40% (total time 649.8 s)
+fab-t - 1/2 - 7 out of 32 successfully perturbed
+fab-t - 2/2 - 1 out of 10 successfully perturbed
+robust accuracy after FAB-T: 6.80% (total time 977.8 s)
+square - 1/2 - 0 out of 32 successfully perturbed
+square - 2/2 - 0 out of 2 successfully perturbed
+robust accuracy after SQUARE: 6.80% (total time 1762.5 s)
+max Linf perturbation: 0.03000, nan in tensor: 0, max: 1.00000, min: 0.00000
+robust accuracy: 6.80%

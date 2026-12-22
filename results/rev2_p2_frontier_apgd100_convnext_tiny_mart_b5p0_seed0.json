@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "convnext_tiny",
+  "defense": "mart",
+  "beta": 5.0,
+  "seed": 0,
+  "checkpoint_provenance": {
+    "full_path": "/kaggle/input/notebooks/matiurrahman11/wave-1-batch-a/checkpoints/best_convnext_tiny_mart_intel_seed0.pth",
+    "filename": "best_convnext_tiny_mart_intel_seed0.pth",
+    "sha256": "86597a236ed9d65aab7920e2f45fff9e1c67e530cd62e16d043be23cd3488ecf",
+    "on_disk_tensor_dtypes": {
+      "torch.float16": 182
+    },
+    "upcast_from_fp16": true,
+    "strict_load_verified": true
+  },
+  "num_eval_images": 500,
+  "epsilon": 0.03,
+  "clean_accuracy": 0.86,
+  "fgsm_003_accuracy": 0.742,
+  "pgd10_003_accuracy": 0.72,
+  "fgsm_minus_pgd10_gap": 0.022,
+  "apgd_ce_25step_accuracy": 0.718,
+  "official_apgd_ce_100step_accuracy": 0.718,
+  "unbounded_pgd_050_accuracy": 0.0,
+  "max_linf_verified": 0.03,
+  "unit_id": "rev2_p2_frontier_apgd100_convnext_tiny_mart_b5p0_seed0",
+  "elapsed_seconds": 2187.85
+}

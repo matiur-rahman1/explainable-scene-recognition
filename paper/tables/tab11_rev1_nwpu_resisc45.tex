@@ -1,25 +1,47 @@
 \begin{table*}[t!]
 \centering
-\caption{Aerial remote-sensing generalization on \textbf{NWPU-RESISC45} \cite{cheng2017remote} (45 classes, 31,500 images, 80/20 stratified split, 3 seeds): undefended Clean Accuracy, Macro-F1, PGD-10 ($\epsilon=0.03$, $N=500$ stratified), 6-method XAI $\Delta\text{AUC}$ ($N=300$, Seed~0), and 3-seed adversarial defenses (3-epoch budget, evaluated on the $N=500$ stratified test subset).}
+\caption{Aerial remote-sensing generalization on \textbf{NWPU-RESISC45} \cite{cheng2017remote} ($45$ classes, $4{,}500$-image balanced Kaggle package [$100$ images/class], strict 68/12/20 stratified split [$3{,}060$ train / $540$ val / $900$ test], zero test-set leakage). (a) Undefended 3-seed Clean Accuracy, Macro-F1, PGD-10 ($\epsilon=0.03$, $N=500$), and all \textbf{six} Seed-0 XAI methods ($N=300$, Prob-Blur $\Delta\text{AUC}\uparrow$). (b) Priority-2 CLIP prompt and validation-selected linear-probe reanalysis showing that frozen CLIP features reach $88.48\%$--$89.04\%$ when properly tuned while zero-shot accuracy remains domain-limited ($58.11\%$) and PGD-10 still collapses to $0.00\%$. (c) Three-seed aerial defenses ($N=500$ subset); ConvNeXt-Tiny SAC vs.\ PGD-AT ($+3.20$ pp) is not statistically significant across 3 seeds ($p=0.117$).}
 \label{tab:rev1_nwpu}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-\textbf{Configuration / Defense} & \textbf{Clean (\%)} & \textbf{Macro-F1 (\%)} & \textbf{PGD-10 (\%)} & \textbf{Grad-CAM} & \textbf{HiResCAM} & \textbf{VG-LayerCAM} \\
+\multicolumn{10}{l}{\textbf{(a) Undefended Benchmark (3 Seeds) and Complete 6-Method XAI Faithfulness (Seed 0, $N=300$, $\Delta\text{AUC}\uparrow$)}} \\
 \midrule
-Swin-Tiny & $91.59 \pm 0.21$ & $91.57$ & $0.00$ & $+0.0004$ & $+0.0687$ & $+0.2217$ \\
-ConvNeXt-Tiny & $90.96 \pm 0.81$ & $90.93$ & $0.00$ & $+0.3230$ & $+0.3231$ & $+0.3136$ \\
-EfficientNet-B0 & $84.63 \pm 0.82$ & $84.67$ & $0.00$ & $+0.2670$ & $+0.2774$ & $+0.2220$ \\
-ResNet-50 & $75.33 \pm 0.48$ & $74.69$ & $0.40$ & $+0.1460$ & $+0.1460$ & $+0.1380$ \\
-CLIP Linear & $62.67 \pm 0.09$ & $60.60$ & $0.00$ & $+0.1618$ & $-0.0272$ & $-0.0539$ \\
-CLIP Zero-Shot & $52.67 \pm 0.00$ & $48.70$ & $0.00$ & $+0.1545$ & $-0.0295$ & $-0.0492$ \\
+\textbf{Configuration} & \textbf{Clean (\%)} & \textbf{Macro-F1 (\%)} & \textbf{PGD-10 (\%)} & \textbf{Grad-CAM} & \textbf{Grad-CAM++} & \textbf{LayerCAM} & \textbf{HiResCAM} & \textbf{VG-LayerCAM} & \textbf{Random} \\
 \midrule
-\multicolumn{7}{l}{\textit{3-Seed Adversarial Defenses (3-epoch, 2-step inner PGD, $\epsilon=0.03$)}} \\
+Swin-Tiny & $91.59 \pm 0.21$ & $91.57$ & $0.00$ & $+0.0004$ & $+0.0278$ & $+0.0853$ & $+0.0687$ & \textbf{$+0.2217$} & $-0.0040$ \\
+ConvNeXt-Tiny & $90.96 \pm 0.81$ & $90.93$ & $0.00$ & \textbf{$+0.3230$} & $+0.2264$ & $+0.2134$ & \textbf{$+0.3231$} & $+0.3136$ & $-0.0021$ \\
+EfficientNet-B0 & $84.63 \pm 0.82$ & $84.67$ & $0.00$ & $+0.2670$ & $+0.1780$ & $+0.2167$ & \textbf{$+0.2774$} & $+0.2220$ & $-0.0047$ \\
+ResNet-50 & $75.33 \pm 0.48$ & $74.69$ & $0.40$ & \textbf{$+0.1460$} & $+0.1367$ & $+0.1356$ & \textbf{$+0.1460$} & $+0.1380$ & $+0.0001$ \\
+CLIP Linear (5-ep init) & $62.67 \pm 0.09$ & $60.60$ & $0.00$ & \textbf{$+0.1618$} & $+0.0525$ & $-0.0237$ & $-0.0272$ & $-0.0539$ & $-0.0011$ \\
+CLIP Zero-Shot (generic) & $52.67 \pm 0.00$ & $48.70$ & $0.00$ & \textbf{$+0.1545$} & $+0.0728$ & $-0.0253$ & $-0.0295$ & $-0.0492$ & $+0.0001$ \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{6pt}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{l}{\textbf{(b) CLIP Aerial Prompting and Strictly Validation-Selected Linear-Probe Reanalysis (Zero Test Leakage)}} \\
 \midrule
-ConvNeXt-Tiny --- PGD-AT ($\beta=0$) & $86.47 \pm 1.72$ & --- & $15.93 \pm 2.17$ & --- & --- & --- \\
-ConvNeXt-Tiny --- SAC-PGD-AT ($\beta=0.2$) & $86.73 \pm 2.39$ & --- & $19.13 \pm 1.95$ & --- & --- & --- \\
-Swin-Tiny --- PGD-AT ($\beta=0$) & $91.60 \pm 0.86$ & --- & $1.00 \pm 1.14$ & --- & --- & --- \\
-Swin-Tiny --- SAC-PGD-AT ($\beta=0.2$) & $91.07 \pm 0.41$ & --- & $0.73 \pm 0.19$ & --- & --- & --- \\
+\textbf{CLIP ViT-B/16 Variant} & \textbf{Test Acc.\ (\%)} & \textbf{Macro-F1 (\%)} & \textbf{PGD-10 (.03)} & \textbf{Protocol / Observation} \\
+\midrule
+CLIP Zero-Shot --- Generic 5 Prompts & $52.67$ & $48.70$ & --- & Default scene templates ($N=900$ test) \\
+CLIP Zero-Shot --- Single Satellite Prompt & $56.11$ & $52.10$ & --- & ``a satellite image of \{\}.'' ($+3.44$ pp) \\
+CLIP Zero-Shot --- Aerial 7-Prompt Ensemble & $58.11$ & $54.53$ & --- & Aerial/overhead template ensemble ($+5.44$ pp) \\
+CLIP Linear Probe (PyTorch, Val-Selected, 3 seeds) & $88.48 \pm 1.26$ & $88.53 \pm 1.29$ & $0.00$ (S0) & 68/12/20 split (3,060/540/900); zero peeking \\
+CLIP Linear Probe (L2 LogReg, Val-Selected, 3 seeds) & $89.04 \pm 0.29$ & $89.13 \pm 0.32$ & --- & Convex $C$-tuned on 12\% val split ($N=900$ test) \\
+\midrule
+\multicolumn{5}{l}{\textbf{(c) Three-Seed Aerial Adversarial Defenses (3-Epoch, 2-Step PGD, $\epsilon=0.03$, $N=500$ Subset)}} \\
+\midrule
+\textbf{Defended Backbone} & \textbf{Clean Acc.\ (\%)} & \textbf{PGD-10 (\%)} & \multicolumn{2}{l}{\textbf{Seed-Level Significance ($n=3$ Paired $t$-test)}} \\
+\midrule
+ConvNeXt-Tiny --- PGD-AT ($\beta=0.0$) & $86.47 \pm 1.72$ & $15.93 \pm 2.17$ & Baseline (3-epoch, 2-step PGD) \\
+ConvNeXt-Tiny --- SAC-PGD-AT ($\beta=0.2$) & $86.73 \pm 2.39$ & $19.13 \pm 1.95$ & Paired $t$-test vs.\ PGD-AT: $p=0.117$ (n.s.) \\
+Swin-Tiny --- PGD-AT ($\beta=0.0$) & $91.60 \pm 0.86$ & $1.00 \pm 1.14$ & Baseline (3-epoch, 2-step PGD) \\
+Swin-Tiny --- SAC-PGD-AT ($\beta=0.2$) & $91.07 \pm 0.41$ & $0.73 \pm 0.19$ & Paired $t$-test vs.\ PGD-AT: $p=0.732$ (n.s.) \\
 \bottomrule
 \end{tabular}%
 }
